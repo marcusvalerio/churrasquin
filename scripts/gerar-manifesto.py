@@ -13,9 +13,6 @@ def web(pasta):
     nomes = {os.path.basename(f)[:-len('-400.webp')] for f in glob.glob(os.path.join(d, '*-400.webp'))}
     return sorted(n for n in nomes if os.path.exists(os.path.join(d, n + '-800.webp')))
 
-def largura(pasta, nome):
-    return [w for w in (400, 800, 1200) if os.path.exists(os.path.join(A, pasta, 'web', '%s-%d.webp' % (nome, w)))]
-
 F = {p: web(p) for p in ('cortes', 'cortes-assados', 'brasa', 'receitas', 'acompanhamentos', 'cenas', 'animais')}
 F['diagramas'] = sorted(a + '/' + n for a in ('boi', 'porco', 'frango') for n in web('diagramas/' + a))
 F['video'] = sorted(os.path.basename(f) for f in glob.glob(os.path.join(A, 'video', '*.*')) + glob.glob(os.path.join(A, 'video', 'web', '*.webp')))

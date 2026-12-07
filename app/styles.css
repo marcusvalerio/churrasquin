@@ -161,12 +161,6 @@ main.enter{animation:vin .24s var(--e-out) both}
 .glabel span{font-weight:500;color:var(--tinta2)}
 
 /* ficha */
-.ft-photo{margin:calc(-1 * var(--s16)) calc(-1 * var(--gut)) 0;position:relative;aspect-ratio:1/1;max-height:62vh;background:var(--pedra);overflow:hidden}
-.ft-photo>.ph{width:100%;height:100%;border-radius:0}
-.ft-photo img{animation:ph .5s var(--e-out) both}
-.ft-photo .ph.none span{font-size:40px;padding:var(--s20)}
-@keyframes ph{from{transform:scale(1.03)}to{transform:none}}
-.ft-photo .ib{position:absolute;top:var(--s12);left:var(--gut);background:rgba(255,255,255,.94);border-color:transparent;z-index:2}
 .ft-card{padding:var(--s16) 0 0}
 .ft-card h1{font-size:40px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:var(--s4)}
 .spec{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--tinta);border-bottom:1px solid var(--linha);margin:var(--s16) 0}
@@ -181,14 +175,12 @@ main.enter{animation:vin .24s var(--e-out) both}
 .paises li{display:grid;grid-template-columns:28px 34px 1fr;gap:var(--s8);align-items:center;padding:var(--s8) 0;border-bottom:1px solid var(--fio);font-size:16px}
 .paises li code{font:600 12px/1 var(--f);color:var(--tinta2)}
 .flag{width:28px;height:19px;border-radius:2px;box-shadow:0 0 0 1px rgba(15,20,18,.15);display:block}
-.map{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r2);padding:var(--s8);margin:var(--s8) 0 0}
-.map svg{width:100%;height:auto;display:block}
-.map .rg{fill:#fff;stroke:var(--aco3);stroke-width:1.2}
-.map .rg.hl{fill:var(--sinal);stroke:#7a2807;animation:hl .9s var(--e-out) both}
-@keyframes hl{from{opacity:0}to{opacity:1}}
-.map .far{fill:var(--aco2)}
-.map .body{fill:none;stroke:var(--tinta);stroke-width:2}
-.map text{font-family:var(--f);font-weight:600;font-size:16px;fill:#fff;paint-order:stroke;stroke:#7a2807;stroke-width:3px}
+.map{background:#fff;border:1px solid var(--linha);border-radius:var(--r2);margin:var(--s8) 0 0;overflow:hidden}
+.map .ph{aspect-ratio:3/2;border-radius:0;background:#fff}
+.map .ph img{object-fit:contain}
+.map.ani .ph{background:var(--pedra)}
+.map figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s8);padding:var(--s8) var(--s12);border-top:1px solid var(--fio);font-size:14px}
+.map figcaption span{color:var(--tinta2);font-weight:500}
 .sub{font-size:14px;font-weight:600;margin:var(--s24) 0 var(--s8);display:flex;justify-content:space-between;gap:var(--s8)}
 .sub span{font-weight:500;color:var(--tinta2)}
 
@@ -249,7 +241,7 @@ main.enter{animation:vin .24s var(--e-out) both}
 .pick small{display:block;font-size:12px;color:var(--tinta2);font-weight:500;font-variant-numeric:tabular-nums}
 .pick button[aria-pressed="true"] .ph{outline-color:var(--folha)}
 .pmap{margin:0 0 var(--s16)}
-.pmap .map svg{max-height:160px}
+.pmap .map .ph{aspect-ratio:auto;height:160px}
 .rtog{display:grid;grid-template-columns:1fr auto;gap:var(--s12);align-items:center;padding:var(--s12) 0;border-bottom:1px solid var(--linha)}
 .rtog b{display:block;font-weight:600}
 .rtog small{font-size:14px;color:var(--tinta2)}
@@ -424,7 +416,7 @@ body.sol,html.sol{background:#fff}
   .flist.two{grid-template-columns:1fr 1fr;column-gap:var(--s24)}
   .chs{grid-template-columns:1fr 1fr}
   .ft-wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--s32);align-items:start}
-  .ft-wrap .ft-photo{margin:0;border-radius:var(--r2);position:sticky;top:calc(var(--topH) + var(--s16))}
+  .ft-wrap>.car{margin:0;border-radius:var(--r2);overflow:hidden;position:sticky;top:calc(var(--topH) + var(--s16))}
   .ft-wrap .ft-card{padding:0}
   .foot{margin:var(--s16) 0 0;border:1px solid var(--linha);border-radius:var(--r2)}
 }
@@ -455,3 +447,22 @@ body.sol,html.sol{background:#fff}
 .tabs a.side-wm{font-weight:700;font-size:24px;letter-spacing:-.045em;color:var(--tinta);min-height:0;padding:var(--s4) var(--s8) var(--s24)}
 .foot .row .btn{flex:1;white-space:nowrap;padding:0 var(--s12)}
 .foot .row .btn:first-child{flex:1.4}
+/* carrossel: formas, rótulo do estado, voltar */
+.car.quad .car-track{aspect-ratio:1/1;max-height:62vh}
+.car.quad{margin-bottom:0}
+.car-slide{position:relative}
+.car-tag{position:absolute;right:var(--s12);top:var(--s12);font-size:12px;font-weight:600;line-height:1;padding:var(--s8);border-radius:var(--r1);background:rgba(255,255,255,.94);color:var(--tinta)}
+.car .back{position:absolute;top:var(--s12);left:var(--gut);background:rgba(255,255,255,.94);border-color:transparent;z-index:2}
+.car-track{cursor:pointer}
+/* cena no painel da próxima etapa */
+.next .nx-media{grid-column:1/-1;margin:calc(-1 * var(--s16)) calc(-1 * var(--s16)) 0}
+.next .nx-media .ph{aspect-ratio:16/7;border-radius:calc(var(--r2) - 1px) calc(var(--r2) - 1px) 0 0}
+/* estados vazios com cena */
+.empty{display:grid;grid-template-columns:96px 1fr;gap:var(--s16);align-items:center}
+.empty .ph{width:96px;aspect-ratio:4/5}
+/* fim do churrasco */
+.fim{border:2px solid #000;border-radius:12px;overflow:hidden;background:#FFF4D6}
+.fim .ph{aspect-ratio:16/9;border-radius:0}
+.fim>div{padding:var(--card-pad)}
+.fim h2{font-size:20px;font-weight:700;letter-spacing:-.025em}
+.fim p{font-size:16px;margin-top:var(--s4)}
