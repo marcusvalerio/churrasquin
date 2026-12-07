@@ -303,7 +303,7 @@ main.enter{animation:vin .24s var(--e-out) both}
 .st img{transition:filter .3s}
 .st svg{position:absolute;inset:calc(-1 * var(--space-1));width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg);pointer-events:none}
 .st .rf{fill:none;stroke:var(--sinal);stroke-width:2.5}
-.st em{position:absolute;left:50%;bottom:calc(-1 * var(--space-2));transform:translateX(-50%);font-style:normal;font-size:9px;font-weight:600;line-height:1;padding:2px var(--space-1);border-radius:3px;background:var(--painel);color:var(--tinta2);box-shadow:inset 0 0 0 1px var(--linha);white-space:nowrap}
+.st em{position:absolute;left:50%;bottom:calc(-1 * var(--space-2));transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:600;line-height:1;padding:var(--space-1) var(--space-2);border-radius:3px;background:var(--painel);color:var(--tinta2);box-shadow:inset 0 0 0 1px var(--linha);white-space:nowrap}
 .st-brasa img{filter:sepia(.3) saturate(1.3) hue-rotate(-10deg) brightness(.94)}
 .st-brasa em{background:var(--sinal);color:#fff;box-shadow:none}
 .st-pronto:not(.assada) img{filter:sepia(.5) saturate(1.2) hue-rotate(-16deg) brightness(.8) contrast(1.05)}
