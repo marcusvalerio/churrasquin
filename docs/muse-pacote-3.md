@@ -43,12 +43,27 @@ Pasta: `assets/selo/` · PNG com fundo transparente, 1080×1920 (stories) e 1080
 Conteúdo que o app vai preencher (deixar espaço pensado para cada um):
 - Título do churrasco: ex. "Churrasco de fim de ano"
 - Local: ex. "Guaratiba · RJ"
-- Data e hora
-- Números grandes: pessoas · kg de carne · horas de brasa
-- Cortes do dia (2 a 4 nomes, ex. "Picanha · Costela · Linguiça")
-- Pequena assinatura "churrasquin" no rodapé
+- Data
+- Número em destaque: HORAS DE BRASA (ex. "6h de brasa"). NÃO usar número de pessoas nem kg de carne.
+- Cortes do dia (2 a 4 nomes, ex. "Picanha · Costela · Linguiça") — OPCIONAL: a pessoa escolhe se mostra ou não, então o layout precisa ficar bom com e sem essa linha.
+- Assinatura "churrasquin": em proporção média, legível e identificável (não minúscula escondida, mas também não gritante); elegante, coerente com a estética clean do app.
 
 Pedidos:
-1. `selo-layout-stories.png` e `selo-layout-quadrado.png` — 3 propostas de layout (fazer uma por vez, numerar -1, -2, -3), em branco puro com sombra leve (para ler sobre qualquer foto), tipografia sem serifa moderna, números grandes, ícones pequenos ao lado de cada dado, organização limpa e muito bem espaçada. Usar texto de exemplo acima.
+1. `selo-layout-stories.png` e `selo-layout-quadrado.png` — 3 propostas de layout, cada uma em duas versões (com a linha de cortes e sem ela) (fazer uma por vez, numerar -1, -2, -3), em branco puro com sombra leve (para ler sobre qualquer foto), tipografia sem serifa moderna, números grandes, ícones pequenos ao lado de cada dado, organização limpa e muito bem espaçada. Usar texto de exemplo acima.
 2. Ícones do selo, mesmo estilo dos ícones de navegação, em branco, SVG + PNG transparente, pasta `assets/selo/icones/`: `pessoas`, `carne`, `brasa` (horas), `local`, `data`, `carvao`, `picanha` (peça), `trofeu` (opcional: "1º churrasco", "10º churrasco").
 3. 4 "conquistas" (medalhas simples em linha branca) para aparecer no selo: `primeiro-churrasco`, `mestre-da-costela` (assou costela 6 h+), `turma-grande` (20+ pessoas), `madrugada` (brasa acesa depois das 22h).
+
+---
+
+## 4. Símbolo: o "c" feito de carne
+Resgatar a ideia do "c" no espeto, mas construído com carne de verdade, de forma elegante (não grosseira, não cartum): como se alguém tivesse arrumado peças reais sobre a pedra formando a letra "c".
+Pasta: `assets/simbolo/` · fundo pedra clara (mesmo das fotos de cortes) E versão com fundo transparente; 2048×2048; vista de cima ou 3/4 suave.
+
+Fazer uma por vez, 4 propostas:
+1. `c-costelas.png` — duas tiras de costela (ossos retos, SEM dobrar osso) posicionadas em ângulo formando o "c".
+2. `c-picanha.png` — fatias de picanha com capa de gordura dispostas em arco formando o "c".
+3. `c-espeto.png` — o "c" formado pelas peças de carne num espeto de inox curvo/posicionado, com o espeto atravessando como no símbolo antigo.
+4. `c-linguica.png` — gomos de linguiça formando o arco do "c" (opção mais simples e legível).
+
+Requisitos: o "c" precisa ser lido na hora, inclusive pequeno (ícone de app); composição limpa e simétrica; luz suave de estúdio; sem texto; sem mãos.
+Depois da escolha, faremos a versão vetorial/simplificada para ícone.
