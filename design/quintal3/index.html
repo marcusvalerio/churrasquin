@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Churrasquin · Quintal 3 — Jardim claro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pedra:#F3F2EE; --pedra2:#E2E1DC; --surface:#FFFFFF;
+  --ink:#14170F; --ink2:#4A4F45;
+  --folha:#2F6B2A; --folha-ink:#24521F; --folha-deep:#163A13; --folha-soft:#DDEAD3;
+  --inox:#A7ADAF; --grafite:#2B2F31;
+  --brasa:#E4501A; --brasa-ink:#B8410F; --brasa-soft:#FCE3D6;
+  --line:#DAD8D1;
+  --font:'Geist',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--font);background:var(--pedra);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+header.top{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.kick{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--folha-ink)}
+h1{font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--folha)}
+.lede{max-width:680px;font-size:19px;color:var(--ink2)}
+section{padding:72px 0;border-bottom:1px solid var(--line)}
+h2{font-size:34px;letter-spacing:-.025em;font-weight:700;margin:8px 0 28px}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em;margin-bottom:6px}
+.num{font-size:12px;font-weight:700;color:var(--brasa-ink);letter-spacing:.12em}
+p.note{color:var(--ink2);max-width:720px;margin-bottom:28px}
+/* moodboard */
+.mood{display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:12px}
+.mood figure{border-radius:16px;overflow:hidden;background:var(--pedra2);position:relative}
+.mood img{width:100%;height:420px;object-fit:cover}
+.mood figcaption{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+.rules{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rule p{font-size:14px;color:var(--ink2)}
+.avoid{margin-top:16px;background:var(--grafite);color:#fff;border-radius:14px;padding:18px 22px;display:flex;gap:24px;flex-wrap:wrap;font-size:14px}
+.avoid b{color:#FFB894}
+/* paleta */
+.pal{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.sw .c{height:110px;display:flex;align-items:flex-end;padding:10px;font-size:13px;font-weight:700}
+.sw .m{padding:12px;font-size:13px}
+.sw .m small{display:block;color:var(--ink2)}
+table.ct{margin-top:24px;border-collapse:collapse;width:100%;font-size:14px;background:var(--surface);border-radius:14px;overflow:hidden}
+.ct td,.ct th{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left}
+.ct th{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink2)}
+.chip{display:inline-block;padding:3px 10px;border-radius:6px;font-weight:600}
+/* tipo */
+.type{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.scale div{display:flex;align-items:baseline;gap:18px;border-bottom:1px solid var(--line);padding:10px 0}
+.scale small{width:110px;flex:none;color:var(--ink2);font-size:12px}
+.voice{display:grid;gap:12px}
+.voice blockquote{background:var(--surface);border-left:4px solid var(--folha);border-radius:10px;padding:16px 18px;font-size:17px;font-weight:600}
+.voice blockquote small{display:block;font-weight:400;color:var(--ink2);font-size:13px;margin-top:6px}
+/* telas */
+.screens{display:flex;gap:36px;flex-wrap:wrap;justify-content:center}
+.phone-wrap{text-align:center}
+.phone-wrap > span{display:block;font-size:13px;font-weight:600;color:var(--ink2);margin-top:14px}
+.phone{width:390px;height:844px;border-radius:44px;overflow:hidden;position:relative;background:var(--pedra);box-shadow:0 0 0 10px #1c1f20,0 30px 60px rgba(20,23,15,.25);text-align:left}
+.scroll{height:100%;overflow-y:auto;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.hero{position:relative;height:360px;overflow:hidden}
+.hero video,.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,23,15,.45) 0%,rgba(20,23,15,0) 30%,rgba(20,23,15,0) 50%,rgba(20,23,15,.78) 100%)}
+.hero .bar{position:absolute;top:52px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:2;color:#fff}
+.logo{font-weight:800;letter-spacing:-.04em;font-size:22px;display:flex;align-items:center;gap:6px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--brasa);display:inline-block}
+.av{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.7);display:grid;place-items:center;font-size:13px;font-weight:700}
+.hero .hi{position:absolute;left:20px;right:20px;bottom:22px;z-index:2;color:#fff}
+.hero .hi small{font-size:13px;font-weight:500;opacity:.9}
+.hero .hi div{font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-top:4px}
+.body{padding:18px 16px 100px}
+.plan{background:var(--folha-deep);color:#fff;border-radius:20px;padding:18px;display:flex;gap:14px;align-items:center;margin-top:-34px;position:relative;z-index:3;box-shadow:0 12px 24px rgba(22,58,19,.25)}
+.plan b{display:block;font-size:17px;letter-spacing:-.01em}
+.plan small{opacity:.85;font-size:13px}
+.plan .go{margin-left:auto;background:var(--brasa-ink);border-radius:99px;padding:10px 14px;font-weight:700;font-size:13px;white-space:nowrap}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:24px 2px 12px}
+.sec h4{font-size:19px;letter-spacing:-.02em}
+.sec a{font-size:13px;color:var(--folha-ink);font-weight:600;text-decoration:none}
+.rail{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.card{flex:none;width:168px;background:var(--surface);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.ph{height:140px;background:var(--pedra2);position:relative;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;left:8px;top:8px;background:var(--brasa-ink);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.ph svg{position:absolute;inset:0;margin:auto;width:70%;height:70%}
+.card .t{padding:10px 12px 12px}
+.card .t b{font-size:15px;display:block}
+.card .t small{color:var(--ink2);font-size:12px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 12px;font-size:13px;font-weight:600}
+.chips span.on{background:var(--grafite);color:#fff;border-color:var(--grafite)}
+.tab{position:absolute;bottom:0;left:0;right:0;height:84px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding-top:12px;font-size:11px;font-weight:600;color:var(--ink2)}
+.tab div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tab div.on{color:var(--folha-ink)}
+.tab i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor}
+/* ficha */
+.ficha .big{height:430px;background:#D9D8D3;position:relative}
+.ficha .big img{width:100%;height:100%;object-fit:cover}
+.ficha .back{position:absolute;top:52px;left:16px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-weight:700}
+.ficha .sheet{background:var(--pedra);border-radius:26px 26px 0 0;margin-top:-26px;position:relative;padding:22px 20px 120px}
+.ficha h5{font-size:30px;font-weight:800;letter-spacing:-.03em}
+.ficha .sub{color:var(--ink2);font-size:14px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px}
+.facts small{font-size:11px;color:var(--ink2);display:block}
+.facts b{font-size:16px}
+.ficha p{font-size:15px;color:var(--ink2)}
+.cta{position:absolute;bottom:28px;left:16px;right:16px;background:var(--brasa-ink);color:#fff;border-radius:16px;padding:16px;text-align:center;font-weight:700;font-size:16px;box-shadow:0 10px 24px rgba(184,65,15,.3)}
+/* abertura */
+.splash{position:relative;height:100%;background:#000;overflow:hidden}
+.splash .fr{position:absolute;inset:0;opacity:0;animation:fr 2.4s infinite}
+.splash .fr img{width:100%;height:100%;object-fit:cover}
+.splash .f1{animation-delay:0s}.splash .f2{animation-delay:.8s}.splash .f3{animation-delay:1.6s}
+@keyframes fr{0%{opacity:0;transform:scale(1.06)}6%{opacity:1}33%{opacity:1}40%{opacity:0;transform:scale(1)}100%{opacity:0}}
+.splash .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(20,23,15,0) 40%,rgba(20,23,15,.55) 62%,rgba(20,23,15,.88))}
+.splash .mark{position:absolute;left:0;right:0;bottom:120px;z-index:2;text-align:center;color:#fff;animation:up .5s .3s both cubic-bezier(.2,.8,.2,1)}
+.splash .mark .logo{font-size:44px;justify-content:center}
+.splash .mark .logo i{width:16px;height:16px}
+.splash .mark small{font-size:14px;opacity:.9}
+.splash .prog{position:absolute;left:40px;right:40px;bottom:70px;height:3px;background:rgba(255,255,255,.25);border-radius:3px;z-index:2;overflow:hidden}
+.splash .prog b{display:block;height:100%;background:var(--brasa);animation:pg 2.4s linear infinite}
+@keyframes pg{from{width:0}to{width:100%}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.timeline{font-size:13px;color:var(--ink2);margin-top:10px;max-width:390px}
+/* muse */
+.muse{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.prompt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.prompt pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--ink2);background:var(--pedra);padding:12px;border-radius:10px;margin-top:10px}
+.prod{margin-top:14px;background:var(--folha-deep);color:#fff;border-radius:14px;padding:22px;display:grid;grid-template-columns:180px 1fr;gap:22px;align-items:center}
+.prod img{border-radius:10px}
+.prod pre{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;opacity:.92;margin-top:8px}
+footer{padding:40px 0 70px;color:var(--ink2);font-size:13px}
+@media (max-width:900px){
+  .wrap{padding:0 16px}
+  .mood{grid-template-columns:1fr 1fr}.mood img{height:260px}
+  .rules{grid-template-columns:1fr}.pal{grid-template-columns:repeat(2,1fr)}
+  .type,.muse{grid-template-columns:1fr}
+  .prod{grid-template-columns:1fr}
+  .phone{width:358px;height:776px;box-shadow:0 0 0 6px #1c1f20,0 20px 40px rgba(20,23,15,.2)}
+  .ct{font-size:12px}.ct td,.ct th{padding:8px}
+}
+@media (prefers-reduced-motion:reduce){.splash .fr,.splash .prog b,.splash .mark{animation:none}.splash .f1{opacity:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="kick">Churrasquin · Linha visual Quintal 3 · versão definitiva</div>
+  <h1>Jardim claro, <em>inox</em> e brasa.</h1>
+  <p class="lede">Quintal premium brasileiro: parrilla de inox ao ar livre, folhagem tropical viva, luz de dia nítida. O produto aparece como nas fotos de estúdio: peça isolada sobre pedra clara. Sem escuro, sem névoa dourada, sem laje.</p>
+</div></header>
+
+<section><div class="wrap">
+  <div class="num">01 · MOODBOARD E PRINCÍPIOS</div>
+  <h2>As referências mandam</h2>
+  <div class="mood">
+    <figure><img src="a/ref-video-1.jpg" alt="Parrilla de inox com linguiça, espeto e frango pendurados, jardim tropical ao fundo"><figcaption>Vídeo 1 · frame 1</figcaption></figure>
+    <figure><img src="a/ref-video-4.jpg" alt="Frame do vídeo de referência"><figcaption>Vídeo 1 · frame 4</figcaption></figure>
+    <figure><img src="a/ref-video-8.jpg" alt="Frame do vídeo de referência"><figcaption>Vídeo 1 · frame 8</figcaption></figure>
+    <figure><img src="a/picanha.jpg" alt="Picanha crua sobre pedra clara"><figcaption>Produto · picanha</figcaption></figure>
+  </div>
+  <div class="rules">
+    <div class="rule"><div class="num">LUZ</div><h3>Dia claro, sol filtrado</h3><p>Manhã ou meio da tarde, sombra de folhagem. Altas luzes no inox, sombras abertas. Nada de contraluz dourado.</p></div>
+    <div class="rule"><div class="num">COR</div><h3>Natural e saturada</h3><p>Verde de folha, vermelho de carne, amarelo do milho, inox neutro. Sem filtro quente; branco equilibrado.</p></div>
+    <div class="rule"><div class="num">ENQUADRAMENTO</div><h3>Equipamento como herói</h3><p>Vertical, câmera na altura da grelha, inox ocupando a base, jardim no fundo com profundidade leve.</p></div>
+    <div class="rule"><div class="num">PESSOAS</div><h3>Mãos, não poses</h3><p>Mãos em ação, antebraço, avental. Rostos raros, fora de foco. Ninguém olhando para a câmera.</p></div>
+    <div class="rule"><div class="num">MATÉRIA</div><h3>Textura nítida</h3><p>Gordura da picanha, poro da pedra, escovado do inox, grão de sal. Fumaça leve e transparente, nunca neblina.</p></div>
+  </div>
+  <div class="avoid"><span><b>Evitar:</b></span><span>fundo preto e fogo dramático</span><span>pôr do sol, névoa, clima contemplativo</span><span>laje, churrasqueira improvisada, plástico</span><span>carne queimada ou cinzenta</span><span>quadrado vazio no lugar da foto</span></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="num">02 · PALETA</div>
+  <h2>Sálvia, levada para o jardim</h2>
+  <p class="note">Parte da B Sálvia aprovada: o creme vira pedra clara (casa com o fundo da picanha), o verde escurece para folhagem, o grafite vem do inox, e a brasa fica só para ação e calor.</p>
+  <div class="pal">
+    <div class="sw"><div class="c" style="background:#F3F2EE">Aa</div><div class="m"><b>Pedra clara</b> #F3F2EE<small>Fundo do app</small></div></div>
+    <div class="sw"><div class="c" style="background:#E2E1DC">Aa</div><div class="m"><b>Pedra</b> #E2E1DC<small>Fundo de foto, placeholders</small></div></div>
+    <div class="sw"><div class="c" style="background:#163A13;color:#fff">Aa</div><div class="m"><b>Folha profunda</b> #163A13<small>Banners, blocos fortes</small></div></div>
+    <div class="sw"><div class="c" style="background:#24521F;color:#fff">Aa</div><div class="m"><b>Folha</b> #24521F<small>Links, ativo, ícones</small></div></div>
+    <div class="sw"><div class="c" style="background:#2B2F31;color:#fff">Aa</div><div class="m"><b>Grafite inox</b> #2B2F31<small>Chips ativos, rodapés</small></div></div>
+    <div class="sw"><div class="c" style="background:#B8410F;color:#fff">Aa</div><div class="m"><b>Brasa</b> #B8410F<small>CTA, “em alta”. Viva #E4501A só decorativa</small></div></div>
+  </div>
+  <table class="ct">
+    <tr><th>Par</th><th>Uso</th><th>Contraste</th><th>Nível</th></tr>
+    <tr><td><span class="chip" style="background:#F3F2EE;color:#14170F;border:1px solid #ddd">Tinta #14170F / Pedra clara</span></td><td>Texto principal</td><td>16,17:1</td><td>AAA</td></tr>
+    <tr><td><span class="chip" style="background:#F3F2EE;color:#4A4F45;border:1px solid #ddd">Tinta 2 #4A4F45 / Pedra clara</span></td><td>Texto secundário</td><td>7,51:1</td><td>AAA</td></tr>
+    <tr><td><span class="chip" style="background:#F3F2EE;color:#24521F;border:1px solid #ddd">Folha / Pedra clara</span></td><td>Links</td><td>8,14:1</td><td>AAA</td></tr>
+    <tr><td><span class="chip" style="background:#163A13;color:#fff">Branco / Folha profunda</span></td><td>Banner</td><td>12,74:1</td><td>AAA</td></tr>
+    <tr><td><span class="chip" style="background:#B8410F;color:#fff">Branco / Brasa</span></td><td>Botões, selo</td><td>5,52:1</td><td>AA</td></tr>
+    <tr><td><span class="chip" style="background:#F3F2EE;color:#B8410F;border:1px solid #ddd">Brasa / Pedra clara</span></td><td>Texto de alerta</td><td>4,93:1</td><td>AA</td></tr>
+    <tr><td><span class="chip" style="background:#2B2F31;color:#fff">Branco / Grafite</span></td><td>Chip ativo</td><td>13,52:1</td><td>AAA</td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <div class="num">03 · TIPOGRAFIA E VOZ</div>
+  <h2>Geist, firme e direta</h2>
+  <div class="type">
+    <div class="scale">
+      <div><small>Display 44/800 −3,5%</small><span style="font-size:44px;font-weight:800;letter-spacing:-.035em">Fogo aceso.</span></div>
+      <div><small>Título 30/800 −3%</small><span style="font-size:30px;font-weight:800;letter-spacing:-.03em">Picanha</span></div>
+      <div><small>Seção 19/700 −2%</small><span style="font-size:19px;font-weight:700;letter-spacing:-.02em">Em alta no fim de semana</span></div>
+      <div><small>Corpo 15/400</small><span style="font-size:15px">Capa de gordura uniforme, fatie contra a fibra.</span></div>
+      <div><small>Rótulo 12/600 caixa alta</small><span style="font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--folha-ink)">Bovino · 1,2 kg</span></div>
+    </div>
+    <div class="voice">
+      <blockquote>“Sábado tem churrasco. A gente monta a lista.”<small>Direto: verbo na frente, sem rodeio.</small></blockquote>
+      <blockquote>“Picanha com capa de 1 dedo. É isso que você quer.”<small>Brasileiro: medida de quem faz, não de catálogo.</small></blockquote>
+      <blockquote>“Sal grosso, brasa alta, 4 minutos por lado. Pronto.”<small>Sofisticado sem ser esnobe: técnica exata, tom de amigo.</small></blockquote>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="num">04 · TELAS EM 390</div>
+  <h2>Início, ficha de corte e abertura</h2>
+  <div class="screens">
+    <div class="phone-wrap"><div class="phone"><div class="scroll">
+      <div class="hero">
+        <video src="a/ref.mp4" poster="a/ref-video-1.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Parrilla de inox no jardim"></video>
+        <div class="bar"><div class="logo"><i></i>churrasquin</div><div class="av">RB</div></div>
+        <div class="hi"><small>Bom dia, Rafa</small><div>Sábado tem<br>churrasco.</div></div>
+      </div>
+      <div class="body">
+        <div class="plan"><div><b>Planeje o churrasco</b><small>Convidados, cortes e quantidade em 1 minuto</small></div><div class="go">Começar</div></div>
+        <div class="sec"><h4>Em alta</h4><a href="#">Ver tudo</a></div>
+        <div class="rail">
+          <div class="card"><div class="ph"><img src="a/picanha.jpg" alt="Picanha"><span class="tag">Em alta</span></div><div class="t"><b>Picanha</b><small>Bovino · capa de gordura</small></div></div>
+          <div class="card"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="78" rx="34" ry="5" fill="#cfcdc6"/><path d="M18 60c4-18 22-30 40-28s26 14 24 26-16 18-34 18-34-4-30-16z" fill="#B9A9A3"/><path d="M24 56c8-12 22-18 36-16" stroke="#EFEAE6" stroke-width="5" fill="none" stroke-linecap="round"/></svg></div><div class="t"><b>Fraldinha</b><small>Bovino · suculenta</small></div></div>
+          <div class="card"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="78" rx="34" ry="5" fill="#cfcdc6"/><path d="M20 70c0-14 10-22 24-18 4-12 20-14 28-4 10 4 10 20 0 24-10 4-46 6-52-2z" fill="#BFAFA6"/><circle cx="36" cy="62" r="3" fill="#E2D8D2"/></svg></div><div class="t"><b>Linguiça</b><small>Suína · artesanal</small></div></div>
+          <div class="card"><div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><ellipse cx="50" cy="78" rx="34" ry="5" fill="#cfcdc6"/><rect x="22" y="40" width="56" height="32" rx="14" fill="#BBA9A2"/><path d="M28 48h44M28 56h44M28 64h44" stroke="#EFEAE6" stroke-width="2.5"/></svg></div><div class="t"><b>Costela</b><small>Bovino · fogo lento</small></div></div>
+        </div>
+        <div class="sec"><h4>Para acompanhar</h4></div>
+        <div class="chips"><span class="on">Legumes na grelha</span><span>Milho</span><span>Pão de alho</span><span>Farofa</span></div>
+        <div class="sec"><h4>Seu próximo</h4></div>
+        <div class="card" style="width:100%;display:flex"><div class="ph" style="width:120px;height:110px;flex:none"><img src="a/ref-video-8.jpg" alt="" style="object-position:50% 60%"></div><div class="t"><b>Churrasco do Léo</b><small>Sáb, 13h · 12 pessoas · 6 kg</small><small style="color:var(--folha-ink);font-weight:600;display:block;margin-top:6px">Lista 80% pronta</small></div></div>
+      </div>
+    </div>
+    <div class="tab"><div class="on"><i></i>Início</div><div><i></i>Cortes</div><div><i></i>Planejar</div><div><i></i>Perfil</div></div>
+    </div><span>Início · vídeo de referência em loop, degradê só no topo e na base</span></div>
+
+    <div class="phone-wrap"><div class="phone ficha"><div class="scroll">
+      <div class="big"><img src="a/picanha.jpg" alt="Picanha crua sobre pedra clara"><div class="back">‹</div></div>
+      <div class="sheet">
+        <div class="kick">Bovino · traseiro</div>
+        <h5>Picanha</h5>
+        <div class="sub">O corte mais pedido do Brasil. Capa de gordura é sabor.</div>
+        <div class="facts"><div><small>Por pessoa</small><b>350 g</b></div><div><small>Brasa</small><b>Alta</b></div><div><small>Tempo</small><b>8 min</b></div></div>
+        <p>Corte em bifes de 3 dedos a favor da capa, sal grosso na hora e grelha bem quente. Vire uma vez. Fatie contra a fibra.</p>
+      </div>
+    </div><div class="cta">Adicionar ao churrasco</div></div><span>Ficha de corte · foto de produto grande, fundo pedra contínuo</span></div>
+
+    <div class="phone-wrap"><div class="phone"><div class="splash">
+      <div class="fr f1"><img src="a/ref-video-1.jpg" alt=""></div>
+      <div class="fr f2"><img src="a/ref-video-4.jpg" alt=""></div>
+      <div class="fr f3"><img src="a/ref-video-8.jpg" alt=""></div>
+      <div class="shade"></div><div class="mark"><div class="logo"><i></i>churrasquin</div><small>Seu churrasco, bem planejado.</small></div>
+      <div class="prog"><b></b></div>
+    </div></div><span>Abertura · 2,4 s em loop para demonstração</span>
+    <p class="timeline">0–0,8 s frame 1 com leve zoom-out · 0,3 s logo sobe · 0,8 e 1,6 s cortes secos de 120 ms · 2,4 s entra o Início. Nítido, sem névoa, sem tom dourado.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="num">05 · DIREÇÃO PARA O MUSE</div>
+  <h2>Lifestyle coerente com o vídeo 1</h2>
+  <p class="note">Base comum para todas as cenas: <i>bright natural daylight, lush tropical Brazilian garden, modern stainless steel parrilla, crisp focus, natural saturated colors, neutral white balance, light transparent smoke, vertical 9:16, photorealistic, no golden hour, no fog, no dark background.</i></p>
+  <div class="muse">
+    <div class="prompt"><h3>1 · Parrilla de inox no jardim</h3><pre>Modern brushed stainless steel Argentine parrilla outdoors in a lush tropical Brazilian garden (banana leaves, palms, pink bougainvillea). Sausages, a skewer and a whole chicken hanging from steel hooks; ribs, bell peppers, corn and red onion on the grill. Bright mid-morning daylight, crisp, light smoke. Camera at grill height, vertical.</pre></div>
+    <div class="prompt"><h3>2 · Mãos colocando a picanha</h3><pre>Close-up of hands placing a thick fat-capped picanha steak with coarse salt onto a hot stainless steel grill grate. Forearm and linen apron visible, no face. Green tropical garden softly blurred behind. Sharp texture of fat and salt, daylight, natural colors.</pre></div>
+    <div class="prompt"><h3>3 · Mesa posta sob a árvore</h3><pre>Long wooden table set under a large mango tree in a contemporary Brazilian garden: sliced picanha on a board, grilled vegetables, farofa, vinaigrette, glasses of water and beer. Dappled clean daylight, people out of focus at the edges, lively, modern architecture in background.</pre></div>
+    <div class="prompt"><h3>4 · Detalhe de brasa nítido</h3><pre>Macro of glowing charcoal embers under a stainless steel grill grate, shot in daylight, sharp detail, orange embers against grey ash, light transparent smoke, a hint of green garden at the top of frame. Not dark, not moody.</pre></div>
+  </div>
+  <div class="prod">
+    <img src="a/picanha.jpg" alt="Padrão de foto de produto">
+    <div><h3>Lembrete: padrão de foto de PRODUTO</h3><pre>Raw [cut] isolated on light grey speckled stone surface (#D9D8D3 to #E2E1DC), three-quarter top view, soft diffused studio light from upper left, gentle contact shadow, razor sharp, natural meat color, no props, no garnish, square 1:1, generous margin. Mesmo fundo em todos os cortes: o card e a ficha usam essa pedra como cor de fundo.</pre></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Churrasquin · Quintal 3 · Geist · Proposta da banca. Não altera o app.</div></footer>
+</body>
+</html>
