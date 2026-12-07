@@ -1,5 +1,8 @@
 # Pacote 3 para o Muse
 
+## Princípio da marca (vale para tudo)
+O churrasquin faz parte do lifestyle do churrasco, como o copo de cerveja na mesa: está ali porque pertence àquele momento, seja um churrasco caríssimo ou um churrasco econômico de domingo. Nas imagens, cenas e no selo, a marca aparece de forma natural e presente (no celular sobre a mesa, no selo do stories, num detalhe da cena), nunca como anúncio forçado e nunca escondida. Nada de ostentação nem de cara de "churrasco de rico": é para todo mundo que acende a brasa.
+
 Regras gerais: uma imagem por vez; nada de grade/colagem; sem marca d'água; salvar no repositório marcusvalerio/churrasquin, branch **main**, na pasta indicada, e confirmar com o link do commit.
 
 ---
