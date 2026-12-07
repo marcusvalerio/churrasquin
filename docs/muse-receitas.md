@@ -1,17 +1,27 @@
 # 25 receitas para o churrasquin (com itens que passam pela brasa)
 
-## Prompt padrão para o Muse (uma receita por vez)
+## Duas imagens por receita (uma por vez)
 
+No app, a ficha da receita abre com a foto do prato pronto; arrastando para o lado aparecem os ingredientes. Por isso cada receita tem DUAS imagens, com o MESMO enquadramento, fundo, luz e escala, para a troca ficar perfeita.
+
+### Imagem 1 — prato pronto (`assets/receitas/[ARQUIVO].jpg`)
 ```
 Foto de produto em vista de cima (flat lay, 90°), mesmo fundo de pedra clara e mesma luz suave de estúdio das fotos de cortes (use assets/cortes/picanha.jpg como referência de luz e fundo).
-No centro, um prato de cerâmica clara com [RECEITA] pronta, bonita e realista.
-Em volta do prato, alinhados com espaçamento regular sobre a pedra, cada ingrediente usado, separado e bem visível, em pequenas porções reais (tigelinhas, colheres ou o item inteiro): [INGREDIENTES].
-Os itens que foram para a brasa aparecem já tostados/assados (marcas de grelha).
-Composição limpa, organizada, simétrica, sem talheres desnecessários, sem mãos, sem texto, sem rótulos, sem marca d'água. Formato quadrado 2048×2048.
+No centro, um prato de cerâmica clara com [RECEITA] pronta, bonita e realista, ocupando cerca de 60% do quadro, com fundo de pedra livre em volta.
+Composição limpa, sem talheres, sem mãos, sem texto, sem rótulos, sem marca d'água. Quadrado 2048×2048.
 Salvar em assets/receitas/[ARQUIVO].jpg no branch main do repositório marcusvalerio/churrasquin e confirmar com o link do commit.
 ```
 
-Gere UMA receita por vez, na ordem abaixo.
+### Imagem 2 — ingredientes (`assets/receitas/[ARQUIVO]-ingredientes.jpg`)
+```
+Mesma vista de cima, mesmo fundo de pedra clara, mesma luz e mesma escala da imagem do prato pronto desta receita (use-a como referência).
+Sem o prato: os ingredientes de [RECEITA] alinhados em grade organizada e simétrica sobre a pedra, cada um separado e bem visível, em pequenas porções reais (tigelinhas de cerâmica clara, colheres ou o item inteiro): [INGREDIENTES].
+Os itens que vão para a brasa aparecem já tostados, com marcas de grelha.
+Sem mãos, sem texto, sem rótulos, sem marca d'água. Quadrado 2048×2048.
+Salvar em assets/receitas/[ARQUIVO]-ingredientes.jpg no branch main do repositório marcusvalerio/churrasquin e confirmar com o link do commit.
+```
+
+Ordem: receita 1 imagem 1, receita 1 imagem 2, receita 2 imagem 1, e assim por diante.
 
 ## Lista
 
