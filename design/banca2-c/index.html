@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>churrasquin · Banca 2 · Proposta C</title>
+<meta name="theme-color" content="#E9ECEA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --aco:#E9ECEA; --aco2:#D5DAD7; --aco3:#B9C0BC; --painel:#FFFFFF; --recesso:#F4F6F5;
+  --tinta:#0F1412; --tinta2:#46504C; --linha:#C4CBC7; --fio:#DCE1DE;
+  --folha:#2D6A34; --folha-ink:#1F4E25; --folha-soft:#DCEBD9;
+  --sinal:#B93D0C; --sinal-soft:#FBE4D8;
+  --ambar:#FFB000; --sol:#FFFFFF; --sol-ink:#000000;
+  --f:'Inter',system-ui,-apple-system,sans-serif;
+  --r1:6px; --r2:10px; --r3:16px;
+  --e-out:cubic-bezier(.2,.8,.2,1); --e-io:cubic-bezier(.65,0,.35,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+@media (pointer:fine){html{overscroll-behavior:none}}
+body{margin:0;font-family:var(--f);font-feature-settings:"cv11","ss01";font-optical-sizing:auto;color:var(--tinta);background:var(--aco);line-height:1.5;-webkit-font-smoothing:antialiased;touch-action:manipulation;-webkit-tap-highlight-color:rgba(45,106,52,.12)}
+h1,h2,h3,h4{text-wrap:balance;margin:0;line-height:1.1;scroll-margin-top:24px;font-weight:700;letter-spacing:-.02em}
+p{text-wrap:pretty;margin:0}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--folha);outline-offset:2px;border-radius:4px}
+img{display:block;max-width:100%}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum","cv11","ss01","case";letter-spacing:-.02em}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--tinta);color:#fff;padding:10px 14px;border-radius:8px;z-index:99}
+.skip:focus{top:12px}
+
+/* ===== assinatura ===== */
+.lockup{display:inline-flex;align-items:center;gap:.36em;font-weight:700;letter-spacing:-.035em;line-height:1;color:currentColor;white-space:nowrap}
+.lockup svg{width:1.18em;height:1.18em;flex:none;overflow:visible}
+.lockup .arc{fill:none;stroke:currentColor;stroke-width:6;stroke-linecap:butt}
+.lockup .nd{stroke:var(--nd,var(--sinal));stroke-width:6;stroke-linecap:round}
+.lockup .hub{fill:currentColor}
+
+/* ===== documento ===== */
+.doc{max-width:1240px;margin:0 auto;padding:0 32px env(safe-area-inset-bottom)}
+.mast{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid var(--linha)}
+.mast .lockup{font-size:22px}
+.mast nav{display:flex;gap:2px;flex-wrap:wrap}
+.mast nav a{color:var(--tinta2);text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:6px;transition:background-color .15s,color .15s}
+.mast nav a:hover{background:var(--aco2);color:var(--tinta)}
+.sec{padding:80px 0;border-bottom:1px solid var(--linha)}
+.idx{display:flex;gap:12px;align-items:baseline;font-size:13px;font-weight:500;color:var(--tinta2);margin-bottom:16px}
+.idx b{color:var(--tinta);font-weight:600}
+.h1{font-size:clamp(44px,7.4vw,104px);font-weight:700;letter-spacing:-.045em;line-height:.92}
+.h2{font-size:clamp(30px,4vw,48px);font-weight:700;letter-spacing:-.035em;margin-bottom:16px;line-height:1}
+.h3{font-size:22px;font-weight:600;letter-spacing:-.02em;margin:64px 0 16px;display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--tinta);padding-top:12px}
+.h3 small{font-size:13px;font-weight:500;color:var(--tinta2);letter-spacing:0}
+.lede{font-size:clamp(18px,1.8vw,21px);color:var(--tinta2);max-width:58ch;margin-top:20px;line-height:1.45}
+.notes{margin-top:16px;font-size:14px;color:var(--tinta2);max-width:60ch}
+
+.open-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:end;padding-top:24px}
+.open-grid figure{margin:0;position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:#d9d4cc}
+.open-grid figure img{width:100%;height:100%;object-fit:cover}
+.open-grid figcaption{position:absolute;left:16px;bottom:14px;color:#fff;font-size:13px;font-weight:500;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.origem{margin:40px 0 0;padding:0;list-style:none;border-top:1px solid var(--tinta)}
+.origem li{display:grid;grid-template-columns:88px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:17px;line-height:1.4}
+.origem li b{font-size:13px;font-weight:600;letter-spacing:.02em;padding-top:3px}
+.origem li b.a{color:var(--tinta2)} .origem li b.b{color:var(--folha-ink)} .origem li b.n{color:var(--sinal)}
+@media (max-width:600px){.origem li{grid-template-columns:52px 1fr;font-size:16px}}
+@media (max-width:860px){.open-grid{grid-template-columns:1fr}.open-grid figure{aspect-ratio:16/11}.mast nav{display:none}}
+
+/* paleta */
+.pal{display:grid;grid-template-columns:repeat(10,1fr);border:1px solid var(--linha);border-radius:var(--r2);overflow:hidden;background:var(--painel)}
+.pal div{border-right:1px solid var(--linha);font-size:12px;line-height:1.35}
+.pal div:last-child{border-right:0}
+.pal i{display:block;height:96px;border-bottom:1px solid var(--linha)}
+.pal span{display:block;padding:8px 10px 10px}
+.pal b{display:block;font-size:13px;font-weight:600}
+@media (max-width:900px){.pal{grid-template-columns:repeat(5,1fr)}.pal div:nth-child(5){border-right:0}.pal div:nth-child(-n+5){border-bottom:1px solid var(--linha)}}
+@media (max-width:520px){.pal{grid-template-columns:repeat(2,1fr)}.pal div{border-bottom:1px solid var(--linha)}}
+.ctab{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}
+.ctab th,.ctab td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--linha)}
+.ctab th{font-size:12px;color:var(--tinta2);font-weight:500}
+.ctab td{white-space:nowrap}.ctab td:nth-child(4){white-space:normal}
+.ctab .chip{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:600;min-height:0}
+.ctab td:nth-child(3){text-align:right;padding-right:24px}
+.ok{color:var(--folha-ink);font-weight:600}
+.tabwrap{overflow-x:auto}
+
+/* tipografia */
+.tscale{border-top:1px solid var(--linha)}
+.tscale>div{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--linha)}
+.tscale code{font:500 12px/1.4 var(--f);color:var(--tinta2);font-variant-numeric:tabular-nums}
+.typenote{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:20px;font-size:15px;color:var(--tinta2)}
+.typenote b{color:var(--tinta)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--r2);overflow:hidden;margin-top:20px}
+.figs div{background:var(--painel);padding:14px 16px}
+.figs small{display:block;font-size:12px;color:var(--tinta2);margin-bottom:6px}
+.figs span{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1}
+@media (max-width:700px){.tscale>div,.typenote{grid-template-columns:1fr;gap:6px}}
+
+/* grid demo */
+.grid-demo{display:grid;grid-template-columns:1fr 2fr;gap:32px}
+.grid-demo b{font-weight:600}
+.gcol{display:grid;gap:var(--gt);grid-template-columns:repeat(var(--c),1fr);height:120px;padding:12px var(--g);background:var(--painel);border:1px solid var(--linha);border-radius:var(--r2);margin-top:8px}
+.gcol span{background:rgba(185,61,12,.08);border-inline:1px solid rgba(185,61,12,.4)}
+@media (max-width:700px){.grid-demo{grid-template-columns:1fr}}
+
+/* especimes de componentes */
+.spec-row{display:grid;grid-template-columns:220px 1fr;gap:24px;padding:24px 0;border-bottom:1px solid var(--linha)}
+.spec-row:first-of-type{border-top:1px solid var(--linha)}
+.spec-row h4{font-size:16px;font-weight:600}
+.spec-row p{font-size:13px;color:var(--tinta2);margin-top:6px}
+.states{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px 20px;align-items:start}
+.states figure{margin:0;display:grid;gap:8px}
+.states figure:has(.ch),.states figure:has(.sheet){grid-column:span 2;max-width:380px}
+.states figcaption{font-size:12px;color:var(--tinta2);font-weight:500}
+@media (max-width:760px){.spec-row{grid-template-columns:1fr;gap:12px}}
+
+/* logo */
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:var(--r2);overflow:hidden}
+.logo-grid>div{background:var(--painel);min-height:260px;padding:20px;display:grid;grid-template-rows:auto 1fr;gap:12px}
+.logo-grid>div>small{font-size:12px;color:var(--tinta2);font-weight:500}
+.logo-grid .stage{display:grid;place-items:center}
+.lg-head{width:100%;max-width:300px;border:1px solid var(--fio);border-radius:8px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;background:var(--aco)}
+.lg-head .lockup{font-size:19px}
+.lg-head span{font-size:12px;color:var(--tinta2);font-weight:500}
+.lg-open{width:180px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;position:relative;color:#fff;background:#111}
+.lg-open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75}
+.lg-open .lockup{position:absolute;left:14px;bottom:18px;font-size:22px;--nd:var(--ambar)}
+.icons{display:flex;gap:18px;align-items:end}
+.icons figure{margin:0;display:grid;gap:6px;justify-items:center;font-size:11px;color:var(--tinta2)}
+.appic{width:var(--s);height:var(--s);border-radius:calc(var(--s)*.225);background:var(--tinta);color:#fff;display:grid;place-items:center;align-content:center;gap:calc(var(--s)*.06);--nd:var(--ambar)}
+.appic svg{width:calc(var(--s)*.46);height:calc(var(--s)*.46);overflow:visible}
+.appic em{font-style:normal;font-weight:700;letter-spacing:-.035em;font-size:calc(var(--s)*.135);line-height:1}
+.appic.lt{background:var(--painel);color:var(--tinta);box-shadow:inset 0 0 0 1px var(--linha);--nd:var(--sinal)}
+.rules{margin:16px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;font-size:14px;color:var(--tinta2)}
+.rules b{display:block;color:var(--tinta);font-weight:600;margin-bottom:2px}
+@media (max-width:860px){.logo-grid,.rules{grid-template-columns:1fr}}
+
+/* fluxo */
+.flow{display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid var(--tinta);margin-top:8px}
+.flow div{padding:10px 12px 0 0;font-size:14px;color:var(--tinta2)}
+.flow b{display:block;font-size:16px;color:var(--tinta);font-weight:600}
+.flow .hot b{color:var(--sinal)}
+.motion{width:100%;border-collapse:collapse;font-size:14px}
+.motion td,.motion th{padding:10px 12px 10px 0;border-bottom:1px solid var(--linha);text-align:left;vertical-align:top}
+.motion th{font-size:12px;color:var(--tinta2);font-weight:500}
+@media (max-width:700px){.flow{grid-template-columns:1fr 1fr}}
+
+/* ===== protótipo ===== */
+.proto{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:start}
+.proto-side{position:sticky;top:24px}
+.jump{display:grid;margin-top:12px;border-top:1px solid var(--tinta)}
+.jump button{all:unset;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 4px;border-bottom:1px solid var(--linha);font-weight:500;font-size:15px;transition:background-color .15s,color .15s}
+.jump button:hover{background:var(--aco2)}
+.jump button:focus-visible{outline:2px solid var(--folha);outline-offset:-2px}
+.jump button[aria-current="true"]{font-weight:600;color:var(--sinal)}
+.jump small{font-size:13px;color:var(--tinta2);font-variant-numeric:tabular-nums}
+@media (max-width:900px){.proto{grid-template-columns:1fr}.proto-side{position:static;order:2}}
+
+.phone{width:406px;height:860px;padding:8px;border-radius:54px;background:#0F1412}
+.screen{width:390px;height:844px;border-radius:46px;overflow:hidden;position:relative;background:var(--aco);isolation:isolate}
+@media (max-width:440px){.doc{padding:0}.doc>.mast,.doc>main>.sec{padding-inline:16px}.phone{width:100%;height:auto;padding:0;border-radius:0;background:none}.screen{width:100%;border-radius:0}.proto-sec{padding-inline:0!important}.proto-sec>.proto>.proto-side,.proto-sec>header{padding:0 16px}}
+
+.status{position:absolute;inset:0 0 auto;height:48px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-weight:600;font-size:15px;z-index:30;pointer-events:none;font-variant-numeric:tabular-nums}
+.status:not(.on-photo){background:rgba(233,236,234,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}.status.on-photo{color:#fff}.status.sol{background:#fff}
+.view{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:56px 16px 120px;scrollbar-width:none}
+.view::-webkit-scrollbar{display:none}
+.view.enter{animation:vin .3s var(--e-out) both}
+.view.back{animation:vback .3s var(--e-out) both}
+@keyframes vin{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes vback{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+
+/* app bar */
+.bar{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:12px}
+.bar h1{font-size:30px;font-weight:700;letter-spacing:-.035em;flex:1;min-width:0}
+.ib{width:44px;height:44px;border-radius:10px;border:1px solid var(--linha);background:var(--painel);display:grid;place-items:center;flex:none;color:var(--tinta);transition:background-color .15s,transform .12s var(--e-out)}
+.ib:hover{background:var(--recesso)}
+.ib:active{transform:scale(.95);background:var(--aco2)}
+.ib svg{width:20px;height:20px}
+.kick{font-size:12px;font-weight:500;color:var(--tinta2);letter-spacing:0}
+
+/* tab bar */
+.tabs{position:absolute;left:0;right:0;bottom:0;z-index:20;padding:6px 8px calc(22px + env(safe-area-inset-bottom));background:rgba(244,246,245,.9);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-top:1px solid var(--linha);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;transition:transform .25s var(--e-out)}
+.tabs a{position:relative;display:grid;justify-items:center;gap:3px;padding:8px 0 4px;color:var(--tinta2);text-decoration:none;font-size:11px;font-weight:500;min-height:52px}
+.tabs a svg{width:22px;height:22px}
+.tabs a[aria-current="page"]{color:var(--tinta);font-weight:600}
+.tabs a[aria-current="page"]::before{content:"";position:absolute;top:-7px;left:30%;right:30%;height:2px;background:var(--tinta)}
+.tabs a.fire span.k{width:44px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--tinta);color:var(--ambar);transition:transform .12s var(--e-out)}
+.tabs a.fire:active span.k{transform:scale(.94)}
+.tabs a.fire svg{width:18px;height:18px}
+.tabs a.fire{padding-top:4px}
+.tabs.hide{transform:translateY(110%)}
+
+/* painéis */
+.panel{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r2);padding:16px;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center}
+.row>*{min-width:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.readout{border-top:1px solid var(--tinta);padding:8px 0 14px}
+.readout .big{display:block;font-weight:600;font-size:40px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01","cv11"}
+.readout small{display:block;font-size:12px;color:var(--tinta2);font-weight:500;margin-top:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 20px;border-radius:var(--r2);border:1px solid var(--linha);background:var(--painel);font-weight:600;font-size:16px;text-decoration:none;color:var(--tinta);transition:background-color .15s,border-color .15s,transform .12s var(--e-out)}
+.btn:hover{border-color:var(--aco3);background:var(--recesso)}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--folha);color:#fff;border-color:var(--folha)}
+.btn.pri:hover{background:var(--folha-ink);border-color:var(--folha-ink)}
+.btn.amb{background:var(--ambar);color:#000;border-color:var(--ambar)}
+.btn.amb:hover{background:#F2A600}
+.btn.ink{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.btn.full{width:100%}
+.btn svg{width:18px;height:18px}
+.btn[disabled],.btn[aria-disabled="true"]{background:var(--aco2);border-color:var(--aco2);color:#6B746F;cursor:not-allowed}
+
+/* stepper */
+.stepper{display:grid;grid-template-columns:56px 1fr 56px;align-items:stretch;height:64px;border:1px solid var(--linha);border-radius:var(--r2);background:var(--painel);overflow:hidden}
+.stepper button{border:0;background:none;display:grid;place-items:center;color:var(--tinta);transition:background-color .12s}
+.stepper button:first-child{border-right:1px solid var(--fio)}
+.stepper button:last-child{border-left:1px solid var(--fio)}
+.stepper button:hover{background:var(--recesso)}
+.stepper button:active{background:var(--aco2)}
+.stepper button:focus-visible{outline:2px solid var(--folha);outline-offset:-3px;border-radius:var(--r2)}
+.stepper button[disabled]{color:var(--aco3);cursor:not-allowed;background:none}
+.stepper svg{width:18px;height:18px}
+.stepper .val{display:flex;align-items:baseline;justify-content:center;gap:6px;overflow:hidden}
+.stepper .val b{font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:64px;font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+.stepper .val>span{font-size:14px;color:var(--tinta2);font-weight:500}
+.stepper.sm{height:48px;grid-template-columns:48px 1fr 48px}.stepper.sm .val b{font-size:22px;line-height:48px}
+.tick{display:inline-block;animation:tick .18s var(--e-out)}
+@keyframes tick{from{transform:translateY(var(--dir,-8px));opacity:0}to{transform:none;opacity:1}}
+
+/* segmented */
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;border:1px solid var(--linha);border-radius:var(--r2);padding:3px;gap:3px;background:var(--recesso)}
+.seg button{border:0;background:none;border-radius:7px;min-height:48px;font-weight:500;font-size:14px;color:var(--tinta2);padding:4px 6px;line-height:1.2;transition:background-color .15s,color .15s}
+.seg button:hover{color:var(--tinta);background:rgba(15,20,18,.04)}
+.seg button[aria-pressed="true"]{background:var(--tinta);color:#fff;font-weight:600}
+.seg button small{display:block;font-weight:500;font-size:12px;opacity:.8;font-variant-numeric:tabular-nums}
+
+/* chips (filtro) */
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:0 -16px 12px;padding-inline:16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:36px;padding:0 12px;border-radius:6px;border:1px solid var(--linha);background:var(--painel);font-weight:500;font-size:14px;color:var(--tinta2);transition:background-color .15s,color .15s,border-color .15s}
+.chip:hover{border-color:var(--aco3);color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.search{display:flex;align-items:center;gap:8px;background:var(--painel);border:1px solid var(--linha);border-radius:var(--r2);padding:0 12px;min-height:48px;margin-bottom:10px}
+.search:focus-within{border-color:var(--folha);box-shadow:0 0 0 1px var(--folha)}
+.search input{border:0;outline:0;background:none;flex:1;min-width:0;font-size:16px;min-height:46px}
+.search svg{width:18px;height:18px;color:var(--tinta2)}
+
+/* ficha (lista) */
+.flist{display:grid;border-top:1px solid var(--linha)}
+.frow{display:grid;grid-template-columns:84px 1fr auto;gap:14px;align-items:center;border-bottom:1px solid var(--linha);padding:10px 0;text-decoration:none;color:inherit;transition:background-color .15s;content-visibility:auto;contain-intrinsic-size:auto 105px}
+.frow:hover{background:rgba(255,255,255,.5)}
+.frow:active{background:var(--painel)}
+.frow img{width:84px;height:84px;object-fit:cover;border-radius:6px;background:#eceae5}
+.frow h3{font-size:18px;font-weight:600;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frow>div{min-width:0}
+.code{font-size:12px;color:var(--tinta2);font-weight:500;font-variant-numeric:tabular-nums}
+.bars{display:flex;gap:12px;margin-top:6px}
+.bars span{display:flex;align-items:center;gap:5px;font-size:12px;color:var(--tinta2);font-weight:500}
+.seg5{display:inline-flex;gap:2px}
+.seg5 i{width:8px;height:4px;background:var(--aco3)}
+.seg5 i.on{background:var(--tinta)}
+.added{font-size:12px;font-weight:600;color:var(--folha-ink);display:flex;align-items:center;gap:4px;padding-right:2px}
+.added svg{width:14px;height:14px}
+
+/* ficha técnica */
+.ft-photo{margin:-56px -16px 0;position:relative;aspect-ratio:1/1;background:#eceae5;overflow:hidden}
+.ft-photo img{width:100%;height:100%;object-fit:cover;animation:ph .5s var(--e-out) both}
+@keyframes ph{from{transform:scale(1.04)}to{transform:none}}
+.ft-photo .ib{position:absolute;top:54px;left:16px;background:rgba(255,255,255,.92);border-color:transparent}
+.ft-card{padding:16px 0 0}
+.ft-card h1{font-size:44px;font-weight:700;letter-spacing:-.045em;line-height:1;margin-top:4px}
+.spec{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--tinta);border-bottom:1px solid var(--linha);margin:16px 0}
+.spec div{padding:8px 10px 10px 0}
+.spec div+div{padding-left:10px;border-left:1px solid var(--linha)}
+.spec b{display:block;font-size:26px;font-weight:600;letter-spacing:-.035em;line-height:1.1;font-variant-numeric:tabular-nums}
+.spec span{font-size:12px;color:var(--tinta2);font-weight:500}
+.kv{display:grid;grid-template-columns:72px 1fr;gap:10px 12px;font-size:15px;border-top:1px solid var(--linha);padding-top:14px;margin-top:14px}
+.kv dt{font-size:12px;color:var(--tinta2);font-weight:500;padding-top:3px}
+.kv dd{margin:0}
+.map{background:var(--painel);border:1px solid var(--linha);border-radius:var(--r2);padding:8px;margin-top:8px}
+.map svg{width:100%;height:auto;display:block}
+.map .rg{fill:#fff;stroke:var(--aco3);stroke-width:1.2}
+.map .rg.hl{fill:var(--sinal);stroke:#7a2807;animation:hl .9s var(--e-out) both}
+@keyframes hl{from{opacity:0}to{opacity:1}}
+.map .far{fill:var(--aco2)}
+.map .body{fill:none;stroke:var(--tinta);stroke-width:2}
+.map text{font-family:var(--f);font-weight:600;font-size:15px;fill:var(--tinta)}
+.map .lbl{fill:#fff;paint-order:stroke;stroke:#7a2807;stroke-width:3px}
+.sub{font-size:13px;font-weight:600;margin:20px 0 4px;display:flex;justify-content:space-between}
+.sub span{font-weight:500;color:var(--tinta2)}
+
+/* hoje */
+.hero{margin:-56px -16px 0;height:380px;position:relative;overflow:hidden;color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,0) 28%,rgba(0,0,0,0) 48%,rgba(10,14,12,.82))}
+.hero .top{position:absolute;top:54px;left:16px;right:16px;z-index:1;display:flex;justify-content:space-between;align-items:center}
+.hero .top .lockup{font-size:20px;--nd:var(--ambar)}
+.hero .top span{font-size:13px;font-weight:500;opacity:.9}
+.hero .cap{position:absolute;left:16px;right:16px;bottom:16px;z-index:1}
+.hero .cap h1{font-size:38px;font-weight:700;letter-spacing:-.04em}
+.hero .cap p{font-size:15px;opacity:.92;margin-top:6px;font-variant-numeric:tabular-nums}
+.rail{display:grid;grid-template-columns:repeat(4,1fr);margin:0 -16px 16px;background:var(--painel);border-bottom:1px solid var(--linha)}
+.rail a{display:grid;gap:8px;text-decoration:none;color:var(--tinta2);font-size:12px;font-weight:500;padding:0 0 12px 16px}
+.rail a i{height:3px;background:var(--aco2);margin-left:-16px}
+.rail a.done i{background:var(--folha)}
+.rail a.now{color:var(--tinta);font-weight:600}
+.rail a.now i{background:linear-gradient(90deg,var(--folha) 50%,var(--aco2) 50%)}
+.next{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.next h2{font-size:22px;font-weight:600;letter-spacing:-.025em}
+.meas{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:8px}
+.meas a{display:grid;grid-template-columns:1fr auto;align-items:end;gap:2px 8px;border-top:1px solid var(--tinta);padding:8px 0 14px;text-decoration:none;color:inherit}
+.meas small{grid-column:1/-1;font-size:12px;color:var(--tinta2);font-weight:500}
+.meas .num{font-size:30px;font-weight:600;line-height:1;letter-spacing:-.04em}
+.meas svg{width:16px;height:16px;color:var(--tinta2);transition:transform .15s var(--e-out)}
+.meas a:hover svg{transform:translateX(2px)}
+.feat{display:block;margin:4px -16px 0;position:relative;color:#fff;text-decoration:none}
+.feat img{width:100%;height:240px;object-fit:cover}
+.feat div{position:absolute;inset:auto 16px 14px 16px;display:flex;justify-content:space-between;align-items:end}
+.feat b{font-size:26px;letter-spacing:-.035em}
+.feat span{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.feat::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.6))}
+.feat div{z-index:1}
+.sect-t{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 10px}
+.sect-t h2{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.sect-t a{font-size:14px;font-weight:600;color:var(--folha-ink);text-decoration:none}
+.hscroll{display:grid;grid-auto-flow:column;grid-auto-columns:140px;gap:12px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.hscroll::-webkit-scrollbar{display:none}
+.mini{scroll-snap-align:start;text-decoration:none;color:inherit}
+.mini img{width:140px;height:140px;object-fit:cover;border-radius:6px}
+.mini div{padding:8px 0}
+.mini b{font-size:15px;font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* planejar */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:16px}
+.steps span{height:3px;background:var(--aco2);transform-origin:left}
+.steps span.on{background:var(--tinta);animation:grow .35s var(--e-out) both}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.q{font-size:30px;font-weight:700;letter-spacing:-.035em;margin:4px 0 20px}
+.lbl{font-size:13px;font-weight:600;color:var(--tinta);margin:20px 0 8px;display:flex;justify-content:space-between}
+.lbl small{font-weight:500;color:var(--tinta2)}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px}
+.pick button{position:relative;border:0;background:none;padding:0;text-align:left;min-height:44px;transition:transform .12s var(--e-out)}
+.pick button:active{transform:scale(.98)}
+.pick img{width:100%;height:120px;object-fit:cover;background:#eceae5;border-radius:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
+.pick span{display:block;padding:8px 0 0;font-weight:600;font-size:15px}
+.pick small{display:block;font-size:12px;color:var(--tinta2);font-weight:500;font-variant-numeric:tabular-nums}
+.pick button[aria-pressed="true"] img{outline-color:var(--folha)}
+.pick button[aria-pressed="true"]::after{content:"";position:absolute;top:8px;right:8px;width:24px;height:24px;border-radius:6px;background:var(--folha) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/14px no-repeat;animation:pop .2s var(--e-out)}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.sumtab{width:100%;border-collapse:collapse;font-size:15px}
+.sumtab td{padding:10px 0;border-bottom:1px solid var(--fio)}
+.sumtab td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.sumtab tr.tot td{border-bottom:0;border-top:1px solid var(--tinta);font-weight:700;font-size:17px}
+.foot{position:sticky;bottom:0;z-index:3;margin:16px -16px -120px;padding:12px 16px 112px;background:var(--aco);border-top:1px solid var(--linha)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:61px;top:10px;bottom:10px;width:1px;background:var(--aco3)}
+.tl li{display:grid;grid-template-columns:50px 24px 1fr;gap:6px;align-items:start;padding:8px 0}
+.tl time{font-weight:600;font-size:15px;text-align:right;font-variant-numeric:tabular-nums}
+.tl i{width:9px;height:9px;background:var(--painel);border:1.5px solid var(--tinta);margin:6px 0 0 7px;position:relative;z-index:1}
+.tl li.fire i{border-color:var(--sinal);background:var(--sinal)}
+.tl li.serve i{border-color:var(--folha);background:var(--folha)}
+.tl b{display:block;font-size:15px;font-weight:600}
+.tl small{color:var(--tinta2);font-size:13px}
+.time-in{font-size:56px;font-weight:600;letter-spacing:-.04em;border:1px solid var(--linha);background:var(--painel);border-radius:var(--r2);padding:4px 12px;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.time-in:focus{outline:none;border-color:var(--folha);box-shadow:0 0 0 1px var(--folha)}
+
+/* na brasa (modo sol) */
+.view.sol{background:var(--sol);color:var(--sol-ink)}
+.sol .kick{color:#000}
+.sol .bar h1{font-size:30px}
+.solbadge{font-size:12px;font-weight:600;border:1.5px solid #000;border-radius:4px;padding:3px 6px}
+.ch{border:2px solid #000;border-radius:12px;padding:14px;margin-bottom:12px;background:#fff}
+.ch.done{background:var(--ambar)}
+.ch.run{border-color:#000;box-shadow:inset 4px 0 0 var(--ambar)}
+.ch-h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ch-h b{font-size:20px;font-weight:700;letter-spacing:-.025em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ch-n{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.ch-body{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin-top:2px}
+.clock{font-weight:600;font-size:76px;line-height:1;letter-spacing:-.055em;font-variant-numeric:tabular-nums;font-feature-settings:"tnum","ss01"}
+.ring{width:64px;height:64px}
+.ring circle{fill:none;stroke-width:6}
+.ring .bg{stroke:#e2e2e2}
+.ring .fg{stroke:#000;stroke-linecap:butt;transform:rotate(-90deg);transform-origin:center;transform-box:fill-box}
+.ch-ctl{display:grid;grid-template-columns:2fr 1fr 1fr;border:2px solid #000;border-radius:10px;overflow:hidden;margin-top:12px}
+.ch-ctl button{min-height:60px;border:0;background:#fff;font-weight:600;font-size:18px;display:flex;align-items:center;justify-content:center;gap:6px;font-variant-numeric:tabular-nums;transition:background-color .1s}
+.ch-ctl button+button{border-left:2px solid #000}
+.ch-ctl button:active{background:#e8e8e8}
+.ch-ctl button.go{background:#000;color:#fff}
+.ch-ctl button.go:active{background:#333}
+.ch-ctl svg{width:20px;height:20px}
+.ch .hint{font-size:15px;font-weight:500;margin-top:6px}
+.thermo{border:2px solid #000;border-radius:12px;padding:14px;margin-bottom:16px}
+.tscale-b{position:relative;height:40px;margin:14px 0 8px;border:2px solid #000;border-radius:6px;overflow:hidden;background:repeating-linear-gradient(90deg,#000 0 1px,transparent 1px 10%) 0 100%/100% 8px no-repeat,#fff}
+.tscale-b .needle{position:absolute;top:0;bottom:0;left:0;width:3px;background:#000;transition:transform .3s var(--e-out)}
+.tscale-b .zone{position:absolute;top:0;bottom:0;left:0;background:var(--ambar);transform-origin:left;transition:transform .3s var(--e-out);width:100%}
+.tscale-b .tgt{position:absolute;top:0;bottom:0;width:0;border-left:3px solid var(--sinal)}
+.tread{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tread .clock{font-size:64px}
+.sol .seg{background:#fff;border:2px solid #000;padding:0;gap:0;border-radius:10px;overflow:hidden}
+.sol .seg button{color:#000;border-radius:0;min-height:60px;font-size:16px}
+.sol .seg button+button{border-left:2px solid #000}
+.sol .seg button[aria-pressed="true"]{background:#000;color:#fff}
+.sol .stepper{border:2px solid #000;height:60px}
+.sol .stepper button{border-color:#000!important;border-width:2px!important;color:#000}
+.sol .stepper .val b{line-height:60px;font-size:20px}
+.sol select{font-weight:600}
+
+/* receitas */
+.rlist{border-top:1px solid var(--linha)}
+.rcard{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--linha);text-decoration:none;color:inherit;transition:background-color .15s}
+.rcard:hover{background:rgba(255,255,255,.5)}
+.rcard h3{font-size:18px;font-weight:600;letter-spacing:-.02em;margin:2px 0 4px}
+.rcard p{font-size:14px;color:var(--tinta2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rcard>div{min-width:0}
+.rmeta{text-align:right;font-size:12px;color:var(--tinta2);white-space:nowrap;font-weight:500}
+.rmeta svg{width:20px;height:20px;color:var(--tinta2)}
+.rmeta b{display:block;font-size:26px;font-weight:600;letter-spacing:-.04em;color:var(--tinta);line-height:1;font-variant-numeric:tabular-nums}
+.ing{list-style:none;padding:0;margin:0}
+.ing li{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--fio);font-size:15px}
+.ing li b{font-variant-numeric:tabular-nums;text-align:right;font-size:15px;font-weight:600}
+.passos{padding-left:0;list-style:none;counter-reset:p;margin:0}
+.passos li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:10px;padding:8px 0;font-size:15px}
+.passos li::before{content:counter(p);font-weight:600;color:var(--sinal);font-variant-numeric:tabular-nums}
+.ptitle{font-size:13px;font-weight:600;margin-bottom:4px;display:flex;justify-content:space-between}
+.ptitle span{color:var(--tinta2);font-weight:500;font-variant-numeric:tabular-nums}
+
+/* lista */
+.chk{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid var(--fio);cursor:pointer;min-height:52px}
+.chk input{appearance:none;width:22px;height:22px;border:1.5px solid var(--tinta);border-radius:5px;margin:0;display:grid;place-items:center;background:#fff;cursor:pointer;transition:background-color .12s,border-color .12s}
+.chk input:checked{background:var(--folha);border-color:var(--folha)}
+.chk input:checked::after{content:"";width:10px;height:6px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.chk span{min-width:0;overflow-wrap:anywhere}
+.chk.ok span{color:var(--tinta2);text-decoration:line-through;text-decoration-color:var(--aco3)}
+.chk b{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chk.ok b{color:var(--tinta2)}
+.glabel{font-size:13px;font-weight:600;color:var(--tinta);margin:22px 0 0;padding-bottom:6px;border-bottom:1px solid var(--tinta)}
+.meter{height:3px;background:var(--aco2);overflow:hidden;margin-top:10px}
+.meter i{display:block;height:100%;background:var(--folha);transform-origin:left;transition:transform .3s var(--e-out)}
+.lhead{display:flex;justify-content:space-between;align-items:baseline}
+.lhead .num{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.toast{position:absolute;left:16px;right:16px;bottom:108px;z-index:40;background:var(--tinta);color:#fff;border-radius:var(--r2);padding:10px 8px 10px 14px;font-weight:500;font-size:15px;display:flex;justify-content:space-between;gap:12px;align-items:center;transform:translateY(16px);opacity:0;pointer-events:none;transition:transform .22s var(--e-out),opacity .18s}
+.toast.on{transform:none;opacity:1;pointer-events:auto}
+.toast button{background:none;border:0;color:var(--ambar);font-weight:600;min-height:40px;padding:0 8px}
+.empty{padding:24px 0;color:var(--tinta2)}
+.empty a{color:var(--folha-ink);font-weight:600}
+
+/* sheet */
+.scrim{position:absolute;inset:0;z-index:60;background:rgba(15,20,18,.4);opacity:0;transition:opacity .22s}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:61;background:var(--painel);border-radius:16px 16px 0 0;padding:8px 16px 32px;transform:translateY(100%);transition:transform .32s var(--e-out)}
+.sheet.on{transform:none}.scrim.on{opacity:1}
+.sheet .grab{width:36px;height:4px;border-radius:2px;background:var(--aco3);margin:0 auto 14px}
+.sheet h2{font-size:24px;letter-spacing:-.03em}
+.sheet .shd{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-bottom:16px}
+.sheet .shd img{width:64px;height:64px;object-fit:cover;border-radius:6px}
+.sheet .res{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--tinta);margin:16px 0;padding-top:8px}
+.sheet .res .num{font-size:40px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.sheet .res small{font-size:13px;color:var(--tinta2)}
+.sheet .acts{display:grid;grid-template-columns:1fr 2fr;gap:8px}
+
+
+/* estado do corte: cru / na brasa / pronto */
+.st{position:relative;display:inline-block;flex:none;width:var(--st,44px);height:var(--st,44px)}
+.st img{width:100%;height:100%;object-fit:cover;border-radius:6px;transition:filter .3s}
+.st svg{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);transform:rotate(-90deg);pointer-events:none}
+.st .rb{fill:none;stroke:transparent;stroke-width:2.5}
+.st .rf{fill:none;stroke:var(--sinal);stroke-width:2.5}
+.st em{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-style:normal;font-size:9px;font-weight:600;line-height:1;padding:2px 4px;border-radius:3px;background:var(--painel);color:var(--tinta2);box-shadow:inset 0 0 0 1px var(--linha);white-space:nowrap}
+.st-brasa img{filter:sepia(.35) saturate(1.35) hue-rotate(-12deg) brightness(.92)}
+.st-brasa em{background:var(--sinal);color:#fff;box-shadow:none}
+.st-pronto img{filter:sepia(.55) saturate(1.2) hue-rotate(-18deg) brightness(.78) contrast(1.05)}
+.st-pronto .rf{stroke:var(--folha)}
+.st-pronto em{background:var(--folha);color:#fff;box-shadow:none}
+.sol .st em{box-shadow:inset 0 0 0 1px #000;color:#000}.sol .st-brasa em,.sol .st-pronto em{color:#fff}
+.glist{list-style:none;margin:0;padding:0;border-top:1px solid var(--linha)}
+.glist a{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linha);text-decoration:none;color:inherit}
+.glist .st{--st:52px}
+.glist b{display:block;font-weight:600}
+.glist small{font-size:13px;color:var(--tinta2)}
+.glist time{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.calc{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px;margin-top:24px}
+.calc div{border-top:1px solid var(--tinta);padding-top:8px}
+.calc small{display:block;font-size:12px;color:var(--tinta2);font-weight:500}
+.calc b{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.calc span{font-size:12px;color:var(--tinta2);margin-left:2px}
+.pmap{margin:0 0 16px;padding:0 0 12px;background:var(--aco);border-bottom:1px solid var(--linha)}
+.pmap .map{margin-top:4px;padding:4px}
+.pmap .map svg{max-height:150px}
+.stbar{display:flex;gap:16px;font-size:14px;font-weight:600;border-top:2px solid #000;border-bottom:2px solid #000;padding:8px 0;margin-bottom:12px}
+.stbar span{display:flex;align-items:center;gap:6px}
+.stbar i{width:10px;height:10px;border:2px solid #000}
+.stbar .d-brasa{background:var(--sinal);border-color:var(--sinal)}.stbar .d-pronto{background:var(--folha);border-color:var(--folha)}
+.ch .st{--st:40px}
+.tl li.has div .st{float:right;--st:40px;margin:0 0 4px 8px}
+.chk .lf{display:flex;align-items:center;gap:12px;min-width:0}
+.chk .lf .st{--st:40px}
+.chk.wf{padding-block:10px}
+
+/* abertura */
+.open{position:absolute;inset:0;z-index:50;background:#000;color:#fff;display:grid;align-content:end;padding:0 20px 44px}
+.open img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 1.6s var(--e-out) both}
+@keyframes kb{from{transform:scale(1.06)}to{transform:none}}
+.open::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,0) 30%,rgba(0,0,0,.86) 76%)}
+.open>*:not(img){position:relative;z-index:2}
+.open .lockup{font-size:46px;--nd:var(--ambar)}
+.open .lockup .nd{transform-origin:36px 40px;transform-box:view-box;animation:sweep 1s .25s var(--e-out) both}
+@keyframes sweep{from{transform:rotate(-150deg)}to{transform:none}}
+.open p{font-size:17px;opacity:.9;margin:14px 0 24px;max-width:30ch}
+.open .rise{animation:rise .55s var(--e-out) both}
+.open .d1{animation-delay:.1s}.open .d2{animation-delay:.22s}.open .d3{animation-delay:.34s}
+@keyframes rise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+.open.out{opacity:0;transition:opacity .3s;pointer-events:none}
+.open .meta{display:flex;gap:16px;font-size:13px;opacity:.8;margin-bottom:16px;font-variant-numeric:tabular-nums}
+
+/* desktop */
+.desk-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--aco3);background:var(--aco)}
+.desk{width:1176px;min-height:760px;display:grid;grid-template-columns:196px 1fr 320px;background:var(--aco)}
+.desk aside.nav{background:var(--recesso);border-right:1px solid var(--linha);padding:20px 12px;display:grid;align-content:start;gap:2px}
+.desk aside.nav .lockup{font-size:20px;padding:4px 10px 20px}
+.desk aside.nav a{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:6px;font-weight:500;font-size:14px;color:var(--tinta2);text-decoration:none}
+.desk aside.nav a:hover{background:var(--aco2)}
+.desk aside.nav a.on{background:var(--painel);color:var(--tinta);font-weight:600;box-shadow:inset 0 0 0 1px var(--linha)}
+.desk aside.nav svg{width:18px;height:18px}
+.desk main{padding:24px;min-width:0;display:grid;gap:16px;align-content:start}
+.desk h3{white-space:nowrap}.desk .btn{white-space:nowrap}.desk .readout .big{font-size:32px;white-space:nowrap}.desk .side img{height:240px!important}
+.desk .k3{display:grid;grid-template-columns:repeat(4,1fr);gap:0 20px}
+.desk .side{border-left:1px solid var(--linha);background:var(--painel)}
+.desk .side img{width:100%;height:300px;object-fit:cover}
+
+/* crivo */
+.gate{margin:0;padding:0;list-style:none;border-top:1px solid var(--tinta)}
+.gate li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--linha);font-size:15px}
+.gate b{font-weight:600}
+.gate s{color:var(--tinta2)}
+@media (max-width:700px){.gate li{grid-template-columns:1fr;gap:2px}}
+footer.end{padding:40px 0 64px;color:var(--tinta2);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#prototipo">Pular para o protótipo</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V20h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 14c0-5 4-9 10-9 4 0 6 2 6 5 0 5-6 9-12 9-2.5 0-4-2-4-5z"/><path d="M9 15c2-1 4-3 5-6" stroke-linecap="round"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5 1-8.5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10" /></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3.5 6 1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.5-5.8"/><path d="M4 4v4h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3.2 2.6 3.5 6"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="doc">
+  <header class="mast">
+    <span class="lockup" role="img" aria-label="churrasquin"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="arc" cx="36" cy="40" r="28" stroke-dasharray="132 44" transform="rotate(150 36 40)"/><path class="nd" d="M36 40 L52 22"/><circle class="hub" cx="36" cy="40" r="5"/></svg><span aria-hidden="true">churrasquin</span></span>
+    <nav aria-label="Seções do documento"><a href="#origem">Origem</a><a href="#sistema">Sistema</a><a href="#logo">Logo</a><a href="#prototipo">Protótipo</a><a href="#desktop">Desktop</a><a href="#crivo">Crivo</a></nav>
+  </header>
+
+  <main id="main">
+  <section class="sec" id="origem" aria-labelledby="t-orig">
+    <div class="idx"><b>Banca 2 · Proposta C</b><span>mistura de A e B, revisada pelo cliente</span></div>
+    <div class="open-grid">
+      <div>
+        <h1 class="h1" id="t-orig">Instrumento preciso, carne em primeiro plano.</h1>
+        <p class="lede">A estrutura, as cores e a assinatura da B. Os controles agora são de instrumento de medida, não de fogão antigo: finos, planos, com o número no centro. Uma fonte só, Inter, com algarismos tabulares.</p>
+        <ul class="origem">
+          <li><b class="b">Da B</b><span>Paleta aço, folha, sinal e âmbar; fluxo “Churrasco de hoje” em 4 etapas; abas; modo sol na brasa; dados reais.</span></li>
+          <li><b class="b">Da B</b><span>Logo do mostrador com ponteiro, agora sempre como assinatura completa: símbolo + “churrasquin”.</span></li>
+          <li><b class="a">Da A</b><span>Só a foto de corte grande sobre pedra clara como destaque. A serif e o layout editorial saíram.</span></li>
+          <li><b class="n">Novo</b><span>Steppers e segmentados planos de 1 px, chips retos, sheet de quantidade, medidas em régua (fio + número) no lugar dos visores afundados.</span></li>
+          <li><b class="n">Saiu</b><span>Inox escovado, dials redondos, sombras internas, JetBrains Mono, pílulas e grade de cards com ícone.</span></li>
+        </ul>
+      </div>
+      <figure><img src="a/picanha-800.webp" width="800" height="800" alt="Peça de picanha crua com a capa de gordura, sobre pedra clara" fetchpriority="high"><figcaption>Picanha · ficha 01 · rende 68%</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec" id="sistema" aria-labelledby="t-sis">
+    <div class="idx"><b>02</b><span>Sistema</span></div>
+    <h2 class="h2" id="t-sis">Aço, folha, sinal e âmbar</h2>
+    <p class="lede" style="margin:0 0 28px">A paleta da B sem mudança de cor. Um ajuste: entra <b>Fio #DCE1DE</b> para divisões internas de controle, mais leve que a Linha. Contrastes calculados ao vivo (WCAG 2.x).</p>
+    <div class="pal" id="swatches"></div>
+    <div class="tabwrap" role="region" aria-label="Tabela de contraste" tabindex="0"><table class="ctab" id="ctab"><thead><tr><th scope="col">Par</th><th scope="col">Amostra</th><th scope="col">Razão</th><th scope="col">Uso</th><th scope="col">Nível</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 class="h3">Tipografia <small>Inter · uma família · 400 / 500 / 600 / 700</small></h3>
+    <div class="tscale">
+      <div><code>Display 44–104 / 700 / −4,5%</code><span style="font-size:56px;font-weight:700;letter-spacing:-.045em;line-height:1">Picanha na brasa</span></div>
+      <div><code>Título 30 / 700 / −3,5%</code><span style="font-size:30px;font-weight:700;letter-spacing:-.035em">Quem vem?</span></div>
+      <div><code>Seção 20 / 600 / −2,5%</code><span style="font-size:20px;font-weight:600;letter-spacing:-.025em">Para a grelha hoje</span></div>
+      <div><code>Texto 15–16 / 400 / 1,5</code><span>Cobre a parte de cima da alcatra, músculo que trabalha pouco: fibras finas e macias.</span></div>
+      <div><code>Rótulo 12–13 / 500</code><span style="font-size:13px;font-weight:500;color:var(--tinta2)">kg de carne crua · alvo 57 °C</span></div>
+      <div><code>Medida 40 / 600 / tnum</code><span class="num" style="font-size:40px;font-weight:600;letter-spacing:-.04em">7,35 kg</span></div>
+      <div><code>Timer 76 / 600 / tnum + ss01</code><span class="num" style="font-size:76px;font-weight:600;letter-spacing:-.055em;line-height:1">18:00</span></div>
+    </div>
+    <div class="typenote">
+      <p><b>Por que Inter e não Sora.</b> Sora é geométrica e arredondada: fica simpática em título, mas os algarismos são largos e o 1 e o 7 perdem desenho em 76 px. Inter tem eixo óptico (14–32), algarismos tabulares de verdade e alternativas que deixam número de medida limpo. Uma família só faz a precisão vir do ritmo, não da troca de fonte.</p>
+      <p><b>Números.</b> Todo kg, R$, minuto, hora e °C usa <code>tnum</code>: o timer não “dança” enquanto conta. <code>ss01</code> abre 6 e 9 e diferencia o 1; <code>cv11</code> usa o “a” de um andar no texto. Unidade sempre em 500 menor, ao lado do número: o número manda.</p>
+    </div>
+    <div class="figs" aria-label="Comparação de algarismos">
+      <div><small>Proporcional (padrão)</small><span>11:11 → 18:08</span></div>
+      <div><small>tnum + ss01 (usado)</small><span class="num">11:11 → 18:08</span></div>
+    </div>
+
+    <h3 class="h3">Grid <small>base 4 px</small></h3>
+    <div class="grid-demo">
+      <div><b>Celular 390</b><p class="notes" style="margin:4px 0 0">4 colunas · margem 16 · gutter 16 · alvos ≥ 44 (≥ 60 no modo sol)</p><div class="gcol" style="--c:4;--g:16px;--gt:16px"><span></span><span></span><span></span><span></span></div></div>
+      <div><b>Desktop 1440</b><p class="notes" style="margin:4px 0 0">12 colunas · margem 32 · gutter 24 · trilho 220 / mesa fluida / ficha 380</p><div class="gcol" style="--c:12;--g:32px;--gt:24px"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div></div>
+    </div>
+
+    <h3 class="h3">Componentes <small>estados reais, clicáveis</small></h3>
+    <div id="comps"></div>
+
+    <h3 class="h3">Fluxo <small>estrutura da B</small></h3>
+    <div class="flow"><div><b>Hoje</b>painel do dia</div><div><b>1 · Planejar</b>turma, cortes, hora, resumo</div><div><b>2 · Comprar</b>lista gerada</div><div class="hot"><b>3 · Na brasa</b>timers e sonda</div><div><b>4 · Servir</b>descanso e corte</div></div>
+    <p class="notes">Cortes → ficha → sheet “Quanto desse corte?” → entra no plano. Receitas → escalada para a turma → ingredientes na lista.</p>
+
+    <h3 class="h3">Movimento <small>só transform e opacity</small></h3>
+    <div class="tabwrap" role="region" aria-label="Tabela de movimento" tabindex="0"><table class="motion">
+      <thead><tr><th scope="col">Evento</th><th scope="col">O quê</th><th scope="col">Duração / curva</th><th scope="col">Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>Abertura</td><td>Ponteiro do símbolo sobe −150° → 0°; nome e texto sobem 12 px</td><td>1000 ms / out</td><td>A marca “liga”. Uma vez por sessão.</td></tr>
+        <tr><td>Avançar / voltar</td><td>translateX ±24 px + opacity</td><td>300 ms / out</td><td>Direção do fluxo.</td></tr>
+        <tr><td>Stepper</td><td>Número entra 8 px na direção do toque</td><td>180 ms / out</td><td>Confirma o sentido (+ sobe, − desce). Sem giro, sem mola.</td></tr>
+        <tr><td>Sheet</td><td>translateY 100% → 0; fundo 0 → 40%</td><td>320 ms / out</td><td>Contexto preservado atrás.</td></tr>
+        <tr><td>Mapa do animal</td><td>Região acende (opacity)</td><td>900 ms / out</td><td>Mostra a origem sem zoom.</td></tr>
+        <tr><td>Timer</td><td>Anel e dígitos 4×/s, sem tween; ao zerar, cartão âmbar + vibração</td><td>—</td><td>Nada se mexe à toa perto do fogo.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="sec" id="logo" aria-labelledby="t-logo">
+    <div class="idx"><b>03</b><span>Assinatura</span></div>
+    <h2 class="h2" id="t-logo">O mostrador da B, sempre com o nome</h2>
+    <p class="lede" style="margin:0 0 28px">Símbolo e “churrasquin” andam juntos em todo lugar. O ponteiro muda de cor pelo fundo: sinal sobre claro, âmbar sobre escuro e foto.</p>
+    <div class="logo-grid" id="logos"></div>
+    <ul class="rules">
+      <li><b>Proporção</b>Símbolo = 1,18× a altura do texto; espaço = 0,36 em. Nome em Inter 700, −3,5%.</li>
+      <li><b>Área livre</b>Altura do “h” em volta. Nunca o símbolo sozinho em tela; no ícone, o nome vai embaixo.</li>
+      <li><b>Tamanho mínimo</b>Assinatura 16 px de texto; ícone 48 px com nome, abaixo disso o sistema usa o mesmo desenho sem texto.</li>
+    </ul>
+  </section>
+
+  <section class="sec proto-sec" id="prototipo" aria-labelledby="t-proto">
+    <header><div class="idx"><b>04</b><span>Protótipo navegável · 390 × 844</span></div><h2 class="h2" id="t-proto">Churrasco de hoje, do zero ao serviço</h2></header>
+    <div class="proto">
+      <div class="phone"><div class="screen" id="app" aria-label="Protótipo do app" role="region"><div class="status" id="status" aria-hidden="true"><span>11:52</span><span>5G</span></div><div id="view"></div><nav class="tabs" id="tabs" aria-label="Navegação do app"></nav><div class="toast" id="toast" role="status" aria-live="polite"></div></div></div>
+      <aside class="proto-side">
+        <span class="kick">Ir para</span>
+        <div class="jump" id="jump"></div>
+        <p class="notes">Tudo calcula de verdade: kg e R$ pelo rendimento de cada corte, linha do tempo a partir da hora de servir, timers que contam, receitas escaladas, lista gerada pelo plano. A URL guarda a tela (#/cortes/picanha).</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sec" id="desktop" aria-labelledby="t-desk">
+    <div class="idx"><b>05</b><span>Desktop 1440</span></div>
+    <h2 class="h2" id="t-desk">A bancada da véspera</h2>
+    <p class="notes" style="margin:-4px 0 20px">Trilho, mesa com medidas e linha do tempo, ficha fixa à direita. Mesmo estado do celular: mude lá e a bancada acompanha.</p>
+    <div class="desk-wrap" role="region" aria-label="Tela desktop" tabindex="0"><div class="desk" id="desk"></div></div>
+  </section>
+
+  <section class="sec" id="crivo" aria-labelledby="t-crivo">
+    <div class="idx"><b>06</b><span>Crivo anti-genérico (ThinkUI) · Web Interface Guidelines</span></div>
+    <h2 class="h2" id="t-crivo">O que o crivo apontou e o que mudou</h2>
+    <ul class="gate">
+      <li><b>Específico</b><span>Serviria para um concorrente? Não: o fluxo nasce do rendimento de cada corte, do mapa do animal e da hora de acender. <s>Grade de 5 cards de princípio</s> virou lista de origem.</span></li>
+      <li><b>Hierarquia</b><span>Em cada tela, um número vence: kg no resumo, hora de acender no Hoje, dígitos do timer na brasa. <s>4 tiles de inox iguais</s> viraram régua de medidas.</span></li>
+      <li><b>Estados</b><span>Vazio (lista, busca, brasa sem cortes), mínimo (stepper desabilita em 1 adulto / 0 criança), pronto (canal âmbar), desfazer (remover, zerar).</span></li>
+      <li><b>Conteúdo</b><span>Sem “John Doe” nem número redondo: 45 cortes e receitas reais de data/, nomes longos truncam com reticências.</span></li>
+      <li><b>Genérico removido</b><span>Pílulas → chips retos de 6 px; sombras difusas → fio de 1 px; gradiente de botão → cor chapada; mono → Inter tnum.</span></li>
+      <li><b>Limites</b><span>Busca de referências do ThinkUI pulada (sem chave). Fotos de quintal são referência de direção; preços são estimativa.</span></li>
+    </ul>
+  </section>
+  </main>
+  <footer class="end">Proposta C · Banca 2 · dados de data/cortes.js e data/receitas.js · preços são estimativas.</footer>
+</div>
+
+<script>window.DATA={"C":[{"id":"picanha","nome":"Picanha","nomes":{"ar":"Tapa de cuadril","uy":"Picaña","us":"Top sirloin cap (coulotte)"},"animal":"boi","regiao":"picanha","cat":"nobre","maciez":4,"gordura":4,"sabor":5,"porque":"Cobre a parte de cima da alcatra, músculo que trabalha pouco: fibras finas e macias. A capa de gordura protege e perfuma a carne na brasa.","preparo":"Em bifes grossos (3 dedos) dobrados no espeto, gordura para fora, ou peça inteira. Sal grosso na hora. Não tire a capa.","ponto":"Mal passada a ao ponto","tempo":"Bifes: 15-20 min; peça inteira: 40-50 min","peso":"1 a 1,5 kg (peça boa não passa de ~1,5 kg)","rend":0.68,"preco":{"min":70,"max":110},"brasa":"Espeto: 1 palmo (~20 cm) para selar, depois 1,5 palmo (~30 cm) até o ponto.","foto":"picanha"},{"id":"maminha","nome":"Maminha","nomes":{"ar":"Colita de cuadril","uy":"Colita de cuadril","us":"Tri-tip"},"animal":"boi","regiao":"maminha","cat":"tradicional","maciez":4,"gordura":2,"sabor":4,"porque":"Ponta da alcatra, músculo de pouco esforço; fibras longas e pouca gordura entremeada. Fica suculenta se não passar do ponto.","preparo":"Inteira, com a gordurinha, em fogo médio; vire poucas vezes. Fatie contra a fibra.","ponto":"Ao ponto para menos","tempo":"35-45 min inteira","peso":"0,8 a 1,5 kg","rend":0.72,"preco":{"min":45,"max":65},"foto":"maminha"},{"id":"fraldinha","nome":"Fraldinha","nomes":{"ar":"Vacío (parte)","uy":"Vacío (parte)","us":"Bottom sirloin flap"},"animal":"boi","regiao":"fraldinha","cat":"tradicional","maciez":3,"gordura":3,"sabor":5,"porque":"Músculo da parede abdominal, de fibras longas e soltas com gordura entre elas: muito sabor e suculência, maciez média.","preparo":"Inteira, fogo médio-alto, selando os dois lados. Descanse 5 min e fatie fino contra a fibra.","ponto":"Ao ponto","tempo":"25-35 min","peso":"0,8 a 1,5 kg","rend":0.72,"preco":{"min":40,"max":60},"foto":"fraldinha"},{"id":"contrafile","nome":"Contrafilé","nomes":{"ar":"Bife de chorizo","uy":"Bife de chorizo","us":"Strip loin / NY strip"},"animal":"boi","regiao":"contrafile","cat":"tradicional","maciez":4,"gordura":3,"sabor":4,"porque":"Lombo do boi, músculo de sustentação que se mexe pouco. Tem uma faixa de gordura lateral que dá sabor; miolo macio.","preparo":"Em bifes de 3-4 cm, brasa forte para selar, depois lado mais frio. Peça inteira em fogo médio.","ponto":"Mal passado a ao ponto","tempo":"Bifes: 10-15 min; peça: 40-60 min","peso":"Peça inteira 4 a 6 kg; bife ~350 g","rend":0.75,"preco":{"min":45,"max":70},"foto":"contrafile"},{"id":"ancho","nome":"Ancho (bife ancho)","nomes":{"ar":"Ojo de bife","uy":"Ojo de bife","us":"Ribeye"},"animal":"boi","regiao":"contrafile","cat":"nobre","maciez":5,"gordura":4,"sabor":5,"porque":"Parte dianteira do contrafilé, perto da costela. Muito marmoreio e o \"olho\" de gordura central derretem na brasa: o mais suculento do lombo.","preparo":"Bifes de 3-4 cm em brasa forte; sele e mova para fogo indireto. Sal grosso ou de parrilla.","ponto":"Mal passado a ao ponto (gordura precisa derreter)","tempo":"12-18 min","peso":"Bife 350-500 g; peça 3 a 4 kg","rend":0.75,"preco":{"min":60,"max":95},"foto":"ancho"},{"id":"file-mignon","nome":"Filé-mignon","nomes":{"ar":"Lomo","uy":"Lomo","us":"Tenderloin"},"animal":"boi","regiao":"file-mignon","cat":"nobre","maciez":5,"gordura":1,"sabor":3,"porque":"Fica embaixo da coluna e quase não trabalha: o corte mais macio do boi, mas magro e de sabor suave.","preparo":"Medalhões altos ou peça limpa, brasa forte e rápida. Pode envolver em bacon para compensar a falta de gordura.","ponto":"Mal passado","tempo":"Medalhões: 8-12 min; peça: 25-35 min","peso":"1,5 a 2,5 kg com cordão; ~1,2 kg limpo","rend":0.7,"preco":{"min":80,"max":120},"foto":"file-mignon"},{"id":"alcatra","nome":"Alcatra (miolo)","nomes":{"ar":"Cuadril","uy":"Cuadril","us":"Top sirloin"},"animal":"boi","regiao":"alcatra","cat":"tradicional","maciez":3,"gordura":2,"sabor":4,"porque":"Região do quadril, músculos de esforço moderado. Magra e com bom sabor; a peça inteira reúne picanha, maminha e miolo.","preparo":"Bifes grossos ou em cubos no espeto, brasa forte. Tempere só com sal.","ponto":"Ao ponto para menos","tempo":"15-25 min","peso":"Miolo 2 a 3 kg; peça completa 5 a 7 kg","rend":0.75,"preco":{"min":45,"max":65},"brasa":"Espeto: 1 palmo (~20 cm), brasa forte.","foto":"alcatra"},{"id":"cupim","nome":"Cupim","nomes":{"us":"Hump (zebu)"},"animal":"boi","regiao":"cupim","cat":"tradicional","maciez":4,"gordura":5,"sabor":4,"porque":"Corcova de bois zebuínos (nelore). Músculo cheio de gordura entremeada e colágeno: duro se rápido, desmancha no cozimento lento.","preparo":"Longe da brasa ou embrulhado em papel-alumínio/manteiga, por horas. Finalize na brasa forte para dourar.","ponto":"Bem passado, desmanchando","tempo":"4-6 h em fogo baixo","peso":"2 a 4 kg","rend":0.6,"preco":{"min":35,"max":55},"foto":"cupim"},{"id":"costela","nome":"Costela (ripa / minga)","nomes":{"ar":"Asado (costillar entero)","uy":"Asado (costillar)","us":"Beef plate ribs"},"animal":"boi","regiao":"costela","cat":"tradicional","maciez":3,"gordura":5,"sabor":5,"porque":"Carne entre os ossos da costela, músculos com muito colágeno e gordura. Precisa de calor baixo e longo para virar gelatina macia.","preparo":"Fogo de chão ou churrasqueira em altura alta, osso para baixo primeiro. Sal grosso. Paciência.","ponto":"Bem passada, soltando do osso","tempo":"6-10 h na churrasqueira; 10-12 h no fogo de chão","peso":"Ripa inteira 4 a 10 kg","rend":0.5,"preco":{"min":25,"max":40},"brasa":"Longe: 2 a 3 palmos (40-60 cm) da brasa, osso para baixo; no fogo de chão, estaca a ~1 m do fogo, 10-12 h.","foto":"costela"},{"id":"costela-janela","nome":"Costela janela","nomes":{"ar":"Costillar (parte central)","uy":"Costillar (parte central)"},"animal":"boi","regiao":"costela","cat":"tradicional","maciez":3,"gordura":4,"sabor":5,"porque":"Parte da costela com ossos mais curtos e carne alta entre eles (as \"janelas\"). Mesma lógica de colágeno: pede tempo.","preparo":"Em peça, fogo baixo e indireto, osso virado para a brasa no início.","ponto":"Bem passada","tempo":"4-6 h","peso":"3 a 6 kg","rend":0.5,"preco":{"min":28,"max":42},"brasa":"Longe: 2 palmos (~40 cm), osso para baixo primeiro.","foto":"costela-janela"},{"id":"acem","nome":"Acém","nomes":{"ar":"Aguja","uy":"Aguja","us":"Chuck"},"animal":"boi","regiao":"acem","cat":"popular","maciez":2,"gordura":3,"sabor":4,"porque":"Dianteiro, perto do pescoço: músculo que trabalha muito, com nervos e colágeno. Saboroso e barato, mas pede cuidado.","preparo":"Em fatias finas marinadas na grelha, ou peça inteira em fogo baixo e longo (estilo bafo/alumínio).","ponto":"Ao ponto (fatia) ou bem passado (lento)","tempo":"Fatias: 10 min; peça: 3-4 h","peso":"Peça 5 a 8 kg; costuma ser vendido em pedaços de 1-2 kg","rend":0.68,"preco":{"min":30,"max":42},"foto":"acem"},{"id":"peito","nome":"Peito","nomes":{"ar":"Pecho","uy":"Pecho","us":"Brisket"},"animal":"boi","regiao":"peito","cat":"popular","maciez":2,"gordura":4,"sabor":5,"porque":"Músculo peitoral que sustenta o peso do boi: muito colágeno e fibras grossas. Duro rápido, excelente lento (é o brisket americano).","preparo":"Fogo indireto baixo por horas, de preferência com fumaça. Enrole em papel quando a casca formar.","ponto":"Bem passado, macio ao garfo","tempo":"8-12 h (inteiro)","peso":"4 a 7 kg inteiro","rend":0.55,"preco":{"min":30,"max":45},"foto":"peito"},{"id":"vazio","nome":"Vazio","nomes":{"ar":"Vacío","uy":"Vacío","us":"Flank / flap (região)"},"animal":"boi","regiao":"fraldinha","cat":"tradicional","maciez":3,"gordura":3,"sabor":5,"porque":"Corte argentino da parede do flanco, que no Brasil vira fraldinha e parte da costela. Fibras soltas, membrana e gordura que douram.","preparo":"Inteiro, lado da membrana para baixo primeiro, fogo médio. Vire uma vez.","ponto":"Ao ponto","tempo":"50-70 min","peso":"2 a 3 kg","rend":0.7,"preco":{"min":45,"max":70},"nota":"nome usado na Argentina e no Uruguai","foto":"vazio"},{"id":"entrana","nome":"Entraña","nomes":{"ar":"Entraña","uy":"Entraña","us":"Skirt steak"},"animal":"boi","regiao":"fraldinha","cat":"tradicional","maciez":3,"gordura":3,"sabor":5,"porque":"Diafragma do boi: músculo fino, de fibras grossas e muito sabor. No Brasil pode aparecer como \"diafragma\" ou \"fraldinha do diafragma\".","preparo":"Tire a membrana, brasa bem forte e rápida. Fatie contra a fibra.","ponto":"Mal passada a ao ponto","tempo":"8-12 min","peso":"0,8 a 1,2 kg","rend":0.75,"preco":{"min":60,"max":100},"nota":"peça interna (diafragma)","foto":"entrana"},{"id":"tira-de-asado","nome":"Tira de asado","nomes":{"ar":"Asado de tira","uy":"Asado de tira","us":"Flanken-cut ribs"},"animal":"boi","regiao":"costela","cat":"tradicional","maciez":3,"gordura":5,"sabor":5,"porque":"Costela cortada atravessando os ossos em tiras de 3-5 cm. Por ser fina, a gordura e o colágeno dão conta na brasa mais rápido que a ripa inteira.","preparo":"Brasa média, osso para baixo primeiro até soltar gordura, depois vira para dourar.","ponto":"Ao ponto para bem","tempo":"30-45 min","peso":"Tiras de 400-800 g","rend":0.55,"preco":{"min":35,"max":55},"foto":"tira-de-asado"},{"id":"matambre","nome":"Matambre","nomes":{"ar":"Matambre","uy":"Matambre","us":"Rose meat / flank skin"},"animal":"boi","regiao":"costela","cat":"popular","maciez":2,"gordura":3,"sabor":4,"porque":"Camada fina de músculo entre o couro e a costela. Tem fibras firmes; fica macio cozido devagar e crocante por fora.","preparo":"Em fogo baixo, lado da gordura para baixo; ou à pizza (finaliza com molho e queijo). Também enrolado e recheado.","ponto":"Bem passado","tempo":"1-1,5 h","peso":"1 a 2 kg","rend":0.6,"preco":{"min":35,"max":55},"foto":"matambre"},{"id":"ojo-de-bife","nome":"Ojo de bife","nomes":{"ar":"Ojo de bife","uy":"Ojo de bife","us":"Ribeye"},"animal":"boi","regiao":"contrafile","cat":"nobre","maciez":5,"gordura":4,"sabor":5,"porque":"Nome rioplatense para o bife ancho: o miolo da parte alta do lombo, com muito marmoreio.","preparo":"Bifes de 3-4 cm em parrilla bem quente, sal no final.","ponto":"Jugoso (mal passado a ao ponto)","tempo":"12-18 min","peso":"Bife 400-500 g","rend":0.75,"preco":{"min":60,"max":95},"foto":"ancho"},{"id":"bife-de-chorizo","nome":"Bife de chorizo","nomes":{"ar":"Bife de chorizo","uy":"Bife de chorizo","us":"NY strip"},"animal":"boi","regiao":"contrafile","cat":"nobre","maciez":4,"gordura":3,"sabor":5,"porque":"É o contrafilé em bife alto. Nada a ver com linguiça: o nome é tradição. Lombo de pouco esforço com borda de gordura.","preparo":"Bife alto (4 cm), parrilla quente, borda de gordura bem dourada.","ponto":"Jugoso","tempo":"12-18 min","peso":"Bife 400-500 g","rend":0.75,"preco":{"min":50,"max":80},"foto":"contrafile"},{"id":"colita-de-cuadril","nome":"Colita de cuadril","nomes":{"ar":"Colita de cuadril","uy":"Colita de cuadril","us":"Tri-tip"},"animal":"boi","regiao":"maminha","cat":"tradicional","maciez":4,"gordura":2,"sabor":4,"porque":"Equivale à nossa maminha: ponta triangular da alcatra, magra e macia.","preparo":"Inteira em fogo médio, fatiar contra a fibra.","ponto":"Jugoso","tempo":"35-45 min","peso":"0,8 a 1,5 kg","rend":0.72,"preco":{"min":45,"max":65},"foto":"maminha"},{"id":"entrecot","nome":"Entrecot","nomes":{"ar":"Entrecot","uy":"Entrecot","us":"Ribeye / strip (varia)"},"animal":"boi","regiao":"contrafile","cat":"nobre","maciez":4,"gordura":3,"sabor":5,"porque":"No Uruguai é o bife do lombo (entre costelas), parecido com contrafilé/ancho conforme o açougue.","preparo":"Bife de 3 cm, parrilla quente.","ponto":"Jugoso","tempo":"10-15 min","peso":"Bife 300-450 g","rend":0.75,"preco":{"min":60,"max":95},"foto":"contrafile"},{"id":"t-bone","nome":"T-bone","nomes":{"ar":"Bife Angosto con lomo","us":"T-bone"},"animal":"boi","regiao":"contrafile","cat":"steak","maciez":5,"gordura":3,"sabor":5,"porque":"Corte com o osso em T: de um lado contrafilé, do outro um pedaço menor de filé-mignon. Dois músculos de pouco esforço num bife só.","preparo":"Bife de 4 cm, sele forte e termine no indireto. O lado do filé assa mais rápido: deixe-o mais longe do fogo.","ponto":"Mal passado a ao ponto","tempo":"15-20 min","peso":"500-800 g por bife","rend":0.65,"preco":{"min":60,"max":95},"foto":"t-bone"},{"id":"porterhouse","nome":"Porterhouse","nomes":{"us":"Porterhouse"},"animal":"boi","regiao":"contrafile","cat":"steak","maciez":5,"gordura":3,"sabor":5,"porque":"Como o T-bone, mas cortado mais para trás, onde o filé-mignon é maior. Serve 2 pessoas.","preparo":"Mesma técnica do T-bone, bife bem alto, selagem e calor indireto.","ponto":"Mal passado a ao ponto","tempo":"18-25 min","peso":"700 g a 1,2 kg","rend":0.65,"preco":{"min":70,"max":110},"foto":"t-bone"},{"id":"tomahawk","nome":"Tomahawk","nomes":{"ar":"Ojo de bife con hueso","uy":"Ojo de bife con hueso","us":"Tomahawk"},"animal":"boi","regiao":"costela","cat":"steak","maciez":5,"gordura":4,"sabor":5,"porque":"Ancho (ribeye) com o osso da costela inteiro, limpo. O osso pesa e não se come; a carne é a mesma do ancho, marmorizada.","preparo":"Selar na brasa forte, depois indireto até o ponto (termômetro ajuda: ~52-55 °C no centro). Descanse 10 min.","ponto":"Mal passado a ao ponto","tempo":"30-45 min","peso":"1 a 1,5 kg","rend":0.55,"preco":{"min":80,"max":130},"foto":"tomahawk"},{"id":"ribeye","nome":"Ribeye","nomes":{"ar":"Ojo de bife","uy":"Ojo de bife","us":"Ribeye"},"animal":"boi","regiao":"contrafile","cat":"steak","maciez":5,"gordura":4,"sabor":5,"porque":"Nome americano do ancho: miolo da parte alta do lombo, com muito marmoreio.","preparo":"Brasa forte, bife alto, sal grosso. Descanse antes de fatiar.","ponto":"Mal passado a ao ponto","tempo":"12-18 min","peso":"Bife 350-500 g","rend":0.75,"preco":{"min":70,"max":110},"foto":"ancho"},{"id":"ny-strip","nome":"NY strip","nomes":{"ar":"Bife de chorizo","uy":"Bife de chorizo","us":"New York strip"},"animal":"boi","regiao":"contrafile","cat":"steak","maciez":4,"gordura":3,"sabor":4,"porque":"Contrafilé em bife americano, com a borda de gordura. Mais firme que o ribeye, sabor de carne marcante.","preparo":"Bife de 3-4 cm, brasa forte, borda de gordura encostada na grelha para dourar.","ponto":"Mal passado a ao ponto","tempo":"12-16 min","peso":"Bife 300-450 g","rend":0.75,"preco":{"min":60,"max":95},"foto":"contrafile"},{"id":"flat-iron","nome":"Flat iron","nomes":{"ar":"Marucha (parte)","uy":"Marucha (parte)","us":"Flat iron"},"animal":"boi","regiao":"paleta","cat":"steak","maciez":4,"gordura":3,"sabor":4,"porque":"Músculo da paleta (raquete) depois de tirar o nervo central. Surpreendentemente macio para o dianteiro.","preparo":"Bifes finos, brasa forte e rápida.","ponto":"Mal passado a ao ponto","tempo":"8-12 min","peso":"Bife 200-350 g","rend":0.75,"preco":{"min":50,"max":80},"foto":"flat-iron"},{"id":"denver","nome":"Denver steak","nomes":{"us":"Denver steak"},"animal":"boi","regiao":"acem","cat":"steak","maciez":3,"gordura":4,"sabor":5,"porque":"Do miolo do acém (serratus ventralis). Marmorizado e saboroso; macio se fatiado contra a fibra.","preparo":"Bife de 2-3 cm, brasa forte.","ponto":"Ao ponto para menos","tempo":"10-14 min","peso":"Bife 250-400 g","rend":0.72,"preco":{"min":50,"max":80},"foto":"denver"},{"id":"tri-tip","nome":"Tri-tip","nomes":{"ar":"Colita de cuadril","uy":"Colita de cuadril","us":"Tri-tip"},"animal":"boi","regiao":"maminha","cat":"steak","maciez":4,"gordura":2,"sabor":4,"porque":"Nome americano da maminha. Famoso na Califórnia, assado inteiro com tempero seco.","preparo":"Inteiro, sele e vá para o indireto; fatie contra a fibra (ela muda de direção no meio).","ponto":"Ao ponto para menos","tempo":"35-45 min","peso":"0,8 a 1,5 kg","rend":0.72,"preco":{"min":45,"max":65},"foto":"maminha"},{"id":"short-rib","nome":"Short rib","nomes":{"ar":"Costilla en bloque","uy":"Costilla en bloque","us":"Short rib"},"animal":"boi","regiao":"costela","cat":"steak","maciez":4,"gordura":5,"sabor":5,"porque":"Costela do boi em blocos altos com osso: muita gordura e colágeno, sabor intenso.","preparo":"Fogo indireto baixo, com fumaça, até amolecer. Cortado fino (flanken) vai direto na brasa.","ponto":"Bem passado (lento)","tempo":"5-8 h lento; 10 min se cortado fino","peso":"Bloco de 0,5 a 1,5 kg","rend":0.5,"preco":{"min":50,"max":80},"foto":"short-rib"},{"id":"ponta-de-peito","nome":"Ponta de peito","nomes":{"ar":"Pecho (punta)","uy":"Pecho (punta)","us":"Brisket point"},"animal":"boi","regiao":"peito","cat":"popular","maciez":2,"gordura":4,"sabor":5,"porque":"Parte final do peito, mais gorda que o resto: colágeno e capa de gordura que derretem devagar. Clássico gaúcho, barato e saboroso.","preparo":"Inteira, sal grosso, longe da brasa (ou no fogo de chão) por horas, gordura para cima; finalize perto da brasa para dourar.","ponto":"Bem passada, macia","tempo":"3-5 h","peso":"2 a 4 kg","rend":0.55,"preco":{"min":28,"max":40},"brasa":"Longe: 2 palmos (~40 cm); perto (1 palmo) só no fim para dourar.","foto":"ponta-de-peito"},{"id":"salsichao","nome":"Salsichão","nomes":{"ar":"Salchicha parrillera","uy":"Salchicha parrillera","us":"Fresh pork sausage (coil)"},"animal":"porco","regiao":"barriga","cat":"popular","maciez":4,"gordura":4,"sabor":4,"porque":"Linguiça fresca fina e comprida do Sul (porco, às vezes com boi), temperada leve. Gordura da barriga dá suculência.","preparo":"Em espiral no espeto ou grelha, brasa média, sem furar. Vire uma vez.","ponto":"Bem passado","tempo":"20-30 min","peso":"Rolo de 0,5 a 1 kg","rend":0.8,"preco":{"min":22,"max":32},"brasa":"Espeto ou grelha: 1,5 palmo (~30 cm), brasa média.","foto":"linguica-toscana"},{"id":"costela-minga","nome":"Costela minga","nomes":{"ar":"Asado (parte trasera)","uy":"Asado (parte trasera)","us":"Plate short ribs (traseira)"},"animal":"boi","regiao":"costela","cat":"tradicional","maciez":3,"gordura":5,"sabor":5,"porque":"Parte traseira da costela, junto à barriga: ossos mais curtos, mais carne e gordura que a ponta. Muito colágeno: pede fogo lento.","preparo":"Fogo de chão ou churrasqueira alta, osso para a brasa primeiro, sal grosso. Vire só quando o osso soltar.","ponto":"Bem passada, soltando do osso","tempo":"6-8 h na churrasqueira; 10-12 h no fogo de chão","peso":"3 a 6 kg","rend":0.5,"preco":{"min":28,"max":42},"brasa":"Longe: 2 a 3 palmos (40-60 cm), osso para baixo; fogo de chão 10-12 h.","foto":"costela-minga"},{"id":"pancetta-suina","nome":"Pancetta suína (barriga)","nomes":{"ar":"Panceta","uy":"Panceta","us":"Pork belly"},"animal":"porco","regiao":"barriga","cat":"popular","maciez":4,"gordura":5,"sabor":5,"porque":"Barriga do porco com camadas de carne e gordura, com ou sem pele. A gordura derrete e a pele pode pururucar.","preparo":"Fogo indireto até ficar macia, depois brasa forte com a pele para baixo para estourar.","ponto":"Bem passada, pele crocante","tempo":"1,5-2,5 h","peso":"1 a 3 kg","rend":0.55,"preco":{"min":28,"max":40},"foto":"panceta"},{"id":"costelinha-suina","nome":"Costelinha suína","nomes":{"ar":"Costillar de cerdo","uy":"Costilla de cerdo","us":"Pork ribs (spare/baby back)"},"animal":"porco","regiao":"costela-suina","cat":"tradicional","maciez":4,"gordura":4,"sabor":5,"porque":"Carne entre os ossos da costela do porco, com gordura e colágeno. Fica macia com calor moderado e tempo.","preparo":"Fogo indireto, embrulhada em alumínio na primeira metade; finalize na brasa, com ou sem molho barbecue.","ponto":"Bem passada, soltando do osso","tempo":"2-3 h","peso":"Manta de 1 a 2 kg","rend":0.5,"preco":{"min":25,"max":38},"foto":"costelinha-suina"},{"id":"lombo-suino","nome":"Lombo suíno","nomes":{"ar":"Carré / lomo de cerdo","uy":"Lomo de cerdo","us":"Pork loin"},"animal":"porco","regiao":"lombo","cat":"tradicional","maciez":3,"gordura":1,"sabor":3,"porque":"Lombo do porco, músculo que trabalha pouco e é magro. Seca fácil se passar do ponto.","preparo":"Marinar (alho, limão, ervas) e assar em fogo médio, ou em bifes altos. Tire com ~63 °C e descanse.","ponto":"Ao ponto (rosado claro é seguro na carne suína atual)","tempo":"Peça: 45-60 min","peso":"1,5 a 3 kg","rend":0.75,"preco":{"min":22,"max":32},"foto":"lombo-suino"},{"id":"copa-lombo","nome":"Copa-lombo (sobrepaleta)","nomes":{"ar":"Bondiola","uy":"Bondiola","us":"Pork collar / Boston butt (parte)"},"animal":"porco","regiao":"copa","cat":"tradicional","maciez":4,"gordura":4,"sabor":5,"porque":"Pescoço/início do lombo do porco, entremeado de gordura. Mais suculenta e saborosa que o lombo.","preparo":"Em bifes de 2 cm na brasa média, ou peça inteira lenta (pulled pork).","ponto":"Bem passada mas suculenta","tempo":"Bifes: 15-20 min; peça: 3-5 h","peso":"1,5 a 3 kg","rend":0.65,"preco":{"min":25,"max":35},"foto":"copa-lombo"},{"id":"panceta","nome":"Panceta","nomes":{"ar":"Panceta","uy":"Panceta","us":"Pork belly"},"animal":"porco","regiao":"barriga","cat":"popular","maciez":4,"gordura":5,"sabor":5,"porque":"Nome rioplatense da barriga suína em tiras, clássica da parrilla.","preparo":"Tiras de 1-2 cm, brasa média até dourar e ficar crocante.","ponto":"Bem passada, crocante","tempo":"30-45 min","peso":"Tiras de 200-400 g","rend":0.5,"preco":{"min":28,"max":40},"foto":"panceta"},{"id":"linguica-toscana","nome":"Linguiça toscana","nomes":{"ar":"Chorizo (similar)","uy":"Chorizo (similar)","us":"Fresh pork sausage"},"animal":"porco","regiao":"paleta-suina","cat":"popular","maciez":4,"gordura":4,"sabor":4,"porque":"Linguiça fresca de carne suína (paleta e pernil) com gordura. Já vem temperada; a gordura mantém úmida.","preparo":"Brasa média, sem furar (perde o suco). Pode começar mais alto e terminar perto.","ponto":"Bem passada (carne moída)","tempo":"20-30 min","peso":"Gomos de 80-100 g; pacote de 1 kg","rend":0.8,"preco":{"min":20,"max":30},"brasa":"Espeto: 1,5 palmo (~30 cm), brasa média.","foto":"linguica-toscana"},{"id":"carre-cordeiro","nome":"Carré de cordeiro","nomes":{"ar":"Carré de cordero","uy":"Carré de cordero","us":"Rack of lamb"},"animal":"cordeiro","regiao":"carre","cat":"nobre","maciez":5,"gordura":3,"sabor":5,"porque":"Lombo do cordeiro com as costelas. Animal jovem, músculo de pouco esforço: muito macio, sabor delicado.","preparo":"Inteiro ou em costeletas, brasa média-forte, ervas e alho. Proteja os ossos.","ponto":"Ao ponto para menos (rosado)","tempo":"Costeletas: 8-10 min; carré: 20-25 min","peso":"600 g a 1 kg (8 costelas)","rend":0.55,"preco":{"min":100,"max":150},"foto":"carre-cordeiro"},{"id":"pernil-cordeiro","nome":"Pernil de cordeiro","nomes":{"ar":"Pierna de cordero","uy":"Pierna de cordero","us":"Leg of lamb"},"animal":"cordeiro","regiao":"pernil-cordeiro","cat":"tradicional","maciez":3,"gordura":3,"sabor":5,"porque":"Perna traseira do cordeiro, músculos que trabalham bastante: mais firmes, saborosos. Tem osso grande.","preparo":"Fogo indireto baixo, marinado; ou desossado e aberto (butterfly) na brasa média.","ponto":"Ao ponto (aberto) ou bem passado (lento)","tempo":"1,5-3 h inteiro; 40 min aberto","peso":"1,5 a 3 kg","rend":0.55,"preco":{"min":55,"max":80},"foto":"pernil-cordeiro"},{"id":"coracao-frango","nome":"Coraçãozinho de frango","nomes":{"ar":"Corazón de pollo","uy":"Corazón de pollo","us":"Chicken hearts"},"animal":"frango","regiao":"coracao","cat":"miudo","maciez":3,"gordura":2,"sabor":4,"porque":"Músculo que trabalha o tempo todo: firme, mas pequeno, então fica macio se não passar demais.","preparo":"No espeto, sal grosso (ou marinado com alho), brasa forte.","ponto":"Bem passado mas suculento","tempo":"15-20 min","peso":"Bandeja de 1 kg","rend":0.75,"preco":{"min":25,"max":35},"brasa":"Espeto: 1 palmo (~20 cm), brasa forte, girando.","foto":"coracao-frango"},{"id":"coxa-sobrecoxa","nome":"Coxa e sobrecoxa","nomes":{"ar":"Pata muslo","uy":"Pata y muslo","us":"Chicken leg quarter / thigh"},"animal":"frango","regiao":"coxa","cat":"popular","maciez":4,"gordura":3,"sabor":4,"porque":"Perna do frango, músculo que trabalha: mais gordura e sabor que o peito, perdoa o excesso de fogo.","preparo":"Marinada, brasa média, pele para baixo no final para ficar crocante. Desossada assa mais rápido.","ponto":"Bem passada (74 °C no osso)","tempo":"35-45 min com osso; 20 min desossada","peso":"250-350 g por peça","rend":0.65,"preco":{"min":12,"max":18},"foto":"coxa-sobrecoxa"},{"id":"asa-frango","nome":"Asa de frango (tulipa/meio da asa)","nomes":{"ar":"Alitas","uy":"Alitas","us":"Chicken wings"},"animal":"frango","regiao":"asa","cat":"popular","maciez":3,"gordura":3,"sabor":4,"porque":"Muita pele e osso, pouca carne, mas pele crocante e colágeno dão sabor.","preparo":"Brasa média, virando sempre; tulipas no espeto. Finalize com limão.","ponto":"Bem passada","tempo":"30-40 min","peso":"80-100 g por asa inteira","rend":0.55,"preco":{"min":18,"max":26},"foto":"tulipa-frango"},{"id":"chorizo","nome":"Chorizo (criollo)","nomes":{"ar":"Chorizo","uy":"Chorizo","us":"Fresh Argentine chorizo"},"animal":"porco","regiao":"paleta-suina","cat":"popular","maciez":4,"gordura":4,"sabor":5,"porque":"Linguiça fresca rioplatense de porco (às vezes com boi), temperada com alho, vinho e pimentão. Abre todo asado (choripán).","preparo":"Brasa média, sem furar; aberto ao meio (mariposa) assa mais rápido.","ponto":"Bem passado","tempo":"20-30 min","peso":"Gomos de 100-150 g","rend":0.8,"preco":{"min":40,"max":60},"foto":"linguica-toscana"},{"id":"morcilla","nome":"Morcilla","nomes":{"ar":"Morcilla","uy":"Morcilla","us":"Blood sausage"},"animal":"porco","regiao":"barriga","cat":"miudo","maciez":5,"gordura":4,"sabor":4,"porque":"Embutido de sangue e gordura suína com temperos (no Uruguai às vezes doce, com laranja/nozes). Já vem cozida: só esquenta.","preparo":"Brasa fraca, só para aquecer e firmar a pele; fogo forte estoura.","ponto":"Aquecida por dentro","tempo":"10-15 min","peso":"Gomos de 150-200 g","rend":0.9,"preco":{"min":40,"max":60},"foto":"morcilla"}],"R":[{"id":"farofa-ovo","nome":"Farofa de ovo","categoria":"farofa","resumo":"Farofa úmida e dourada com ovos mexidos na manteiga.","rende":6,"tempo":15,"dificuldade":1,"combinaCom":["picanha","fraldinha","costela","linguica-toscana"],"ingredientes":[{"q":300,"un":"g","item":"farinha de mandioca torrada"},{"q":4,"un":"unid.","item":"ovos"},{"q":60,"un":"g","item":"manteiga"},{"q":1,"un":"unid.","item":"cebola média picada"},{"q":2,"un":"colher (sopa)","item":"cheiro-verde picado"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Derreta a manteiga e doure a cebola.","Junte os ovos e mexa até quase firmarem.","Adicione a farinha aos poucos, mexendo por 3-4 min.","Acerte o sal e finalize com cheiro-verde."],"dica":"Tire os ovos do fogo ainda cremosos: eles terminam de cozinhar na farinha.","tags":["clássico","rápido","vegetariano"]},{"id":"farofa-bacon","nome":"Farofa de bacon","categoria":"farofa","resumo":"Farofa crocante na gordura do bacon, com cebola e alho.","rende":6,"tempo":20,"dificuldade":1,"combinaCom":["picanha","maminha","cupim","costela","alcatra"],"ingredientes":[{"q":200,"un":"g","item":"bacon em cubos"},{"q":300,"un":"g","item":"farinha de mandioca torrada"},{"q":1,"un":"unid.","item":"cebola média picada"},{"q":3,"un":"unid.","item":"dentes de alho picados"},{"q":30,"un":"g","item":"manteiga"},{"q":2,"un":"colher (sopa)","item":"salsinha picada"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Frite o bacon em fogo médio até dourar e soltar a gordura.","Junte manteiga, cebola e alho; refogue até murchar.","Acrescente a farinha e toste mexendo por 5 min.","Prove antes de salgar e finalize com salsinha."],"dica":"O bacon já é salgado: sal só no final, se precisar.","tags":["clássico","crocante"]},{"id":"farofa-banana","nome":"Farofa de banana","categoria":"farofa","resumo":"Farofa adocicada com banana-da-terra dourada na manteiga.","rende":6,"tempo":20,"dificuldade":1,"combinaCom":["lombo-suino","pancetta-suina","costelinha-suina","copa-lombo","coxa-sobrecoxa"],"ingredientes":[{"q":3,"un":"unid.","item":"bananas-da-terra maduras em rodelas"},{"q":250,"un":"g","item":"farinha de mandioca torrada"},{"q":60,"un":"g","item":"manteiga"},{"q":1,"un":"unid.","item":"cebola pequena picada"},{"q":null,"un":"a gosto","item":"sal"},{"q":null,"un":"a gosto","item":"canela em pó (opcional)"}],"passos":["Doure as bananas na metade da manteiga e reserve.","Na mesma panela, refogue a cebola no resto da manteiga.","Junte a farinha e toste por 3 min.","Volte as bananas, misture delicadamente e acerte o sal."],"dica":"Banana-nanica serve, mas desmancha: doure rápido e junte no final.","tags":["doce-salgado","porco"]},{"id":"farofa-cebola-caramelizada","nome":"Farofa de cebola caramelizada","categoria":"farofa","resumo":"Cebola em fogo baixo até virar doce, envolvida em farinha amanteigada.","rende":6,"tempo":35,"dificuldade":2,"combinaCom":["picanha","ancho","contrafile","bife-de-chorizo","entrecot"],"ingredientes":[{"q":3,"un":"unid.","item":"cebolas grandes em meia-lua fina"},{"q":80,"un":"g","item":"manteiga"},{"q":1,"un":"colher (sopa)","item":"açúcar mascavo"},{"q":250,"un":"g","item":"farinha de mandioca torrada"},{"q":null,"un":"a gosto","item":"sal"},{"q":null,"un":"a gosto","item":"pimenta-do-reino"}],"passos":["Cozinhe a cebola na manteiga em fogo baixo por 20-25 min, mexendo às vezes.","Junte o açúcar e deixe caramelizar mais 3 min.","Pingue um pouco de água para soltar o fundo.","Adicione a farinha, toste 3 min e tempere."],"dica":"Fogo alto queima antes de caramelizar: paciência é o ingrediente.","tags":["vegetariano","especial"]},{"id":"farofa-linguica","nome":"Farofa de linguiça","categoria":"farofa","resumo":"Farofa robusta com linguiça calabresa ou toscana esfarelada.","rende":6,"tempo":20,"dificuldade":1,"combinaCom":["costela","cupim","fraldinha","acem","peito"],"ingredientes":[{"q":300,"un":"g","item":"linguiça calabresa em cubos pequenos"},{"q":300,"un":"g","item":"farinha de mandioca torrada"},{"q":1,"un":"unid.","item":"cebola média picada"},{"q":2,"un":"unid.","item":"dentes de alho picados"},{"q":30,"un":"g","item":"manteiga"},{"q":2,"un":"colher (sopa)","item":"cebolinha picada"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Frite a linguiça até dourar bem.","Junte manteiga, cebola e alho e refogue.","Adicione a farinha e toste por 4-5 min.","Finalize com cebolinha e acerte o sal."],"dica":"Sobrou linguiça do churrasco? Pique e use aqui.","tags":["aproveitamento","clássico"]},{"id":"vinagrete","nome":"Vinagrete","categoria":"molho","resumo":"Tomate, cebola e pimentão picadinhos no vinagre e azeite.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["picanha","fraldinha","alcatra","linguica-toscana","coracao-frango","maminha"],"ingredientes":[{"q":4,"un":"unid.","item":"tomates sem sementes em cubinhos"},{"q":1,"un":"unid.","item":"cebola grande em cubinhos"},{"q":1,"un":"unid.","item":"pimentão verde em cubinhos"},{"q":4,"un":"colher (sopa)","item":"cheiro-verde picado"},{"q":100,"un":"ml","item":"vinagre de vinho branco"},{"q":60,"un":"ml","item":"azeite"},{"q":1,"un":"colher (sopa)","item":"água gelada"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Pique tudo em cubos pequenos e iguais.","Misture vinagre, azeite, água e sal.","Junte os legumes e o cheiro-verde.","Descanse 15 min na geladeira antes de servir."],"dica":"Tire as sementes do tomate para o vinagrete não aguar.","tags":["clássico","vegano","fresco"]},{"id":"chimichurri","nome":"Chimichurri","categoria":"molho","resumo":"Molho argentino de salsinha, orégano, alho e pimenta no azeite.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["vazio","entrana","tira-de-asado","bife-de-chorizo","ojo-de-bife","matambre","chorizo"],"ingredientes":[{"q":1,"un":"xícara","item":"salsinha bem picada"},{"q":2,"un":"colher (sopa)","item":"orégano seco"},{"q":4,"un":"unid.","item":"dentes de alho picados"},{"q":1,"un":"colher (sopa)","item":"pimenta calabresa (ají molido)"},{"q":120,"un":"ml","item":"azeite"},{"q":60,"un":"ml","item":"vinagre de vinho tinto"},{"q":60,"un":"ml","item":"água quente com 1 col. (chá) de sal dissolvida"}],"passos":["Hidrate o orégano e a pimenta na salmoura quente por 5 min.","Junte salsinha e alho.","Adicione vinagre e azeite e misture.","Descanse ao menos 1 h antes de usar."],"dica":"Fica melhor no dia seguinte; dura 1 semana na geladeira coberto de azeite.","tags":["argentino","uruguaio","vegano"]},{"id":"molho-alho","nome":"Molho de alho","categoria":"molho","resumo":"Creme branco de alho e leite, para pão e carnes.","rende":8,"tempo":10,"dificuldade":1,"combinaCom":["picanha","coracao-frango","asa-frango","linguica-toscana","fraldinha"],"ingredientes":[{"q":6,"un":"unid.","item":"dentes de alho"},{"q":100,"un":"ml","item":"leite gelado"},{"q":200,"un":"ml","item":"óleo de girassol"},{"q":1,"un":"colher (sopa)","item":"suco de limão"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Bata alho, leite e sal no liquidificador.","Com o motor ligado, acrescente o óleo em fio até engrossar.","Junte o limão e bata mais 5 s.","Guarde na geladeira por até 3 dias."],"dica":"Leite e óleo gelados garantem que a emulsão não desande.","tags":["sem ovo","cremoso"]},{"id":"molho-campanha","nome":"Molho campanha","categoria":"molho","resumo":"Vinagrete gaúcho mais grosso, com cebola roxa e pimentão colorido.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["costela","costela-janela","picanha","cupim","salsichao"],"ingredientes":[{"q":3,"un":"unid.","item":"tomates firmes em cubos médios"},{"q":1,"un":"unid.","item":"cebola roxa em cubos médios"},{"q":0.5,"un":"unid.","item":"pimentão vermelho em cubos"},{"q":0.5,"un":"unid.","item":"pimentão amarelo em cubos"},{"q":3,"un":"colher (sopa)","item":"salsinha picada"},{"q":80,"un":"ml","item":"vinagre de vinho tinto"},{"q":80,"un":"ml","item":"azeite"},{"q":null,"un":"a gosto","item":"sal"},{"q":null,"un":"a gosto","item":"pimenta-do-reino"}],"passos":["Corte os legumes em cubos de ~1 cm.","Tempere com vinagre, azeite, sal e pimenta.","Junte a salsinha.","Gele por 20 min."],"dica":"Cubos maiores que o vinagrete comum: é para comer de garfo.","tags":["gaúcho","vegano","fresco"]},{"id":"salsa-criolla","nome":"Salsa criolla","categoria":"molho","resumo":"Molho rioplatense de cebola, tomate e pimentão no vinagre.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["tira-de-asado","vazio","chorizo","morcilla","matambre","entrana"],"ingredientes":[{"q":1,"un":"unid.","item":"cebola grande em tiras finas ou cubinhos"},{"q":2,"un":"unid.","item":"tomates sem sementes em cubinhos"},{"q":1,"un":"unid.","item":"pimentão vermelho em cubinhos"},{"q":1,"un":"colher (sopa)","item":"orégano seco"},{"q":80,"un":"ml","item":"vinagre de vinho"},{"q":80,"un":"ml","item":"óleo ou azeite"},{"q":null,"un":"a gosto","item":"sal"},{"q":null,"un":"a gosto","item":"pimenta calabresa"}],"passos":["Deixe a cebola de molho em água fria 10 min e escorra.","Misture com tomate e pimentão.","Tempere com orégano, vinagre, óleo, sal e pimenta.","Descanse 30 min."],"dica":"Servir com choripán é obrigatório.","tags":["argentino","uruguaio","vegano"]},{"id":"molho-mostarda-mel","nome":"Molho de mostarda e mel","categoria":"molho","resumo":"Molho agridoce cremoso para porco e frango.","rende":6,"tempo":5,"dificuldade":1,"combinaCom":["lombo-suino","costelinha-suina","asa-frango","coxa-sobrecoxa","copa-lombo"],"ingredientes":[{"q":4,"un":"colher (sopa)","item":"mostarda amarela"},{"q":1,"un":"colher (sopa)","item":"mostarda dijon"},{"q":3,"un":"colher (sopa)","item":"mel"},{"q":3,"un":"colher (sopa)","item":"maionese"},{"q":1,"un":"colher (sopa)","item":"suco de limão"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Misture as mostardas e o mel.","Junte maionese e limão até ficar liso.","Acerte o sal."],"dica":"Sem maionese vira glaze: pincele no último minuto de grelha.","tags":["agridoce","rápido"]},{"id":"barbecue-caseiro","nome":"Molho barbecue caseiro","categoria":"molho","resumo":"Barbecue defumado de ketchup, açúcar mascavo e vinagre.","rende":8,"tempo":25,"dificuldade":2,"combinaCom":["costelinha-suina","short-rib","peito","asa-frango","costela","tri-tip"],"ingredientes":[{"q":300,"un":"g","item":"ketchup"},{"q":80,"un":"g","item":"açúcar mascavo"},{"q":60,"un":"ml","item":"vinagre de maçã"},{"q":2,"un":"colher (sopa)","item":"molho inglês"},{"q":1,"un":"colher (sopa)","item":"mostarda"},{"q":1,"un":"colher (sopa)","item":"páprica defumada"},{"q":1,"un":"unid.","item":"cebola pequena ralada"},{"q":2,"un":"unid.","item":"dentes de alho ralados"},{"q":20,"un":"g","item":"manteiga"},{"q":null,"un":"a gosto","item":"sal e pimenta"}],"passos":["Refogue cebola e alho na manteiga.","Junte os demais ingredientes.","Cozinhe em fogo baixo 15 min, mexendo, até engrossar.","Esfrie; dura 2 semanas na geladeira."],"dica":"Pincele só no final: o açúcar queima rápido na brasa.","tags":["americano","defumado"]},{"id":"maionese-batata","nome":"Maionese caseira de batata","categoria":"maionese","resumo":"Batata cozida firme com maionese caseira de ovo.","rende":8,"tempo":40,"dificuldade":2,"combinaCom":["picanha","costela","fraldinha","coxa-sobrecoxa","linguica-toscana"],"ingredientes":[{"q":1000,"un":"g","item":"batata em cubos"},{"q":2,"un":"unid.","item":"gemas pasteurizadas (ou ovos inteiros)"},{"q":1,"un":"colher (sopa)","item":"mostarda"},{"q":1,"un":"colher (sopa)","item":"suco de limão"},{"q":250,"un":"ml","item":"óleo"},{"q":2,"un":"colher (sopa)","item":"cebola ralada"},{"q":2,"un":"colher (sopa)","item":"salsinha picada"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Cozinhe a batata em água com sal até ficar macia mas firme (~10 min); esfrie.","Bata gemas, mostarda, limão e sal; junte o óleo em fio até emulsionar.","Misture a maionese, cebola e salsinha à batata fria.","Gele por 1 h antes de servir."],"dica":"Mantenha na geladeira e no máximo 2 h fora dela no calor.","tags":["clássico","manter refrigerado"]},{"id":"maionese-verde","nome":"Maionese verde","categoria":"maionese","resumo":"Maionese sem ovo de leite, ervas e alho, verde e aromática.","rende":8,"tempo":10,"dificuldade":1,"combinaCom":["picanha","coracao-frango","asa-frango","fraldinha","linguica-toscana"],"ingredientes":[{"q":150,"un":"ml","item":"leite gelado"},{"q":1,"un":"xícara","item":"salsinha e cebolinha"},{"q":2,"un":"unid.","item":"dentes de alho"},{"q":250,"un":"ml","item":"óleo gelado"},{"q":1,"un":"colher (sopa)","item":"suco de limão"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Bata leite, ervas, alho e sal.","Com o liquidificador ligado, junte o óleo em fio até encorpar.","Adicione o limão e bata 5 s.","Use em até 3 dias."],"dica":"Se ficar rala, junte mais óleo em fio; se ficar firme demais, um fio de leite.","tags":["sem ovo","espetinho"]},{"id":"maionese-alho","nome":"Maionese de alho","categoria":"maionese","resumo":"Maionese caseira de ovo bem alhada, estilo aioli.","rende":8,"tempo":10,"dificuldade":2,"combinaCom":["picanha","chorizo","linguica-toscana","lombo-suino","carre-cordeiro"],"ingredientes":[{"q":1,"un":"unid.","item":"ovo inteiro pasteurizado"},{"q":4,"un":"unid.","item":"dentes de alho"},{"q":1,"un":"colher (sopa)","item":"suco de limão"},{"q":1,"un":"colher (sopa)","item":"mostarda dijon"},{"q":200,"un":"ml","item":"óleo"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Bata ovo, alho, limão, mostarda e sal.","Junte o óleo em fio fino até ficar firme.","Prove e ajuste limão e sal.","Refrigere até servir."],"dica":"Desandou? Comece com outra gema e vá juntando a mistura talhada em fio.","tags":["aioli","manter refrigerado"]},{"id":"salada-maionese-legumes","nome":"Salada de maionese com legumes","categoria":"maionese","resumo":"Batata, cenoura, ervilha e ovo na maionese: a de domingo.","rende":10,"tempo":45,"dificuldade":2,"combinaCom":["picanha","costela","maminha","coxa-sobrecoxa","lombo-suino"],"ingredientes":[{"q":800,"un":"g","item":"batata em cubos"},{"q":300,"un":"g","item":"cenoura em cubos"},{"q":200,"un":"g","item":"ervilha (congelada ou lata)"},{"q":3,"un":"unid.","item":"ovos cozidos picados"},{"q":300,"un":"g","item":"maionese"},{"q":2,"un":"colher (sopa)","item":"azeite"},{"q":2,"un":"colher (sopa)","item":"cheiro-verde"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Cozinhe a cenoura 5 min, junte a batata e cozinhe mais 10 min, firmes.","Escorra e tempere ainda morno com azeite e sal.","Esfrie e misture ervilha, ovos e maionese.","Finalize com cheiro-verde e gele 1 h."],"dica":"Temperar a batata morna faz o sal penetrar; a maionese entra só fria.","tags":["clássico","manter refrigerado"]},{"id":"pao-alho","nome":"Pão de alho caseiro","categoria":"acompanhamento","resumo":"Pão francês recheado com pasta de alho, manteiga e queijo, na grelha.","rende":8,"tempo":20,"dificuldade":1,"combinaCom":["picanha","fraldinha","linguica-toscana","coracao-frango","alcatra"],"ingredientes":[{"q":8,"un":"unid.","item":"pães franceses"},{"q":100,"un":"g","item":"manteiga em temperatura ambiente"},{"q":3,"un":"colher (sopa)","item":"maionese"},{"q":6,"un":"unid.","item":"dentes de alho amassados"},{"q":50,"un":"g","item":"parmesão ralado"},{"q":2,"un":"colher (sopa)","item":"salsinha picada"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Misture manteiga, maionese, alho, parmesão, salsinha e sal.","Faça cortes no pão sem separar e recheie.","Asse na grelha alta 8-10 min, virando, até dourar.","Sirva quente."],"dica":"Embrulhe em papel-alumínio nos primeiros 5 min para não queimar por fora.","tags":["clássico","brasa"]},{"id":"arroz-carreteiro","nome":"Arroz carreteiro","categoria":"acompanhamento","resumo":"Arroz gaúcho com sobras de churrasco picadas e linguiça.","rende":6,"tempo":40,"dificuldade":2,"combinaCom":["costela","picanha","salsichao","cupim","acem"],"ingredientes":[{"q":500,"un":"g","item":"sobra de carne de churrasco picada"},{"q":150,"un":"g","item":"linguiça em cubos"},{"q":400,"un":"g","item":"arroz branco cru"},{"q":1,"un":"unid.","item":"cebola picada"},{"q":3,"un":"unid.","item":"dentes de alho"},{"q":2,"un":"unid.","item":"tomates picados"},{"q":2,"un":"colher (sopa)","item":"óleo"},{"q":1000,"un":"ml","item":"água quente"},{"q":3,"un":"colher (sopa)","item":"cheiro-verde"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Doure a linguiça no óleo, junte a carne e refogue.","Adicione cebola, alho e tomate até amolecer.","Junte o arroz, refogue 2 min e cubra com a água quente.","Cozinhe tampado em fogo baixo ~18 min; finalize com cheiro-verde."],"dica":"Prove o sal só no fim: a carne já vem temperada.","tags":["gaúcho","aproveitamento"]},{"id":"mandioca-cozida-frita","nome":"Mandioca cozida e frita","categoria":"acompanhamento","resumo":"Mandioca cozida macia e depois frita até crocante.","rende":6,"tempo":50,"dificuldade":2,"combinaCom":["costela","cupim","picanha","pancetta-suina","linguica-toscana"],"ingredientes":[{"q":1000,"un":"g","item":"mandioca descascada em toletes"},{"q":1,"un":"colher (sopa)","item":"sal (para o cozimento)"},{"q":1000,"un":"ml","item":"óleo para fritar"},{"q":null,"un":"a gosto","item":"sal"}],"passos":["Cozinhe a mandioca em água com sal até abrir e ficar macia (25-30 min).","Escorra, retire a fibra central e esfrie bem.","Frite em óleo a 180 °C até dourar.","Escorra em papel e salgue."],"dica":"Mandioca fria e seca antes de fritar é o segredo da casquinha.","tags":["crocante","vegano"]},{"id":"queijo-coalho-melaco","nome":"Queijo coalho com melaço","categoria":"acompanhamento","resumo":"Espeto de coalho tostado na brasa com fio de melaço de cana.","rende":6,"tempo":10,"dificuldade":1,"combinaCom":["picanha","cupim","fraldinha","linguica-toscana","coracao-frango"],"ingredientes":[{"q":6,"un":"unid.","item":"espetos de queijo coalho"},{"q":4,"un":"colher (sopa)","item":"melaço de cana"},{"q":null,"un":"a gosto","item":"orégano seco"}],"passos":["Asse o queijo a um palmo da brasa forte, virando até dourar (5-6 min).","Retire, regue com melaço e salpique orégano.","Sirva na hora."],"dica":"Brasa forte e grelha limpa: queijo morno demais gruda.","tags":["nordestino","vegetariano","brasa"]},{"id":"provoleta","nome":"Provoleta","categoria":"acompanhamento","resumo":"Disco de provolone na parrilla com orégano e pimenta.","rende":4,"tempo":12,"dificuldade":2,"combinaCom":["vazio","entrana","chorizo","morcilla","tira-de-asado","bife-de-chorizo"],"ingredientes":[{"q":400,"un":"g","item":"provolone em 2 discos de 2 cm"},{"q":1,"un":"colher (sopa)","item":"orégano seco"},{"q":null,"un":"a gosto","item":"pimenta calabresa"},{"q":2,"un":"colher (sopa)","item":"azeite"}],"passos":["Congele os discos 30 min antes para firmar.","Polvilhe orégano e leve em frigideira de ferro ou grelha untada, brasa média.","Doure 4-5 min, vire com espátula e doure mais 3 min.","Regue com azeite e sirva derretendo."],"dica":"Queijo bem gelado forma crosta antes de escorrer.","tags":["argentino","uruguaio","vegetariano"]},{"id":"legumes-brasa","nome":"Legumes na brasa","categoria":"acompanhamento","resumo":"Abobrinha, pimentão, cebola e berinjela grelhados no azeite.","rende":6,"tempo":25,"dificuldade":1,"combinaCom":["picanha","carre-cordeiro","ojo-de-bife","file-mignon","lombo-suino"],"ingredientes":[{"q":2,"un":"unid.","item":"abobrinhas em fatias longas"},{"q":1,"un":"unid.","item":"berinjela em rodelas"},{"q":2,"un":"unid.","item":"pimentões em tiras largas"},{"q":2,"un":"unid.","item":"cebolas em rodelas grossas"},{"q":60,"un":"ml","item":"azeite"},{"q":2,"un":"unid.","item":"dentes de alho picados"},{"q":null,"un":"a gosto","item":"sal grosso moído e pimenta"}],"passos":["Misture azeite, alho, sal e pimenta.","Pincele os legumes.","Grelhe em brasa média 3-5 min de cada lado.","Regue com o resto do azeite temperado."],"dica":"Fatias grossas não caem pela grelha e ficam suculentas.","tags":["vegano","brasa","leve"]},{"id":"abacaxi-canela","nome":"Abacaxi com canela na brasa","categoria":"acompanhamento","resumo":"Abacaxi caramelizado com açúcar e canela, sobremesa de churrasco.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["lombo-suino","pancetta-suina","picanha","costelinha-suina","cupim"],"ingredientes":[{"q":1,"un":"unid.","item":"abacaxi em rodelas ou fatias compridas"},{"q":4,"un":"colher (sopa)","item":"açúcar mascavo"},{"q":1,"un":"colher (sopa)","item":"canela em pó"}],"passos":["Misture açúcar e canela.","Passe o abacaxi na mistura.","Grelhe em brasa média 3-4 min de cada lado até caramelizar.","Sirva quente."],"dica":"Espeto giratório? Coloque o abacaxi inteiro descascado e vá fatiando.","tags":["sobremesa","brasa","vegano"]},{"id":"sal-parrilla-ervas","nome":"Sal de parrilla com ervas","categoria":"tempero","resumo":"Sal grosso moído com alecrim, tomilho e alho desidratado.","rende":20,"tempo":10,"dificuldade":1,"combinaCom":["picanha","ancho","tomahawk","bife-de-chorizo","vazio","carre-cordeiro"],"ingredientes":[{"q":200,"un":"g","item":"sal grosso ou sal parrillero"},{"q":1,"un":"colher (sopa)","item":"alecrim seco"},{"q":1,"un":"colher (sopa)","item":"tomilho seco"},{"q":1,"un":"colher (sopa)","item":"alho desidratado em flocos"},{"q":1,"un":"colher (sopa)","item":"pimenta-do-reino em grão"}],"passos":["Pulse tudo no pilão ou processador até grãos médios.","Guarde em pote fechado por até 3 meses.","Use ~10 g por kg de carne, antes de ir à brasa."],"dica":"Uma porção = 10 g, o suficiente para ~1 kg de carne.","tags":["seco","guarda bem"]},{"id":"salmoura-frango","nome":"Salmoura para frango","categoria":"tempero","resumo":"Salmoura com açúcar e ervas que deixa o frango suculento.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["coxa-sobrecoxa","asa-frango","coracao-frango"],"ingredientes":[{"q":2000,"un":"ml","item":"água fria"},{"q":120,"un":"g","item":"sal refinado"},{"q":60,"un":"g","item":"açúcar"},{"q":4,"un":"unid.","item":"dentes de alho amassados"},{"q":2,"un":"unid.","item":"folhas de louro"},{"q":1,"un":"colher (sopa)","item":"pimenta-do-reino em grão"},{"q":1,"un":"unid.","item":"limão em rodelas"}],"passos":["Dissolva sal e açúcar em 500 ml de água morna.","Complete com o resto da água fria e os aromáticos.","Mergulhe ~2 kg de frango na geladeira por 2-4 h (asas 1-2 h).","Escorra, seque bem e vá para a brasa sem salgar mais."],"dica":"Proporção: 6% de sal na água; mais que 4 h deixa a carne salgada.","tags":["frango","suculento"]},{"id":"salmoura-gaucha","nome":"Salmoura gaúcha para pincelar","categoria":"tempero","resumo":"Água, sal e alho para pincelar a carne durante o assado.","rende":10,"tempo":5,"dificuldade":1,"combinaCom":["costela","costela-janela","picanha","cupim","tira-de-asado"],"ingredientes":[{"q":500,"un":"ml","item":"água quente"},{"q":3,"un":"colher (sopa)","item":"sal"},{"q":4,"un":"unid.","item":"dentes de alho amassados"},{"q":1,"un":"colher (sopa)","item":"orégano seco (opcional)"}],"passos":["Dissolva o sal na água quente.","Junte alho e orégano e deixe amornar.","Pincele a carne com um ramo de alecrim ou salsinha durante o assado."],"dica":"Ideal para costela fogo de chão: pincele a cada virada.","tags":["gaúcho","salmoura"]},{"id":"clerico","nome":"Clericó","categoria":"bebida","resumo":"Vinho branco com frutas picadas, refresco rioplatense.","rende":8,"tempo":15,"dificuldade":1,"combinaCom":["vazio","entrana","chorizo","carre-cordeiro","lombo-suino"],"ingredientes":[{"q":750,"un":"ml","item":"vinho branco seco gelado"},{"q":500,"un":"ml","item":"água com gás ou soda limonada"},{"q":2,"un":"xícara","item":"frutas picadas (maçã, laranja, pêssego, morango)"},{"q":3,"un":"colher (sopa)","item":"açúcar"},{"q":null,"un":"a gosto","item":"gelo"}],"passos":["Misture frutas e açúcar e descanse 10 min.","Junte o vinho e gele por 1 h.","Na hora de servir, complete com a água com gás e gelo."],"dica":"O gás entra no fim para não perder as bolhas.","tags":["uruguaio","argentino","alcoólico"]}],"AP":{"pouco":{"label":"Comem pouco","gramas":300,"desc":"muitos acompanhamentos, crianças"},"confortavel":{"label":"Confortável","gramas":400,"desc":"adulto em churrasco padrão"},"bem":{"label":"Bem confortável","gramas":500,"desc":"turma que come bem, sobra marmita"}},"ECO":["coxa-sobrecoxa","asa-frango","linguica-toscana","salsichao","lombo-suino","copa-lombo","coracao-frango","costelinha-suina","costela","ponta-de-peito","pancetta-suina","panceta","costela-janela","costela-minga","acem","peito"],"ANI":{"boi":{"body":"M30,186 C30,176 34,166 40,156 C50,138 64,118 80,104 C88,98 98,94 108,95 C124,98 142,95 156,84 C168,70 190,60 212,62 C232,64 245,80 252,98 C266,108 302,111 342,111 C390,111 432,108 468,104 C488,102 504,106 520,112 C534,116 546,118 557,124 C570,134 577,160 575,190 C573,214 567,232 559,246 C552,256 546,266 550,276 C556,282 556,290 550,298 C547,306 546,314 547,320 C548,329 552,335 555,342 L528,342 C528,334 530,327 529,318 C527,305 528,293 530,282 C528,268 518,254 504,247 C494,242 482,244 472,247 C440,257 400,266 360,268 C320,270 288,267 263,262 C253,268 249,280 247,292 C245,304 243,314 243,322 C243,330 245,336 247,342 L220,342 C220,334 222,328 221,320 C219,308 217,298 215,292 C213,280 207,268 200,259 C193,262 184,266 174,265 C150,262 126,246 114,226 C106,212 108,184 118,160 C112,170 108,182 102,190 C92,200 70,207 50,208 C40,208 33,203 31,197 C29,193 29,189 30,186 Z","far":["M262,252 C276,270 280,290 276,304 C274,314 272,322 272,328 C272,334 274,338 276,342 L250,342 C250,334 252,326 251,318 C249,300 246,280 244,262 Z","M478,240 C492,252 504,266 506,282 C506,296 502,308 502,320 C503,329 505,336 508,342 L482,342 C482,332 484,324 483,316 C481,300 484,288 482,276 C476,264 468,254 460,248 Z"],"regioes":[["pescoco","108,0 154,0 160,104 190,170 100,214",128,156],["cupim","154,0 252,0 252,104 160,104",206,84],["acem","252,0 312,0 312,118 292,160 190,170 160,104 252,104",248,132],["paleta","190,170 292,160 300,230 262,280 196,290 200,262",242,214],["peito","100,214 190,170 200,262 196,290 120,300 50,250",160,236],["musculo","120,300 196,290 262,280 280,360 100,360|500,264 548,282 600,282 600,360 500,360",232,310],["contrafile","312,0 440,0 440,128 400,130 312,118",372,126],["costela","292,160 312,118 400,130 400,176 400,202 300,230",350,176],["ponta-de-agulha","300,230 400,202 430,360 280,360 262,280",344,250],["file-mignon","400,130 440,128 440,144 468,160 468,176 400,176",434,154],["alcatra","440,0 484,0 488,140 522,152 512,168 468,160 440,144",470,130],["picanha","484,0 600,0 600,60 562,140 522,152 488,140",534,128],["maminha","400,176 468,176 484,220 410,214 400,202",442,196],["fraldinha","400,202 410,214 484,220 500,264 500,360 430,360",446,240],["patinho","468,160 512,168 522,152 532,210 548,282 500,264 484,220 468,176",506,206],["coxao","522,152 562,140 600,60 600,282 548,282 532,210",560,196]],"head":[24,60,124,212]},"porco":{"body":"M44,174 C56,170 70,166 84,158 C96,150 104,140 114,130 C126,120 140,116 156,113 C200,100 260,93 330,93 C410,93 480,99 520,117 C552,131 571,161 569,198 C567,232 553,257 534,271 C529,284 528,299 530,311 C531,322 533,332 537,342 L512,342 C510,332 508,322 506,313 C503,298 497,288 488,281 C468,284 438,286 400,288 C340,291 272,290 232,283 C225,293 223,306 223,318 C223,328 225,336 227,342 L202,342 C200,332 198,322 196,312 C194,298 188,286 178,277 C160,269 144,257 130,242 C116,229 100,220 82,215 C70,212 60,210 52,206 C44,203 39,198 38,192 C37,186 39,179 44,174 Z","far":["M236,274 C248,288 252,304 252,318 C252,328 253,336 255,342 L231,342 C230,332 229,322 228,312 C226,298 226,288 230,280 Z","M470,270 C482,282 488,296 490,310 C491,322 493,332 496,342 L472,342 C470,332 468,322 466,312 C464,298 462,288 460,280 Z"],"regioes":[["copa","140,0 232,0 232,150 150,160 120,110",182,132],["paleta-suina","150,160 232,150 238,215 250,360 120,360 120,250",196,226],["lombo","232,0 480,0 476,148 360,150 232,150",350,124],["costela-suina","232,150 360,150 362,208 238,215",298,182],["barriga","238,215 362,208 360,150 476,148 452,262 444,360 250,360",390,238],["pernil","480,0 600,0 600,360 444,360 452,262 476,148",520,196]],"head":[32,100,150,222]},"cordeiro":{"body":"M46,170 C48,154 58,136 74,124 C88,114 104,110 118,112 C130,112 140,116 150,122 Q153.1,111.4 164,110 Q171.5,102.4 182,104 Q189.7,96.1 200,100 Q212.5,95.2 225,100 Q237.0,94.0 249,100 Q261.5,95.2 274,100 Q286.0,94.0 298,100 Q310.5,95.2 323,100 Q335.0,94.0 347,100 Q359.5,95.2 372,100 Q384.0,94.0 396,100 Q408.5,95.2 421,100 Q433.0,94.0 445,100 Q457.5,95.2 470,100 Q481.5,96.7 490,105 Q500.9,105.9 507,115 Q518.4,118.4 521,130 Q529.9,138.0 530,150 Q537.0,160.5 532,172 Q534.7,184.8 528,196 Q529.6,209.1 520,218 Q519.3,230.1 510,238 Q510.2,249.9 500,256 C498,268 500,280 506,292 C504,306 500,320 500,334 C500,338 502,340 504,342 L488,342 C488,332 488,316 490,302 C490,292 486,282 478,272 Q465.5,278.0 453,272 Q440.3,276.3 428,271 Q416.0,277.0 404,271 Q391.3,275.3 379,270 Q366.5,276.0 354,270 Q341.5,274.8 329,270 Q316.3,275.5 304,269 Q292.0,273.8 280,269 Q267.3,274.5 255,268 Q242.5,272.8 230,268 C230,284 231,300 229,312 C228,324 228,334 230,342 L214,342 C214,332 214,322 213,312 C212,298 210,284 206,272 Q196.8,270.8 194,262 Q185.2,258.8 182,250 Q172.2,246.3 170,236 Q161.7,231.3 160,222 Q150.9,217.9 150,208 Q141.2,204.8 138,196 C126,184 108,170 90,168 C76,168 64,174 56,176 C49,177 45,175 46,170 Z","far":["M240,268 C246,282 248,298 246,312 C245,324 245,334 247,342 L232,342 C231,332 232,322 232,312 C232,298 232,284 230,272 Z","M470,268 C474,282 474,296 470,306 C468,318 468,330 470,342 L455,342 C454,330 455,318 456,306 C458,294 460,282 458,272 Z"],"regioes":[["paleta-cordeiro","130,0 252,0 252,170 240,260 250,360 150,360 150,210 120,110",196,176],["carre","252,0 440,0 440,165 252,170",346,140],["costela-cordeiro","252,170 440,165 452,262 456,360 250,360 240,260",346,222],["pernil-cordeiro","440,0 600,0 600,360 456,360 452,262 440,165",488,186]],"head":[38,104,150,182]},"frango":{"body":"M160,78 C160,62 172,52 186,52 C202,52 212,64 212,80 C214,96 220,110 232,122 C250,138 280,142 310,138 C350,132 390,120 420,100 C436,84 446,64 462,48 C476,40 492,42 500,54 C508,68 506,86 498,100 C512,104 522,114 520,128 C514,146 498,160 484,170 C478,200 462,228 438,246 C428,262 416,282 398,288 C382,293 364,290 354,280 C326,276 284,266 246,246 C214,228 192,202 186,172 C182,150 184,130 190,116 C182,106 172,98 166,92 C162,88 160,84 160,78 Z","far":[],"regioes":[["peito-frango","M190,96 L330,96 L430,104 L456,180 C444,198 412,208 380,212 L334,216 L338,360 L100,360 L100,140 Z M238,152 C262,136 314,134 362,142 C404,149 436,162 456,180 C444,198 412,208 380,212 C338,216 294,210 266,198 C248,190 238,172 238,152 Z M226,232 C220,222 206,228 212,240 L226,254 L240,240 C246,228 232,222 226,232 Z",222,186],["asa","M238,152 C262,136 314,134 362,142 C404,149 436,162 456,180 C444,198 412,208 380,212 C338,216 294,210 266,198 C248,190 238,172 238,152 Z",340,182],["coxa","M456,180 L486,166 L540,220 L600,360 L338,360 L334,216 L380,212 C412,208 444,198 456,180 Z",404,250],["coracao","M226,232 C220,222 206,228 212,240 L226,254 L240,240 C246,228 232,222 226,232 Z",226,222]],"head":[128,30,214,116]}},"REG":{"cupim":"Cupim","pescoco":"Pescoço","acem":"Acém","peito":"Peito","paleta":"Paleta","costela":"Costela","ponta-de-agulha":"Ponta de agulha","contrafile":"Contrafilé","file-mignon":"Filé mignon","alcatra":"Alcatra","picanha":"Picanha","maminha":"Maminha","fraldinha":"Fraldinha","patinho":"Patinho","coxao":"Coxão","musculo":"Músculo","lombo":"Lombo","copa":"Copa","barriga":"Barriga","costela-suina":"Costela","pernil":"Pernil","paleta-suina":"Paleta","carre":"Carré","pernil-cordeiro":"Pernil","paleta-cordeiro":"Paleta","costela-cordeiro":"Costela","coxa":"Coxa e sobrecoxa","asa":"Asa","peito-frango":"Peito","coracao":"Coração"}};</script>
+
+<script>
+(function(){
+'use strict';
+var D=window.DATA, C=D.C, R=D.R, AP=D.AP;
+var byId={}; C.forEach(function(c){byId[c.id]=c});
+var rById={}; R.forEach(function(r){rById[r.id]=r});
+var RM=matchMedia('(prefers-reduced-motion: reduce)');
+function $(s,el){return (el||document).querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
+function ico(n,cls){return '<svg aria-hidden="true"'+(cls?' class="'+cls+'"':'')+'><use href="#i-'+n+'"/></svg>'}
+function nf(x,d){return x.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function kg(g){return nf(g/1000,g<10000?2:1)+' kg'}
+function brl(v){return 'R$ '+Math.round(v).toLocaleString('pt-BR')}
+function img(id,size,alt,extra){return '<img src="a/'+id+'-'+size+'.webp" srcset="a/'+id+'-400.webp 400w, a/'+id+'-800.webp 800w" sizes="'+(size==800?'390px':'148px')+'" width="'+size+'" height="'+size+'" alt="'+esc(alt)+'" '+(extra||'loading="lazy" decoding="async"')+'>'}
+function lockup(){return '<span class="lockup"'+(arguments.length&&arguments[0]?' style="font-size:'+arguments[0]+'px"':'')+'><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="arc" cx="36" cy="40" r="28" stroke-dasharray="132 44" transform="rotate(150 36 40)"/><path class="nd" d="M36 40 L52 22"/><circle class="hub" cx="36" cy="40" r="5"/></svg>churrasquin</span>'}
+var ANIMAL={boi:'Boi',porco:'Porco',cordeiro:'Cordeiro',frango:'Frango'};
+var CAT={nobre:'Nobre',popular:'Popular',lento:'Fogo lento'};
+
+/* ---------- estado ---------- */
+var S={adultos:12,criancas:2,ap:'confortavel',dur:4,last:'picanha',sel:{'picanha':2,'fraldinha':1.2,'linguica-toscana':0.8,'coracao-frango':0.5},hora:'13:30',recs:{'farofa-ovo':1,'vinagrete':1},check:{},extra:[],filtro:'todos',q:'',rcat:'todas',
+  timers:{},termo:{id:'picanha',ponto:1,leitura:41}};
+if(!rById['vinagrete']) delete S.recs['vinagrete'];
+
+function minutos(c){var t=(c.tempo||'').split(';')[0];var m=t.match(/(\d+(?:,\d+)?)\s*(?:-|a|–)\s*(\d+(?:,\d+)?)\s*(min|h)/)||t.match(/(\d+(?:,\d+)?)\s*()(min|h)/);if(!m)return 30;var v=parseFloat((m[2]||m[1]).replace(',','.'));return Math.min(600,Math.round(m[3]=='h'?v*60:v))}
+function plano(){
+  var DF={2:0.85,4:1,6:1.2}[S.dur]||1;var por=S.adultos+0.5*S.criancas, g=AP[S.ap].gramas*DF, ids=Object.keys(S.sel), sw=ids.reduce(function(s,i){return s+S.sel[i]},0)||1;
+  var linhas=ids.map(function(id){var c=byId[id];var serv=por*g*S.sel[id]/sw;var cru=Math.max(100,Math.ceil(serv/(c.rend||0.7)/50)*50);var pk=c.preco?(c.preco.min+c.preco.max)/2:40;return{c:c,g:cru,r:cru/1000*pk,min:minutos(c)}});
+  var tg=linhas.reduce(function(s,l){return s+l.g},0), tr=linhas.reduce(function(s,l){return s+l.r},0);
+  var carvao=Math.ceil((tg/1000+S.dur*1.5)/3)*3; if(tg>0&&carvao<3)carvao=3;var sal=Math.max(0.5,Math.ceil(tg/1000/5*2)/2);var gelo=Math.ceil(por*S.dur*0.4/5)*5;
+  return{por:por,linhas:linhas,tg:tg,tr:tr,carvao:carvao,sal:sal,gelo:gelo,DF:DF,porPessoa:por?Math.round(tg/por):0};
+}
+function hm(min){min=((min%1440)+1440)%1440;return String(Math.floor(min/60)).padStart(2,'0')+':'+String(min%60).padStart(2,'0')}
+function timeline(){
+  var p=plano(),hh=S.hora.split(':'),T=(+hh[0])*60+(+hh[1]);var ev=[];
+  var maxc=p.linhas.reduce(function(m,l){return Math.max(m,l.min)},0);
+  ev.push({t:T-maxc-10-40,tipo:'fire',n:'Acender o carvão',s:'~'+p.carvao+' kg · 30–40 min até a brasa cobrir de cinza'});
+  p.linhas.slice().sort(function(a,b){return b.min-a.min}).forEach(function(l){ev.push({t:T-l.min-10,n:l.c.nome+' entra',s:kg(l.g)+' · '+l.min+' min · '+(l.c.brasa?l.c.brasa.split('.')[0]:l.c.ponto),id:l.c.id,fase:'entra'});ev.push({t:T-10-Math.round(l.min/2),n:'Virar '+l.c.nome,s:'metade do tempo, um lado só uma vez',id:l.c.id,fase:'vira'})});
+  ev.push({t:T-10,n:'Tudo descansa',s:'5–10 min fora do fogo, corte contra a fibra'});
+  ev.push({t:T,tipo:'serve',n:'Servir',s:p.por+' porções'});
+  ev.sort(function(a,b){return a.t-b.t});return ev;
+}
+function lista(){
+  var p=plano(),it=[];
+  p.linhas.forEach(function(l){it.push({k:'c-'+l.c.id,g:'Açougue',n:l.c.nome,q:kg(l.g),foto:l.c.foto,id:l.c.id})});
+  it.push({k:'carvao',g:'Fogo',n:'Carvão',q:p.carvao+' kg'});
+  it.push({k:'sal',g:'Fogo',n:'Sal grosso',q:nf(p.sal,p.sal%1?1:0)+' kg'});it.push({k:'gelo',g:'Fogo',n:'Gelo',q:p.gelo+' kg'});
+  var fat=p.por;
+  Object.keys(S.recs).forEach(function(rid){var r=rById[rid];if(!r)return;r.ingredientes.forEach(function(x,i){it.push({k:'r-'+rid+'-'+i,g:'Mercado · '+r.nome,n:x.item,q:x.q==null?x.un:fmtQ(x.q*fat/r.rende,x.un)})})});
+  S.extra.forEach(function(e,i){it.push({k:'x-'+e,g:'Outros',n:e,q:''})});
+  return it;
+}
+function fmtQ(q,un){if(/unid|dente|ma[cç]o|folha|lata|garrafa/.test(un))return nf(Math.ceil(q-0.05),0)+' '+un;if(/colher|x[ií]cara|copo/.test(un)){q=Math.ceil(q*2)/2;return nf(q,q%1?1:0)+' '+un}if(un==='g'&&q>=1000)return nf(q/1000,2)+' kg';if(un==='ml'&&q>=1000)return nf(q/1000,2)+' L';var d=q<10&&q%1?1:0;if(un==='g'||un==='ml'){q=Math.ceil(q/10)*10;d=0}return nf(q,d)+' '+un}
+
+/* ---------- roteamento ---------- */
+var view=$('#view'),tabs=$('#tabs'),toastEl=$('#toast'),statusEl=$('#status');
+var prevDepth=0;
+function route(){var h=location.hash;if(h.indexOf('#/')!==0)return null;return h.slice(2).split('/')}
+function go(path){if(location.hash!=='#/'+path){location.hash='#/'+path}else render()}
+var SCREENS=[['abertura','Abertura'],['inicio','Hoje'],['planejar/1','1 · Calculadora'],['planejar/2','2 · Cortes + mapa'],['planejar/3','3 · Linha do tempo'],['planejar/4','4 · Resumo'],['lista','Lista de compras'],['brasa','Na brasa'],['mais','Mais'],['cortes','Cortes (todos)'],['cortes/picanha','Ficha do corte'],['receitas','Receitas']];
+function render(){
+  var r=route()||['abertura'];var name=r[0];
+  var depth=r.length+(name==='planejar'?+r[1]:0);
+  var html='',dark=false,tab=name;
+  if(name==='abertura'){html='';}
+  else if(name==='inicio')html=vInicio();
+  else if(name==='planejar')html=vPlan(+r[1]||1);
+  else if(name==='cortes'&&r[1])html=vFicha(r[1]);
+  else if(name==='cortes')html=vCortes();
+  else if(name==='brasa'){html=vBrasa();dark=true}
+  else if(name==='receitas'&&r[1])html=vReceita(r[1]);
+  else if(name==='receitas')html=vReceitas();
+  else if(name==='lista')html=vLista();
+  else if(name==='mais')html=vMais();
+  else html=vInicio();
+  var old=$('.open',$('#app'));
+  if(name==='abertura'){view.innerHTML='';openScreen();}
+  else{ if(old)closeOpen(old);
+    var v=document.createElement('div');v.className='view'+(dark?' sol':'');v.id='v';v.setAttribute('tabindex','-1');v.innerHTML=html;
+    if(!RM.matches)v.classList.add(depth<prevDepth?'back':'enter');
+    view.replaceChildren(v);
+  }
+  prevDepth=depth;
+  statusEl.classList.toggle('sol',dark);statusEl.classList.toggle('on-photo',name==='abertura'||name==='inicio'||(name==='cortes'&&!!r[1]));
+  renderTabs(name==='cortes'||name==='receitas'?'mais':tab,name==='abertura');
+  document.querySelectorAll('#jump button').forEach(function(b){b.setAttribute('aria-current',String(b.dataset.go===r.join('/')||(b.dataset.go==='planejar/1'&&name==='planejar')))});
+  renderDesk(); tickTimers();
+}
+function renderTabs(cur,hide){
+  var t=[['inicio','Hoje','home'],['planejar','Planejar','users'],['lista','Comprar','list'],['brasa','Na brasa','fire'],['mais','Mais','book']];
+  tabs.classList.toggle('hide',hide);
+  tabs.innerHTML=t.map(function(x){var on=cur===x[0];if(x[0]==='planejar')return '<a href="#/planejar/1"'+(on?' aria-current="page"':'')+'>'+ico(x[2])+x[1]+'</a>';if(x[0]==='brasa')return '<a href="#/brasa" class="fire"'+(on?' aria-current="page"':'')+'><span class="k">'+ico('fire')+'</span>'+x[1]+'</a>';return '<a href="#/'+x[0]+'"'+(on?' aria-current="page"':'')+'>'+ico(x[2])+x[1]+'</a>'}).join('');
+}
+window.addEventListener('hashchange',function(){if(route())render()});
+
+/* ---------- abertura ---------- */
+function openScreen(){
+  var o=document.createElement('div');o.className='open';
+  o.innerHTML='<img src="a/ref-video-4.jpg" width="720" height="1280" alt="" fetchpriority="high"><div class="meta rise"><span>Sábado</span><span>'+S.adultos+' adultos</span><span>servir '+S.hora+'</span></div><h1 class="rise d1" aria-label="churrasquin">'+lockup()+'</h1><p class="rise d2">Quanto comprar, quando acender, quando virar, quando tirar.</p><a class="btn amb full rise d3" href="#/inicio">Começar o churrasco de hoje</a>';
+  $('#app').appendChild(o);
+}
+function closeOpen(o){if(RM.matches){o.remove();return}o.classList.add('out');setTimeout(function(){o.remove()},360)}
+
+/* ---------- estado do corte: cru -> na brasa -> pronto ---------- */
+function estado(id){var tm=S.timers[id];if(!tm)return 'cru';if(tm.rest<=0)return 'pronto';if(tm.run||tm.rest<tm.tot)return 'brasa';return 'cru'}
+var EST={cru:'Cru',brasa:'Na brasa',pronto:'Pronto'};
+/* Foto "assada": quando existir assets/cortes/web/<id>-assada-400.webp, troca o src aqui (data-assada). Até lá, o estado é tratamento: tom quente + anel de progresso + tag. */
+function thumb(c,size){var e=estado(c.id),tm=S.timers[c.id],f=tm?1-tm.rest/tm.tot:0,C2=2*Math.PI*21;
+  return '<span class="st st-'+e+'" data-assada="a/'+c.foto+'-assada-400.webp">'+img(c.foto,400,c.nome+' — '+EST[e].toLowerCase())+
+  (e==='cru'?'':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rb"/><circle cx="24" cy="24" r="21" class="rf" stroke-dasharray="'+C2.toFixed(1)+'" stroke-dashoffset="'+(C2*(1-f)).toFixed(1)+'"/></svg>')+
+  '<em>'+EST[e]+'</em></span>'}
+
+/* ---------- hoje ---------- */
+function vInicio(){
+  var p=plano(),ev=timeline(),first=ev[0];
+  var feitos=Object.keys(S.check).filter(function(k){return S.check[k]}).length,tot=lista().length;
+  var etapa=feitos<tot?'comprar':'brasa';
+  var nx=etapa==='comprar'
+    ?'<section class="panel next" aria-labelledby="nx"><div><span class="kick">Agora · etapa 2 de 4</span><h2 id="nx">Comprar '+kg(p.tg)+' de carne</h2><p style="color:var(--tinta2);font-size:14px"><span class="num">'+feitos+' de '+tot+'</span> itens marcados</p></div><a class="btn pri" href="#/lista">Abrir lista</a></section>'
+    :'<section class="panel next" aria-labelledby="nx"><div><span class="kick">Agora · etapa 3 de 4</span><h2 id="nx">Acender às '+hm(first.t)+'</h2></div><a class="btn amb" href="#/brasa">Na brasa</a></section>';
+  var prox=ev.filter(function(e){return e.id&&e.fase==='entra'}).slice(0,3);
+  return '<div class="hero"><img src="a/ref-video-1.jpg" width="720" height="1280" alt="Churrasqueira de inox com carnes no jardim ensolarado" fetchpriority="high"><div class="top">'+lockup()+'<span>Sábado</span></div><div class="cap"><span class="kick" style="color:#fff;opacity:.9">Servir às '+S.hora+' · dura '+S.dur+' h</span><h1>Churrasco de hoje</h1><p>'+S.adultos+' adultos'+(S.criancas?' e '+S.criancas+' crianças':'')+' · '+p.linhas.length+' cortes</p></div></div>'+
+  '<nav class="rail" aria-label="Etapas do churrasco"><a class="done" href="#/planejar/1"><i></i>1 Planejar</a><a class="'+(etapa==='comprar'?'now':'done')+'" href="#/lista"><i></i>2 Comprar</a><a class="'+(etapa==='brasa'?'now':'')+'" href="#/brasa"><i></i>3 Na brasa</a><a href="#/inicio" aria-disabled="true"><i></i>4 Servir</a></nav>'+
+  nx+
+  '<div class="meas"><a href="#/planejar/1"><small>kg de carne crua</small><span class="num">'+nf(p.tg/1000,1)+'</span>'+ico('arrow')+'</a><a href="#/planejar/3"><small>acender o carvão</small><span class="num">'+hm(first.t)+'</span>'+ico('arrow')+'</a><a href="#/lista"><small>carvão · gelo</small><span class="num">'+p.carvao+' · '+p.gelo+'</span>'+ico('arrow')+'</a><a href="#/planejar/4"><small>R$ estimados</small><span class="num">'+Math.round(p.tr).toLocaleString('pt-BR')+'</span>'+ico('arrow')+'</a></div>'+
+  '<div class="sect-t"><h2>Ordem da grelha</h2><a href="#/planejar/3">Linha do tempo</a></div>'+
+  '<ol class="glist">'+prox.map(function(e){var c=byId[e.id];return '<li><a href="#/brasa">'+thumb(c)+'<div><b>'+esc(c.nome)+'</b><small class="num">entra '+hm(e.t)+'</small></div><time class="num">'+hm(e.t)+'</time></a></li>'}).join('')+'</ol>';
+}
+
+/* ---------- planejar ---------- */
+function vPlan(n){
+  var head='<div class="bar"><a class="ib" href="'+(n>1?'#/planejar/'+(n-1):'#/inicio')+'" aria-label="Voltar">'+ico('back')+'</a><h1>Planejar</h1><span class="kick num">'+n+' de 4</span></div>'+stepsBar(n);
+  var p=plano(),body='',next='';
+  if(n===1){
+    body='<h2 class="q">Quem vem e quanto tempo?</h2>'+
+      '<span class="lbl" id="la">Adultos</span>'+stepper('adultos',S.adultos,'pessoas','la',1)+
+      '<span class="lbl" id="lc">Crianças <small>contam meia porção</small></span>'+stepper('criancas',S.criancas,'crianças','lc',0)+
+      '<span class="lbl" id="lap">Fome da turma <small>g de carne pronta por adulto</small></span><div class="seg" role="group" aria-labelledby="lap">'+Object.keys(AP).map(function(k){return '<button type="button" data-ap="'+k+'" aria-pressed="'+(S.ap===k)+'">'+AP[k].label+'<small>'+AP[k].gramas+' g</small></button>'}).join('')+'</div>'+
+      '<span class="lbl" id="ldur">Duração <small>muda carne, carvão e gelo</small></span><div class="seg" role="group" aria-labelledby="ldur">'+[2,4,6].map(function(h){return '<button type="button" data-dur="'+h+'" aria-pressed="'+(S.dur===h)+'">'+h+' h<small>'+({2:'almoço rápido',4:'tarde',6:'até a noite'})[h]+'</small></button>'}).join('')+'</div>'+
+      '<div class="calc" aria-live="polite"><div><small>carne crua</small><b class="num">'+nf(p.tg/1000,1)+'</b><span>kg</span></div><div><small>carvão</small><b class="num">'+p.carvao+'</b><span>kg</span></div><div><small>sal grosso</small><b class="num">'+nf(p.sal,p.sal%1?1:0)+'</b><span>kg</span></div><div><small>gelo</small><b class="num">'+p.gelo+'</b><span>kg</span></div></div>';
+    next='<a class="btn pri full" href="#/planejar/2">Escolher cortes</a>';
+  }else if(n===2){
+    var pop=['picanha','fraldinha','contrafile','maminha','ancho','alcatra','vazio','costelinha-suina','linguica-toscana','coracao-frango','coxa-sobrecoxa','panceta','cupim','carre-cordeiro'];
+    Object.keys(S.sel).forEach(function(i){if(pop.indexOf(i)<0)pop.unshift(i)});
+    var lc=byId[S.last]||byId.picanha;var ll=p.linhas.filter(function(l){return l.c.id===lc.id})[0];
+    body='<h2 class="q">O que vai pra grelha?</h2>'+
+      '<div class="pmap"><div class="sub" style="margin-top:0"><b>'+esc(lc.nome)+'</b><span class="num">'+(ll?kg(ll.g)+' no plano':'fora do plano')+' · '+ANIMAL[lc.animal]+'</span></div>'+mapa(lc)+'</div>'+
+      '<div class="pick">'+pop.map(function(id){var c=byId[id];var l=p.linhas.filter(function(x){return x.c.id===id})[0];return '<button type="button" data-sel="'+id+'" aria-pressed="'+(!!S.sel[id])+'">'+img(c.foto,400,'')+'<span>'+esc(c.nome)+'<small>'+(l?kg(l.g):'rende '+Math.round(c.rend*100)+'%')+'</small></span></button>'}).join('')+'</div>'+
+      '<a class="btn full" style="margin-top:16px" href="#/cortes">'+ico('search')+'Buscar entre os '+C.length+' cortes</a>';
+    next='<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="kick">'+p.linhas.length+' cortes</span><span class="num" style="font-weight:600">'+kg(p.tg)+'</span></div><a class="btn pri full" href="#/planejar/3"'+(p.linhas.length?'':' aria-disabled="true"')+'>Montar linha do tempo</a>';
+  }else if(n===3){
+    body='<h2 class="q">Que horas servir?</h2><label class="vh" for="hora">Hora de servir</label><input class="time-in" id="hora" name="hora" type="time" value="'+S.hora+'" autocomplete="off" step="300">'+
+      '<div class="sub"><b>Linha do tempo da brasa</b><span>entra · vira · descansa</span></div><ol class="tl">'+tlItems()+'</ol>';
+    next='<a class="btn pri full" href="#/planejar/4">Ver resumo</a>';
+  }else{
+    body='<h2 class="q">Resumo</h2><div class="grid2" style="margin-bottom:8px"><div class="readout"><span class="big">'+nf(p.tg/1000,1)+'</span><small>kg de carne crua</small></div><div class="readout"><span class="big">'+Math.round(p.tr).toLocaleString('pt-BR')+'</span><small>R$ estimados</small></div><div class="readout"><span class="big">'+p.porPessoa+'</span><small>g crus por porção</small></div><div class="readout"><span class="big">'+p.carvao+'</span><small>kg de carvão · '+S.dur+' h</small></div></div>'+
+      '<table class="sumtab"><caption class="vh">Quantidade por corte</caption><tbody>'+p.linhas.map(function(l){return '<tr><td>'+esc(l.c.nome)+'<br><small style="color:var(--tinta2)">rende '+Math.round(l.c.rend*100)+'% · '+brl(l.r)+'</small></td><td>'+kg(l.g)+'</td></tr>'}).join('')+'<tr class="tot"><td>Total</td><td>'+kg(p.tg)+'</td></tr></tbody></table><p style="font-size:12px;color:var(--tinta2);margin-top:8px">Preços são estimativa de mercado.</p>';
+    next='<a class="btn pri full" href="#/lista">Gerar lista de compras</a>';
+  }
+  return head+body+'<div class="foot">'+next+'</div>';
+}
+function tlItems(){return timeline().map(function(e){var c=e.id&&byId[e.id];return '<li class="'+(e.tipo||'')+(c?' has':'')+'"><time class="num">'+hm(e.t)+'</time><i></i><div>'+(c&&e.fase==='entra'?thumb(c):'')+'<b>'+esc(e.n)+'</b><small>'+esc(e.s)+'</small></div></li>'}).join('')}
+var MIN={adultos:1,criancas:0};
+function stepper(k,v,u,lab,min,cls){return '<div class="stepper'+(cls?' '+cls:'')+'" role="group" aria-labelledby="'+lab+'"><button type="button" data-dial="'+k+'" data-d="-1" aria-label="Menos"'+(v<=min?' disabled':'')+'>'+ico('minus')+'</button><output class="val" aria-live="polite"><b><span class="tick">'+v+'</span></b><span>'+u+'</span></output><button type="button" data-dial="'+k+'" data-d="1" aria-label="Mais"'+(v>=99?' disabled':'')+'>'+ico('plus')+'</button></div>'}
+
+/* ---------- mais ---------- */
+function vMais(){
+  return '<div class="bar"><h1>Mais</h1></div><p style="color:var(--tinta2);margin-bottom:16px">Consulta, fora do caminho principal.</p>'+
+  '<div class="rlist"><a class="rcard" href="#/cortes"><div><span class="code">'+C.length+' fichas</span><h3>Cortes</h3><p>Ficha técnica, mapa do animal, rendimento e preço por kg.</p></div><div class="rmeta">'+ico('arrow')+'</div></a>'+
+  '<a class="rcard" href="#/receitas"><div><span class="code">'+R.length+' receitas</span><h3>Receitas</h3><p>Farofas, molhos e acompanhamentos escalados para a turma.</p></div><div class="rmeta">'+ico('arrow')+'</div></a></div>';
+}
+
+/* ---------- planejar ---------- */
+function stepsBar(n){var s='';for(var i=1;i<=4;i++)s+='<span class="'+(i<=n?'on':'')+'"></span>';return '<div class="steps" role="progressbar" aria-label="Etapa" aria-valuemin="1" aria-valuemax="4" aria-valuenow="'+n+'">'+s+'</div>'}
+/* ---------- cortes ---------- */
+function seg5(n){var s='';for(var i=1;i<=5;i++)s+='<i class="'+(i<=n?'on':'')+'"></i>';return '<span class="seg5" aria-hidden="true">'+s+'</span>'}
+function listaCortes(){var q=S.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');return C.filter(function(c){if(S.filtro!=='todos'&&c.animal!==S.filtro&&c.cat!==S.filtro)return false;if(!q)return true;var t=(c.nome+' '+Object.values(c.nomes||{}).join(' ')).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');return t.indexOf(q)>=0})}
+function rowsCortes(){var l=listaCortes();if(!l.length)return '<p class="empty">Nenhum corte com “'+esc(S.q)+'”. Tente “costela” ou “bife”.</p>';return l.map(function(c,i){return '<a class="frow" href="#/cortes/'+c.id+'">'+img(c.foto,400,c.nome+' crua',i<5?'decoding="async"':undefined)+'<div><span class="code">'+ANIMAL[c.animal]+' · '+(CAT[c.cat]||c.cat)+'</span><h3>'+esc(c.nome)+'</h3><div class="bars"><span>Maciez '+seg5(c.maciez)+'</span><span>Gordura '+seg5(c.gordura)+'</span></div></div>'+(S.sel[c.id]?'<span class="added">'+ico('check')+'No plano</span>':'<span></span>')+'</a>'}).join('')}
+function vCortes(){
+  var f=[['todos','Todos'],['boi','Boi'],['porco','Porco'],['frango','Frango'],['cordeiro','Cordeiro'],['lento','Fogo lento'],['nobre','Nobres']];
+  return '<div class="bar"><a class="ib" href="#/mais" aria-label="Voltar">'+ico('back')+'</a><h1>Cortes</h1><span class="kick num">'+C.length+' fichas</span></div>'+
+  '<label class="search">'+ico('search')+'<span class="vh">Buscar corte</span><input type="search" id="q" name="q" placeholder="Picanha, vacío, ribeye…" value="'+esc(S.q)+'" autocomplete="off" spellcheck="false"></label>'+
+  '<div class="chips" role="group" aria-label="Filtrar">'+f.map(function(x){return '<button type="button" class="chip" data-f="'+x[0]+'" aria-pressed="'+(S.filtro===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>'+
+  '<div class="flist" id="flist">'+rowsCortes()+'</div>';
+}
+function mapa(c){
+  var a=D.ANI[c.animal];if(!a)return '';
+  var uid='cl'+c.id;
+  var far=(a.far||[]).map(function(f){return '<path class="far" d="'+(f.d||f)+'"/>'}).join('');
+  var hl=null;
+  var regs=a.regioes.map(function(r){var on=r[0]===c.regiao;if(on)hl=r;var pts=r[1];var d=pts.indexOf('M')===0?pts:pts.split('|').map(function(q){return 'M'+q.trim().replace(/ +/g,' L')+' Z'}).join(' ');return '<path class="rg'+(on?' hl':'')+'" d="'+d+'"/>'}).join('');
+  var lab=hl?'<text class="lbl" x="'+hl[2]+'" y="'+hl[3]+'" text-anchor="middle">'+esc(D.REG[c.regiao]||c.nome)+'</text>':'';
+  return '<figure class="map" style="margin:8px 0 0"><svg viewBox="0 0 600 360" role="img" aria-label="Mapa do '+ANIMAL[c.animal].toLowerCase()+' com a região '+esc(D.REG[c.regiao]||c.regiao)+' destacada"><defs><clipPath id="'+uid+'"><path d="'+a.body+'"/></clipPath></defs>'+far+'<g clip-path="url(#'+uid+')">'+regs+'</g><path class="body" d="'+a.body+'"/>'+lab+'</svg></figure>';
+}
+/* ---------- na brasa ---------- */
+function vFicha(id){
+  var c=byId[id];if(!c)return vCortes();
+  var nomes=c.nomes||{},pais={ar:'AR',uy:'UY',us:'US'};
+  var on=!!S.sel[id];var l=plano().linhas.filter(function(x){return x.c.id===id})[0];
+  return '<div class="ft-photo">'+img(c.foto,800,c.nome+' crua sobre pedra clara','fetchpriority="high" decoding="async"')+'<a class="ib" href="#/cortes" aria-label="Voltar para cortes">'+ico('back')+'</a></div>'+
+  '<article class="ft-card"><span class="code">Ficha '+String(C.indexOf(c)+1).padStart(2,'0')+' · '+ANIMAL[c.animal]+' · '+(CAT[c.cat]||c.cat)+'</span><h1>'+esc(c.nome)+'</h1>'+
+  '<p style="font-size:13px;color:var(--tinta2);margin-top:6px">'+Object.keys(nomes).map(function(k){return '<b>'+pais[k]+'</b> '+esc(nomes[k])}).join(' · ')+'</p>'+
+  '<div class="spec"><div><b>'+minutos(c)+'</b><span>min</span></div><div><b>'+Math.round(c.rend*100)+'%</b><span>rende</span></div><div><b>'+(c.preco?c.preco.min+'–'+c.preco.max:'—')+'</b><span>R$/kg est.</span></div></div>'+
+  '<div class="bars" style="gap:16px;margin-bottom:12px"><span>Maciez '+seg5(c.maciez)+'</span><span>Gordura '+seg5(c.gordura)+'</span><span>Sabor '+seg5(c.sabor)+'</span></div>'+
+  (on?'<div class="row" style="justify-content:space-between;border-top:1px solid var(--tinta);padding-top:10px"><div><span class="kick">No churrasco de hoje</span><div class="num" style="font-size:28px;font-weight:600;letter-spacing:-.04em">'+(l?kg(l.g):'')+'</div></div><button type="button" class="btn" data-add="'+id+'">Mudar</button></div>':'<button type="button" class="btn pri full" data-add="'+id+'">'+ico('plus')+'Adicionar ao churrasco</button>')+
+  '<div class="sub">De onde vem<span>'+esc(D.REG[c.regiao]||'')+'</span></div>'+mapa(c)+
+  '<dl class="kv"><dt>Por quê</dt><dd>'+esc(c.porque)+'</dd><dt>Preparo</dt><dd>'+esc(c.preparo)+'</dd>'+(c.brasa?'<dt>Brasa</dt><dd>'+esc(c.brasa)+'</dd>':'')+'<dt>Ponto</dt><dd>'+esc(c.ponto)+'</dd><dt>Tempo</dt><dd>'+esc(c.tempo)+'</dd><dt>Peça</dt><dd>'+esc(c.peso)+'</dd>'+(c.nota?'<dt>Nota</dt><dd>'+esc(c.nota)+'</dd>':'')+'</dl></article>';
+}
+/* sheet: quanto desse corte */
+var QTD=[[0.5,'Pouco','acompanha'],[1,'Normal','divide igual'],[2,'Destaque','o principal']];
+function sheetHTML(id){var c=byId[id],w=S.sheetW;var save=S.sel[id];S.sel[id]=w;var l=plano().linhas.filter(function(x){return x.c.id===id})[0];if(save==null)delete S.sel[id];else S.sel[id]=save;
+  return '<div class="grab"></div><div class="shd">'+img(c.foto,400,'')+'<div><span class="kick">'+ANIMAL[c.animal]+' · rende '+Math.round(c.rend*100)+'%</span><h2 id="sht">Quanto de '+esc(c.nome)+'?</h2></div></div>'+
+  '<div class="seg" role="group" aria-label="Peso no churrasco">'+QTD.map(function(q){return '<button type="button" data-qw="'+q[0]+'" aria-pressed="'+(w===q[0])+'">'+q[1]+'<small>'+q[2]+'</small></button>'}).join('')+'</div>'+
+  '<div class="res"><small>vai para a lista</small><span><span class="num">'+(l?kg(l.g):'—')+'</span></span></div>'+
+  '<div class="acts">'+(save!=null?'<button type="button" class="btn" data-sh="rm">Tirar</button>':'<button type="button" class="btn" data-sh="x">Cancelar</button>')+'<button type="button" class="btn pri" data-sh="ok">'+(save!=null?'Salvar':'Adicionar')+'</button></div>'}
+function openSheet(id){closeSheet(true);S.sheetId=id;S.sheetW=S.sel[id]||1;var app=$('#app');var sc=document.createElement('div');sc.className='scrim';sc.dataset.sh='x';var sh=document.createElement('div');sh.className='sheet';sh.setAttribute('role','dialog');sh.setAttribute('aria-modal','true');sh.setAttribute('aria-labelledby','sht');sh.innerHTML=sheetHTML(id);app.appendChild(sc);app.appendChild(sh);requestAnimationFrame(function(){requestAnimationFrame(function(){sc.classList.add('on');sh.classList.add('on');var b=sh.querySelector('[data-sh="ok"]');if(b)b.focus({preventScroll:true})})})}
+function closeSheet(now){var sh=$('.sheet'),sc=$('.scrim');if(!sh)return;if(now||RM.matches){sh.remove();sc&&sc.remove();return}sh.classList.remove('on');sc&&sc.classList.remove('on');setTimeout(function(){sh.remove();sc&&sc.remove()},320)}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSheet()});
+
+/* ---------- na brasa ---------- */
+function alvoDe(c,ponto){if(c.animal==='frango')return [74,74,80][ponto];if(c.cat==='lento'||minutos(c)>=120)return [90,92,95][ponto];if(c.animal==='porco')return [63,68,72][ponto];return [52,57,63][ponto]}
+var PONTOS=['Mal','Ao ponto','Bem'];
+function vBrasa(){
+  var p=plano(),t=S.termo,tc=byId[t.id]||byId.picanha,alvo=alvoDe(tc,t.ponto),falta=alvo-t.leitura,pos=function(v){return Math.max(0,Math.min(1,(v-20)/80))};
+  var ch=p.linhas.slice().sort(function(a,b){return b.min-a.min}).map(function(l,i){var id=l.c.id,tm=S.timers[id]||{tot:l.min*60,rest:l.min*60,run:false};S.timers[id]=tm;tm.nome=l.c.nome;return chCard(id,tm,i,l)}).join('');
+  if(!p.linhas.length)ch='<p class="empty" style="color:#000">Nenhum corte no plano. <a href="#/planejar/2">Escolher cortes</a></p>';
+  var cnt={cru:0,brasa:0,pronto:0};p.linhas.forEach(function(l){cnt[estado(l.c.id)]++});
+  return '<div class="bar"><h1>Na brasa</h1><span class="solbadge">Modo sol</span></div>'+
+  '<div class="stbar num" aria-label="Estados"><span><i class="d-cru"></i>'+cnt.cru+' cru</span><span><i class="d-brasa"></i>'+cnt.brasa+' na brasa</span><span><i class="d-pronto"></i>'+cnt.pronto+' pronto</span></div>'+
+  '<h2 class="sub" style="margin-top:8px">Canais · na ordem de entrada<span>mais lento primeiro</span></h2>'+ch+
+  '<section class="thermo" aria-labelledby="tt"><div class="ch-h"><b id="tt">Sonda</b><label class="vh" for="tsel">Corte medido</label><select id="tsel" name="tsel" style="border:2px solid #000;border-radius:8px;min-height:44px;padding:0 8px;background:#fff;max-width:55%">'+p.linhas.map(function(l){return '<option value="'+l.c.id+'"'+(l.c.id===t.id?' selected':'')+'>'+esc(l.c.nome)+'</option>'}).join('')+'</select></div>'+
+  '<div class="seg" role="group" aria-label="Ponto desejado" style="margin-top:10px">'+PONTOS.map(function(x,i){return '<button type="button" data-ponto="'+i+'" aria-pressed="'+(t.ponto===i)+'">'+x+'<small>'+alvoDe(tc,i)+' °C</small></button>'}).join('')+'</div>'+
+  '<div class="tscale-b" aria-hidden="true"><i class="zone" style="transform:scaleX('+pos(t.leitura).toFixed(3)+')"></i><i class="tgt" style="left:'+(pos(alvo)*100).toFixed(1)+'%"></i></div>'+
+  '<div class="tread"><div><span class="clock">'+t.leitura+'</span><span style="font-size:24px;font-weight:600"> °C</span></div><p style="font-weight:600;font-size:18px;text-align:right" aria-live="polite">'+(falta>0?'Faltam '+falta+' °C<br><small style="font-weight:500">alvo '+alvo+' °C</small>':'Tire do fogo<br><small style="font-weight:500">'+(-falta)+' °C acima do alvo</small>')+'</p></div>'+
+  '<div class="stepper" style="margin-top:8px" role="group" aria-label="Leitura da sonda"><button type="button" data-temp="-1" aria-label="Diminuir leitura">'+ico('minus')+'</button><div class="val"><b>Leitura</b></div><button type="button" data-temp="1" aria-label="Aumentar leitura">'+ico('plus')+'</button></div></section>';
+}
+function fmt(s){s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function chCard(id,tm,i,l){
+  var C2=2*Math.PI*30,frac=tm.rest/tm.tot,done=tm.rest<=0,c=byId[id];
+  var vira=!done&&tm.rest<=tm.tot/2&&tm.rest>tm.tot/2-30;
+  return '<section class="ch'+(done?' done':tm.run?' run':'')+'" id="ch-'+id+'" aria-label="Timer '+esc(tm.nome)+'"><div class="ch-h"><div class="row" style="gap:10px">'+thumb(c)+'<b>'+esc(tm.nome)+'</b></div><span class="ch-n">CH '+String(i+1).padStart(2,'0')+'</span></div>'+
+  '<div class="ch-body"><div><span class="clock" data-clock="'+id+'" role="timer" aria-live="off">'+fmt(tm.rest)+'</span><p class="hint">'+(done?'Tirar e descansar 5 min':vira?'Virar agora':esc(l?(l.c.brasa?l.c.brasa.split('.')[0]:l.c.ponto):''))+'</p></div>'+
+  '<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="bg" cx="36" cy="36" r="30"/><circle class="fg" data-ring="'+id+'" cx="36" cy="36" r="30" stroke-dasharray="'+C2.toFixed(1)+'" stroke-dashoffset="'+(C2*(1-frac)).toFixed(1)+'"/><path d="M36 2v8" stroke="#000" stroke-width="2"/><path d="M36 62v8" stroke="'+(done?'#000':'#B93D0C')+'" stroke-width="3"/></svg></div>'+
+  '<div class="ch-ctl"><button type="button" class="go" data-tgo="'+id+'">'+(tm.run?ico('pause')+'Pausar':ico('play')+(tm.rest<tm.tot&&!done?'Seguir':done?'De novo':'Na grelha'))+'</button><button type="button" data-tadd="'+id+'" aria-label="Mais 1 minuto em '+esc(tm.nome)+'">+1 min</button><button type="button" data-treset="'+id+'" aria-label="Zerar '+esc(tm.nome)+'">'+ico('reset')+'</button></div></section>';
+}
+
+var last=Date.now();
+function tickTimers(){
+  var now=Date.now(),dt=(now-last)/1000;last=now;
+  Object.keys(S.timers).forEach(function(id){var tm=S.timers[id];if(!tm.run)return;tm.rest-=dt;if(tm.rest<=0){tm.rest=0;tm.run=false;if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}toast(tm.nome+': hora de virar ou tirar.');if($('#ch-'+id))rerender()}
+    var ck=$('[data-clock="'+id+'"]');if(ck)ck.textContent=fmt(tm.rest);var rg=$('[data-ring="'+id+'"]');if(rg){var C2=2*Math.PI*30;rg.setAttribute('stroke-dashoffset',(C2*(1-tm.rest/tm.tot)).toFixed(1))}});
+}
+setInterval(tickTimers,250);
+
+/* ---------- receitas ---------- */
+var RCAT={farofa:'Farofas',molho:'Molhos',maionese:'Maioneses',acompanhamento:'Acompanhamentos',tempero:'Temperos',bebida:'Bebidas'};
+function vReceitas(){
+  var cats=['todas'].concat(Object.keys(RCAT));var l=R.filter(function(r){return S.rcat==='todas'||r.categoria===S.rcat});
+  return '<div class="bar"><a class="ib" href="#/mais" aria-label="Voltar">'+ico('back')+'</a><h1>Receitas</h1><span class="kick num">'+R.length+'</span></div><div class="chips" role="group" aria-label="Categoria">'+cats.map(function(c){return '<button type="button" class="chip" data-rc="'+c+'" aria-pressed="'+(S.rcat===c)+'">'+(c==='todas'?'Todas':RCAT[c])+'</button>'}).join('')+'</div>'+
+  '<div class="rlist">'+l.map(function(r){return '<a class="rcard" href="#/receitas/'+r.id+'"><div><span class="code">'+(RCAT[r.categoria]||r.categoria)+(S.recs[r.id]?' · na lista':'')+'</span><h3>'+esc(r.nome)+'</h3><p>'+esc(r.resumo)+'</p></div><div class="rmeta"><b>'+r.tempo+'</b>min</div></a>'}).join('')+'</div>';
+}
+function vReceita(id){
+  var r=rById[id];if(!r)return vReceitas();var por=Math.max(1,Math.round(plano().por)),f=por/r.rende;
+  return '<div class="bar"><a class="ib" href="#/receitas" aria-label="Voltar para receitas">'+ico('back')+'</a><h1 style="font-size:24px">'+esc(r.nome)+'</h1></div>'+
+  '<p style="color:var(--tinta2);margin-bottom:12px">'+esc(r.resumo)+'</p><div class="grid2" style="margin-bottom:12px"><div class="readout"><span class="big">'+r.tempo+'</span><small>minutos</small></div><div class="readout"><span class="big">'+por+'</span><small>porções (sua turma)</small></div></div>'+
+  '<section class="panel"><h2 class="ptitle">Ingredientes<span>×'+nf(f,1)+' para '+por+'</span></h2><ul class="ing">'+r.ingredientes.map(function(x){return '<li><b>'+(x.q==null?esc(x.un):fmtQ(x.q*f,x.un))+'</b><span>'+esc(x.item)+'</span></li>'}).join('')+'</ul></section>'+
+  '<section class="panel"><h2 class="ptitle">Passo a passo<span>'+r.passos.length+' passos</span></h2><ol class="passos">'+r.passos.map(function(p){return '<li><span>'+esc(p)+'</span></li>'}).join('')+'</ol>'+(r.dica?'<p style="font-size:14px;margin-top:8px;padding:10px 12px;background:var(--folha-soft);border-radius:8px"><b>Dica:</b> '+esc(r.dica)+'</p>':'')+'</section>'+
+  (r.combinaCom&&r.combinaCom.length?'<p class="kick" style="margin:12px 0 8px">Combina com</p><div class="chips">'+r.combinaCom.filter(function(i){return byId[i]}).map(function(i){return '<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#/cortes/'+i+'">'+esc(byId[i].nome)+'</a>'}).join('')+'</div>':'')+
+  '<div class="foot"><button type="button" class="btn '+(S.recs[id]?'':'pri ')+'full" data-rec="'+id+'">'+(S.recs[id]?ico('check')+'Ingredientes na lista':ico('plus')+'Pôr ingredientes na lista')+'</button></div>';
+}
+
+/* ---------- lista ---------- */
+function vLista(){
+  var it=lista(),g={},ok=it.filter(function(x){return S.check[x.k]}).length;
+  it.forEach(function(x){(g[x.g]=g[x.g]||[]).push(x)});
+  return '<div class="bar"><h1>Comprar</h1><span class="kick">etapa 2 de 4</span></div>'+
+  '<div style="margin-bottom:16px"><div class="lhead"><span class="kick">gerada do plano · '+S.adultos+'+'+S.criancas+' · '+S.dur+' h</span><span class="num">'+ok+'<span style="font-size:20px;color:var(--tinta2)">/'+it.length+'</span></span></div><div class="meter"><i style="transform:scaleX('+(ok/Math.max(1,it.length))+')"></i></div></div>'+
+  '<form id="addf" class="search" style="margin-top:4px" autocomplete="off"><label class="vh" for="addi">Adicionar item</label><input id="addi" name="item" placeholder="Ex.: gelo, pão de alho…" autocomplete="off"><button type="submit" class="ib" aria-label="Adicionar item" style="width:40px;height:40px">'+ico('plus')+'</button></form>'+
+  Object.keys(g).map(function(k){return '<h2 class="glabel">'+esc(k)+'</h2>'+g[k].map(function(x){var on=!!S.check[x.k];var c=x.id&&byId[x.id];return '<label class="chk'+(on?' ok':'')+(c?' wf':'')+'"><input type="checkbox" data-chk="'+esc(x.k)+'"'+(on?' checked':'')+'>'+(c?'<span class="lf">'+thumb(c)+'<span>'+esc(x.n)+'</span></span>':'<span>'+esc(x.n)+'</span>')+'<b>'+esc(x.q)+'</b></label>'+(x.g==='Outros'?'<button type="button" class="chip" style="margin:6px 0" data-rmx="'+esc(x.n)+'" aria-label="Remover '+esc(x.n)+'">Remover</button>':'')}).join('')}).join('')+
+  (it.length?'':'<p class="empty">Lista vazia. <a href="#/planejar/1">Planeje o churrasco</a> para gerar os itens.</p>')+(it.length&&ok===it.length?'':'')+'<div class="foot"><a class="btn '+(ok===it.length&&it.length?'amb':'')+' full" href="#/brasa">'+ico('fire')+'Tudo comprado? Ir para a brasa</a></div>';
+}
+
+/* ---------- eventos ---------- */
+var tmo;function toast(msg,undo){toastEl.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button type="button" id="undo">Desfazer</button>':'');toastEl.classList.add('on');clearTimeout(tmo);tmo=setTimeout(function(){toastEl.classList.remove('on')},4000);if(undo){$('#undo').onclick=function(){undo();toastEl.classList.remove('on')}}}
+function rerender(keepScroll){var v=$('#v'),st=v?v.scrollTop:0;var r=route();prevDepth=99;render();prevDepth=r?r.length:1;var nv=$('#v');if(nv){nv.classList.remove('enter','back');nv.scrollTop=st}}
+$('#app').addEventListener('click',function(e){
+  var b=e.target.closest('button,.scrim');if(!b)return;var d=b.dataset;
+  if(d.dial){S[d.dial]=Math.max(MIN[d.dial],Math.min(99,S[d.dial]+(+d.d)));rerender();var tk=$('#v .stepper [aria-labelledby]')||null;document.querySelectorAll('#v .tick').forEach(function(x){x.style.setProperty('--dir',(+d.d>0?'8px':'-8px'))});var nb=$('#v [data-dial="'+d.dial+'"][data-d="'+d.d+'"]');if(nb&&!nb.disabled)nb.focus({preventScroll:true})}
+  else if(d.dur){S.dur=+d.dur;rerender()}
+  else if(d.qw){S.sheetW=+d.qw;$('.sheet').innerHTML=sheetHTML(S.sheetId)}
+  else if(d.sh){var sid=S.sheetId;if(d.sh==='ok'){var nw=!S.sel[sid];S.sel[sid]=S.sheetW;S.last=sid;closeSheet();rerender();toast(byId[sid].nome+(nw?' entrou no churrasco.':' atualizado.'))}else if(d.sh==='rm'){var w0=S.sel[sid];delete S.sel[sid];closeSheet();rerender();toast(byId[sid].nome+' saiu do churrasco.',function(){S.sel[sid]=w0;rerender()})}else closeSheet()}
+  else if(d.ap){S.ap=d.ap;rerender()}
+  else if(d.sel){S.last=d.sel;if(S.sel[d.sel])delete S.sel[d.sel];else S.sel[d.sel]=1;rerender()}
+  else if(d.add){openSheet(d.add)}
+  else if(d.f){S.filtro=d.f;document.querySelectorAll('[data-f]').forEach(function(x){x.setAttribute('aria-pressed',String(x.dataset.f===d.f))});$('#flist').innerHTML=rowsCortes()}
+  else if(d.rc){S.rcat=d.rc;rerender()}
+  else if(d.rec){if(S.recs[d.rec])delete S.recs[d.rec];else{S.recs[d.rec]=1;toast('Ingredientes de '+rById[d.rec].nome+' na lista.')}rerender()}
+  else if(d.ponto){S.termo.ponto=+d.ponto;rerender()}
+  else if(d.temp){S.termo.leitura=Math.max(0,Math.min(110,S.termo.leitura+(+d.temp)));rerender()}
+  else if(d.tgo){var tm=S.timers[d.tgo];if(tm.rest<=0)tm.rest=tm.tot;tm.run=!tm.run;last=Date.now();rerender()}
+  else if(d.tadd){var t2=S.timers[d.tadd];t2.rest+=60;t2.tot=Math.max(t2.tot,t2.rest);rerender()}
+  else if(d.treset){var t3=S.timers[d.treset],prev={rest:t3.rest,run:t3.run};t3.rest=t3.tot;t3.run=false;rerender();toast('Canal zerado.',function(){t3.rest=prev.rest;t3.run=prev.run;rerender()})}
+  else if(d.rmx){var n=d.rmx,ix=S.extra.indexOf(n);S.extra.splice(ix,1);rerender();toast('“'+n+'” removido.',function(){S.extra.splice(ix,0,n);rerender()})}
+});
+$('#app').addEventListener('change',function(e){var t=e.target;
+  if(t.dataset.chk){S.check[t.dataset.chk]=t.checked;rerender()}
+  else if(t.id==='hora'&&t.value){S.hora=t.value;rerender()}
+  else if(t.id==='tsel'){S.termo.id=t.value;rerender()}
+});
+$('#app').addEventListener('input',function(e){if(e.target.id==='q'){S.q=e.target.value;$('#flist').innerHTML=rowsCortes()}});
+$('#app').addEventListener('submit',function(e){if(e.target.id==='addf'){e.preventDefault();var v=$('#addi').value.trim();if(v&&S.extra.indexOf(v)<0){S.extra.push(v);rerender();toast('“'+v+'” na lista.')}}});
+$('#app').addEventListener('click',function(e){var a=e.target.closest('a[aria-disabled="true"]');if(a)e.preventDefault()},true);
+
+/* jump */
+$('#jump').innerHTML=SCREENS.map(function(s,i){return '<button type="button" data-go="'+s[0]+'"><span>'+s[1]+'</span><small>'+String(i+1).padStart(2,'0')+'</small></button>'}).join('');
+$('#jump').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.go==='abertura'){prevDepth=0;history.replaceState(null,'','#/abertura');render()}else go(b.dataset.go)});
+
+/* ---------- desktop ---------- */
+function renderDesk(){
+  var p=plano(),ev=timeline(),c=byId[S.last]||byId[Object.keys(S.sel)[0]]||byId.picanha;
+  var nav=[['home','Hoje','inicio',1],['users','Planejar','planejar/1'],['list','Comprar','lista'],['fire','Na brasa','brasa'],['book','Mais','mais']];
+  var it=lista(),ok=it.filter(function(x){return S.check[x.k]}).length;
+  $('#desk').innerHTML='<aside class="nav">'+lockup()+nav.map(function(n){return '<a href="#/'+n[2]+'" class="'+(n[3]?'on':'')+'">'+ico(n[0])+n[1]+'</a>'}).join('')+'</aside>'+
+  '<main><div class="row" style="justify-content:space-between;align-items:end"><div><span class="kick">Sábado · servir às '+S.hora+' · '+S.dur+' h</span><h3 style="font-size:34px;font-weight:700;letter-spacing:-.04em">Churrasco de hoje</h3></div><div class="row"><a class="btn" href="#/lista">Lista <span class="num">'+ok+'/'+it.length+'</span></a><a class="btn amb" href="#/brasa">'+ico('fire')+'Na brasa</a></div></div>'+
+  '<div class="k3"><div class="readout"><span class="big">'+S.adultos+'+'+S.criancas+'</span><small>adultos + crianças</small></div><div class="readout"><span class="big">'+nf(p.tg/1000,1)+'</span><small>kg de carne crua</small></div><div class="readout"><span class="big">'+p.carvao+' · '+p.gelo+'</span><small>kg carvão · kg gelo</small></div><div class="readout"><span class="big">'+hm(ev[0].t)+'</span><small>acender o carvão</small></div></div>'+
+  '<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:16px;align-items:start"><section class="panel"><div class="ptitle">Linha do tempo da brasa<span>entra · vira · descansa</span></div><ol class="tl" style="margin-top:8px">'+tlItems()+'</ol></section>'+
+  '<section class="panel"><div class="ptitle">Cortes e quantidades<span>'+brl(p.tr)+'</span></div><table class="sumtab" style="margin-top:6px"><tbody>'+p.linhas.map(function(l){return '<tr><td>'+esc(l.c.nome)+'<br><small style="color:var(--tinta2)">rende '+Math.round(l.c.rend*100)+'% · '+l.min+' min</small></td><td>'+kg(l.g)+'</td></tr>'}).join('')+'<tr class="tot"><td>Total</td><td>'+kg(p.tg)+'</td></tr></tbody></table></section></div></main>'+
+  '<aside class="side">'+img(c.foto,800,c.nome+' crua sobre pedra clara')+'<div style="padding:20px"><span class="code">Ficha · '+ANIMAL[c.animal]+'</span><h3 style="font-size:32px;font-weight:700;letter-spacing:-.04em">'+esc(c.nome)+'</h3><div class="spec"><div><b>'+minutos(c)+'</b><span>min</span></div><div><b>'+Math.round(c.rend*100)+'%</b><span>rende</span></div><div><b>'+(c.preco?c.preco.min+'–'+c.preco.max:'—')+'</b><span>R$/kg</span></div></div>'+mapa(c)+'<p style="font-size:14px;color:var(--tinta2);margin-top:12px">'+esc(c.preparo)+'</p></div></aside>';
+  var cp=$('#desk clipPath');if(cp){cp.id='dk'+cp.id;var g=$('#desk .map g');g.setAttribute('clip-path','url(#'+cp.id+')')}
+}
+
+/* ---------- sistema ---------- */
+function lum(h){h=h.replace('#','');var a=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]}
+function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+var PAL=[['Aço','#E9ECEA','fundo'],['Aço 2','#D5DAD7','trilhos'],['Fio','#DCE1DE','novo · divisões internas'],['Painel','#FFFFFF','superfície'],['Tinta','#0F1412','texto, ativo'],['Tinta 2','#46504C','secundário'],['Folha','#2D6A34','ação primária'],['Folha ink','#1F4E25','links'],['Sinal','#B93D0C','região, “vira”'],['Âmbar','#FFB000','brasa, pronto']];
+$('#swatches').innerHTML=PAL.map(function(p){return '<div><i style="background:'+p[1]+'"></i><span><b>'+p[0]+'</b><span class="num" style="padding:0">'+p[1]+'</span>'+p[2]+'</span></div>'}).join('');
+var PAIRS=[['#0F1412','#E9ECEA','Texto sobre aço','normal'],['#46504C','#E9ECEA','Secundário sobre aço','normal'],['#46504C','#FFFFFF','Secundário sobre painel','normal'],['#FFFFFF','#2D6A34','Botão primário','normal'],['#1F4E25','#E9ECEA','Link','normal'],['#FFFFFF','#0F1412','Segmento / chip ativo','normal'],['#B93D0C','#FFFFFF','Sinal sobre painel','normal'],['#000000','#FFB000','Âmbar: brasa / pronto','normal'],['#000000','#FFFFFF','Modo sol','normal'],['#6B746F','#D5DAD7','Botão desabilitado (isento, informativo)','ui'],['#B9C0BC','#FFFFFF','Ícone − desabilitado (isento)','ui'],['#2D6A34','#FFFFFF','Foco 2 px (não-texto)','ui']];
+$('#ctab tbody').innerHTML=PAIRS.map(function(p){var r=ratio(p[0],p[1]),need=p[3]==='normal'?4.5:3;var lvl=r>=7&&p[3]==='normal'?'AAA':r>=need?'AA':(p[2].indexOf('isento')>=0?'isento':'falha');return '<tr><td><span class="num">'+p[0]+' / '+p[1]+'</span></td><td><span class="chip" style="color:'+p[0]+';background:'+p[1]+';border:1px solid #C4CBC7">Aa 57 °C</span></td><td class="num"><b>'+r.toFixed(2)+':1</b></td><td>'+p[2]+'</td><td class="'+(lvl==='AA'||lvl==='AAA'?'ok':'')+'">'+lvl+(p[3]==='ui'&&lvl!=='isento'?' (UI 3:1)':'')+'</td></tr>'}).join('');
+
+/* logo aplicado */
+$('#logos').innerHTML=
+ '<div><small>Header do app</small><div class="stage"><div class="lg-head">'+lockup()+'<span>Sábado · 13:30</span></div></div></div>'+
+ '<div><small>Abertura</small><div class="stage"><div class="lg-open"><img src="a/ref-video-4.jpg" width="720" height="1280" alt="" loading="lazy">'+lockup()+'</div></div></div>'+
+ '<div><small>Ícone · 120 / 88 / 64 px · claro</small><div class="stage"><div class="icons">'+[120,88,64].map(function(s){return '<figure><span class="appic" style="--s:'+s+'px"><svg viewBox="0 0 72 72" aria-hidden="true" class="lockup-sym"><circle cx="36" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="132 44" transform="rotate(150 36 40)"/><path d="M36 40 L52 22" stroke="var(--nd)" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="40" r="5" fill="currentColor"/></svg><em>churrasquin</em></span>'+s+'</figure>'}).join('')+'<figure><span class="appic lt" style="--s:72px"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="40" r="28" fill="none" stroke="currentColor" stroke-width="6" stroke-dasharray="132 44" transform="rotate(150 36 40)"/><path d="M36 40 L52 22" stroke="var(--nd)" stroke-width="6" stroke-linecap="round"/><circle cx="36" cy="40" r="5" fill="currentColor"/></svg><em>churrasquin</em></span>claro</figure></div></div></div>';
+
+/* componentes com estados */
+function spec(t,d,items){return '<div class="spec-row"><div><h4>'+t+'</h4><p>'+d+'</p></div><div class="states">'+items.map(function(x){return '<figure>'+x[1]+'<figcaption>'+x[0]+'</figcaption></figure>'}).join('')+'</div></div>'}
+function stp(v,u,dis,cls){return '<div class="stepper '+(cls||'')+'" role="group" aria-label="Exemplo"><button type="button" aria-label="Menos" data-demo="-1"'+(dis?' disabled':'')+'>'+ico('minus')+'</button><output class="val"><b class="demo-v">'+v+'</b><span>'+u+'</span></output><button type="button" aria-label="Mais" data-demo="1">'+ico('plus')+'</button></div>'}
+var DUR='<div class="seg" role="group" aria-label="Exemplo duração">'+[2,4,6].map(function(h){return '<button type="button" data-demoseg aria-pressed="'+(h===4)+'">'+h+' h</button>'}).join('')+'</div>';
+var pc=byId.picanha,fr=byId.fraldinha,co=byId['costelinha-suina']||byId.cupim;
+$('#comps').innerHTML=
+ spec('Stepper','Fio 1 px, alvos 56 × 64, número 34 px tnum no centro. No mínimo, o − desabilita.',[['Padrão (toque)',stp(12,'pessoas')],['Mínimo · − desabilitado',stp(0,'crianças',true)],['Compacto 48',stp(3,'kg',false,'sm')]])+
+ spec('Segmentado','Trilho recesso, opção ativa em tinta chapada. Serve para fome, duração, ponto e quantidade.',[['Ativo = tinta',DUR],['Com subtítulo','<div class="seg" role="group" aria-label="Exemplo fome"><button type="button" data-demoseg aria-pressed="false">Leve<small>300 g</small></button><button type="button" data-demoseg aria-pressed="true">Normal<small>400 g</small></button><button type="button" data-demoseg aria-pressed="false">Fome<small>500 g</small></button></div>'],['Modo sol','<div class="view sol" style="position:static;padding:0;overflow:visible;animation:none"><div class="seg" role="group" aria-label="Exemplo ponto"><button type="button" data-demoseg aria-pressed="false">Mal</button><button type="button" data-demoseg aria-pressed="true">Ao ponto</button></div></div>']])+
+ spec('Chip de filtro','Raio 6, 36 px. Nunca pílula.',[['Padrão · ativo','<div class="row" style="gap:6px"><button type="button" class="chip" data-demochip aria-pressed="true">Boi</button><button type="button" class="chip" data-demochip aria-pressed="false">Porco</button><button type="button" class="chip" data-demochip aria-pressed="false">Fogo lento</button></div>']])+
+ spec('Botões','Cor chapada, sem gradiente. Primário folha; brasa âmbar; secundário fio.',[['Primário','<button type="button" class="btn pri">Gerar lista</button>'],['Brasa','<button type="button" class="btn amb">'+ico('fire')+'Na brasa</button>'],['Secundário · desabilitado','<div class="row"><button type="button" class="btn">Mudar</button><button type="button" class="btn" disabled>Salvar</button></div>']])+
+ spec('Estado do corte','Cru → na brasa → pronto. Hoje: foto crua + tom quente + anel + tag. Quando houver a foto assada (<code>&lt;id&gt;-assada-400.webp</code>), ela entra no mesmo lugar (atributo data-assada).',[['Cru',fakeThumb(pc,'cru',0)],['Na brasa · 60%',fakeThumb(fr,'brasa',.6)],['Pronto',fakeThumb(co,'pronto',1)]])+
+ spec('Card de corte','Foto quadrada sobre pedra, nome 18/600, barras de 5 segmentos. Linha, não cartão flutuante.',[['Linha da lista','<div class="flist" style="border-top:0"><a class="frow" href="#/cortes/fraldinha">'+img('fraldinha',400,'Fraldinha crua')+'<div><span class="code">Boi · Popular</span><h3>Fraldinha</h3><div class="bars"><span>Maciez '+seg5(3)+'</span></div></div><span class="added">'+ico('check')+'No plano</span></a></div>']])+
+ spec('Timer (modo sol)','Borda 2 px, dígitos 76 px tnum, controles 60 px unidos num bloco. Marca vermelha = hora de virar.',[['Rodando','<div class="view sol" style="position:static;padding:0;overflow:visible;animation:none">'+chCard('picanha',{tot:1200,rest:745,run:true,nome:'Picanha'},0,null).replace(/ id="ch-picanha"/,'').replace(/ data-(clock|ring|tgo|tadd|treset)="picanha"/g,'').replace(/role="timer" /,'')+'</div>']])+
+ spec('Sheet','Sobe da base com o contexto atrás. Segmentado + resultado em kg + ação.',[['Quanto desse corte?','<div class="sheet on" style="position:static;transform:none;border:1px solid var(--linha);border-radius:12px">'+demoSheet()+'</div>']]);
+$('#comps').querySelectorAll('img').forEach(function(i){i.loading='eager'});
+function fakeThumb(c,e,f){var C2=2*Math.PI*21;return '<span class="st st-'+e+'" style="--st:72px">'+img(c.foto,400,c.nome+' — '+EST[e].toLowerCase())+(e==='cru'?'':'<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rb"/><circle cx="24" cy="24" r="21" class="rf" stroke-dasharray="'+C2.toFixed(1)+'" stroke-dashoffset="'+(C2*(1-f)).toFixed(1)+'"/></svg>')+'<em>'+EST[e]+'</em></span>'}
+function demoSheet(){S.sheetId='picanha';S.sheetW=1;return sheetHTML('picanha').replace(/data-(qw|sh)=/g,'data-demo-$1=')}
+$('#comps').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.demo){var st=b.closest('.stepper'),v=st.querySelector('.demo-v'),n=Math.max(0,+v.textContent+(+b.dataset.demo));v.textContent=n;st.querySelector('[data-demo="-1"]').disabled=n<=0}
+  else if('demoseg' in b.dataset||b.dataset.demoQw){b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))})}
+  else if('demochip' in b.dataset){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))}
+});
+
+if(!route())history.replaceState(null,'','#/abertura');
+render();
+})();
+</script>
+</body>
+</html>
