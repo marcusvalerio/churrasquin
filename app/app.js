@@ -161,6 +161,9 @@
   }
   function alemBrasaNome(a) { return a.foto ? a.foto.replace(/-(cru|pre-assado)$/, '') + '-brasa' : ''; }
   function phAlemPronto(a) { var n = alemBrasaNome(a); return tem('acompanhamentos', n) ? foto('acompanhamentos', n, a.nome + ' na brasa', a.nome) : phAlem(a); }
+  function phRec(r) { return foto('receitas', r.foto || '', r.nome + ' — prato pronto', r.nome); }
+  function temRec(r) { return !!r.foto && tem('receitas', r.foto); }
+  function rThumb(r) { return temRec(r) ? '<span class="rth">' + ph(Object.assign(phRec(r), { alt: '' }), 400, false, '72px') + '</span>' : '<span class="rth none" aria-hidden="true">' + esc(r.nome.charAt(0)) + '</span>'; }
   function phCena(n, alt) { return foto('cenas', n, alt || '', alt || '', [400, 800, 1200], 1.25); }
   /* ph(o, size, eager, sizes): size = largura do src padrão; o.r = altura/largura; o.ws = larguras do srcset */
   function ph(o, size, eager, sizes) {
@@ -335,7 +338,7 @@
     var head = '<div class="bar"><a class="ib" href="' + (n > 1 ? '#/planejar/' + (n - 1) : '#/inicio') + '" aria-label="Voltar">' + ico('back') + '</a><h1>Planejar</h1><span class="kick num">' + n + ' de 4</span></div>' + stepsBar(n);
     var p = plano(), body = '', next = '';
     if (n === 1) {
-      body = askAlem() + '<h2 class="q" style="margin-top:var(--gap-secao)">Quem vem e quanto tempo?</h2>' +
+      body = '<h2 class="q">Quem vem e quanto tempo?</h2>' +
         '<span class="lbl" id="la">Adultos</span>' + stepper('adultos', S.adultos, 'adultos', 'la', 1, 99, lastDir.adultos) +
         '<span class="lbl" id="lc">Crianças <small>meia porção</small></span>' + stepper('criancas', S.criancas, 'crianças', 'lc', 0, 99, lastDir.criancas) +
         '<span class="lbl" id="lap">Fome <small>carne pronta por adulto</small></span><div class="seg" role="group" aria-labelledby="lap">' + Object.keys(AP).map(function (k) { return '<button type="button" data-ap="' + k + '" aria-pressed="' + (S.ap === k) + '">' + AP[k].label + '<small>' + AP[k].gramas + ' g</small></button>'; }).join('') + '</div>' +
@@ -350,7 +353,8 @@
       body = '<h2 class="q">O que vai pra grelha?</h2>' +
         '<div class="pmap"><div class="sub" style="margin-top:0"><b>' + esc(lc.nome) + '</b><span class="num">' + (ll ? kg(ll.g) + ' no plano' : 'fora do plano') + ' · ' + ANIMAL[lc.animal] + '</span></div>' + mapa(lc) + '</div>' +
         '<div class="pick">' + pop.map(function (id) { var c = byId[id], l = p.linhas.filter(function (x) { return x.c.id === id; })[0]; return '<button type="button" data-sel="' + id + '" aria-pressed="' + (!!S.sel[id]) + '">' + ph(Object.assign(phCorte(c), { alt: '' })) + '<span class="t">' + esc(curto(c)) + '</span><small>' + (l ? kg(l.g) : SELO[seloDe(c)][0] + ' · rende ' + Math.round(c.rendimento * 100) + '%') + '</small></button>'; }).join('') + '</div>' +
-        '<a class="btn full" style="margin-top:var(--space-4)" href="#/cortes">' + ico('search') + 'Buscar entre os ' + C.length + ' cortes</a>';
+        '<a class="btn full" style="margin-top:var(--space-4)" href="#/cortes">' + ico('search') + 'Buscar entre os ' + C.length + ' cortes</a>' +
+        '<div style="margin-top:var(--gap-secao)">' + askAlem() + '</div>';
       next = '<div class="row" style="justify-content:space-between;margin-bottom:var(--space-2)"><span class="kick num">' + p.linhas.length + ' cortes</span><span class="num" style="font-weight:600">' + kg(p.tg) + '</span></div><a class="btn pri full" href="#/planejar/3"' + (p.linhas.length ? '' : ' aria-disabled="true"') + '>' + (S.incluir ? 'Além da carne e receitas' : 'Receitas') + '</a>';
     } else if (n === 3) {
       var br = A.filter(function (a) { return a.cat === 'brasa'; }), tm = A.filter(function (a) { return a.cat !== 'brasa' && !a.auto; });
@@ -449,7 +453,7 @@
       (on ? '<div class="row" style="justify-content:space-between;border-top:1px solid var(--tinta);padding-top:var(--space-2)"><div><span class="kick">No seu churrasco</span><div class="num" style="font-size:32px;font-weight:600;letter-spacing:-.04em">' + (l ? kg(l.g) : '') + '</div></div><button type="button" class="btn" data-add="' + id + '">Tirar</button></div>' : '<button type="button" class="btn pri full" data-add="' + id + '">' + ico('plus') + 'Adicionar ao churrasco</button>') +
       '<div class="sub">De onde vem</div>' + mapa(c, false) +
       '<dl class="kv"><dt>Ponto</dt><dd>' + esc(c.ponto) + '</dd><dt>Tempo</dt><dd>' + esc(c.tempo) + '</dd>' + (c.brasa ? '<dt>Brasa</dt><dd>' + esc(c.brasa) + '</dd>' : '') + '<dt>Preparo</dt><dd>' + esc(c.preparo) + '</dd><dt>Por quê</dt><dd>' + esc(c.porque) + '</dd><dt>Peça</dt><dd>' + esc(c.pesoPeca) + '</dd>' + (c.mercado ? '<dt>Mercado</dt><dd>' + esc(c.mercado.escolha) + '</dd>' : '') + '</dl>' +
-      (recs.length ? '<div class="sub">Combina com</div><div class="chips">' + recs.map(function (r) { return '<a class="chip" href="#/receita/' + r.id + '">' + esc(r.nome) + '</a>'; }).join('') + '</div>' : '') +
+      (recs.length ? '<div class="sub">Combina com</div><div class="hscroll rcombs">' + recs.map(function (r) { return '<a class="rcomb' + (temRec(r) ? '' : ' none') + '" href="#/receita/' + r.id + '">' + (temRec(r) ? ph(Object.assign(phRec(r), { alt: '' }), 400, false, '136px') : '') + '<b>' + esc(r.nome) + '</b></a>'; }).join('') + '</div>' : '') +
       '</article></div>';
   }
   function vAlem(id) {
@@ -508,8 +512,10 @@
   var RCAT = { farofa: 'Farofas', molho: 'Molhos', maionese: 'Maioneses', acompanhamento: 'Acompanhamentos', tempero: 'Temperos', bebida: 'Bebidas' };
   function vReceitas() {
     var cats = ['todas'].concat(Object.keys(RCAT)), l = R.filter(function (r) { return S.rcat === 'todas' || r.categoria === S.rcat; });
+    var ck = Object.keys(RCAT);
+    l = l.map(function (r, i) { return [r, i]; }).sort(function (a, b) { return (ck.indexOf(a[0].categoria) - ck.indexOf(b[0].categoria)) || (temRec(b[0]) - temRec(a[0])) || (a[1] - b[1]); }).map(function (x) { return x[0]; });
     return '<div class="bar"><h1>Receitas</h1><span class="kick num">' + R.length + '</span></div><div class="chips" role="group" aria-label="Categoria">' + cats.map(function (c) { return '<button type="button" class="chip" data-rc="' + c + '" aria-pressed="' + (S.rcat === c) + '">' + (c === 'todas' ? 'Todas' : RCAT[c]) + '</button>'; }).join('') + '</div>' +
-      '<div class="rlist">' + l.map(function (r) { return '<a class="rcard" href="#/receita/' + r.id + '"><div><span class="code">' + (RCAT[r.categoria] || r.categoria) + ' · ' + r.tempo + ' min' + (S.recs[r.id] ? ' · no plano' : '') + '</span><h3>' + esc(r.nome) + '</h3><p>' + esc(r.resumo) + '</p>' + (r.brasa.length ? '<p style="margin-top:var(--space-1)"><span class="tagb">' + ico('fire') + 'na brasa: ' + (r.brasa.length > 2 ? r.brasa.length + ' itens' : r.brasa.map(function (i) { return esc(curto(aById[i]).toLowerCase()); }).join(', ')) + '</span></p>' : '') + '</div></a>'; }).join('') + '</div>';
+      '<div class="rlist">' + l.map(function (r) { return '<a class="rcard" href="#/receita/' + r.id + '">' + rThumb(r) + '<div><span class="code">' + (RCAT[r.categoria] || r.categoria) + ' · ' + r.tempo + ' min' + (S.recs[r.id] ? ' · no plano' : '') + '</span><h3>' + esc(r.nome) + '</h3><p>' + esc(r.resumo) + '</p>' + (r.brasa.length ? '<p style="margin-top:var(--space-1)"><span class="tagb">' + ico('fire') + 'na brasa: ' + (r.brasa.length > 2 ? r.brasa.length + ' itens' : r.brasa.map(function (i) { return esc(curto(aById[i]).toLowerCase()); }).join(', ')) + '</span></p>' : '') + '</div></a>'; }).join('') + '</div>';
   }
   function alemDoIngrediente(r, txt) {
     var t = norm(txt);
@@ -519,8 +525,8 @@
   function vReceita(id) {
     var r = rById[id]; if (!r) return vReceitas();
     var por = Math.max(1, Math.round(plano().por)), f = por / r.rende;
-    var car = carHTML([[foto('receitas', r.foto || '', r.nome + ' — prato pronto', r.nome), 'Prato pronto'], [foto('receitas', (r.foto || '') + '-ingredientes', r.nome + ' — ingredientes', 'Ingredientes'), 'Ingredientes']], 'Fotos da receita', 'wide', '');
-    return car + '<div class="bar"><a class="ib" href="#/receitas" aria-label="Voltar para receitas">' + ico('back') + '</a><h1 style="font-size:24px">' + esc(r.nome) + '</h1></div>' +
+    var car = !temRec(r) ? '' : carHTML([[phRec(r), 'Prato pronto'], [foto('receitas', (r.foto || '') + '-ingredientes', r.nome + ' — ingredientes', 'Ingredientes'), 'Ingredientes']], 'Fotos da receita', 'wide', '');
+    return car + '<div class="bar"><a class="ib" href="#/receitas" aria-label="Voltar para receitas">' + ico('back') + '</a><div class="rhead"><span class="code">' + esc(RCAT[r.categoria] || r.categoria) + '</span><h1>' + esc(r.nome) + '</h1></div></div>' +
       '<p class="muted" style="margin-bottom:var(--space-3)">' + esc(r.resumo) + '</p><div class="grid2" style="margin-bottom:var(--space-3)"><div class="readout"><span class="big">' + r.tempo + '</span><small>minutos</small></div><div class="readout"><span class="big">' + por + '</span><small>porções (sua turma)</small></div></div>' +
       '<section class="panel"><h2 class="ptitle">Ingredientes<span>×' + nf(f, 1) + ' para ' + por + '</span></h2><ul class="ing">' + r.ingredientes.map(function (x) {
         var a = alemDoIngrediente(r, x.item), q = '<b>' + (x.q == null ? esc(x.un) : fmtQ(x.q * f, x.un)).replace('colher (sopa)', 'c. sopa').replace('colher (chá)', 'c. chá').replace('xícara', 'xíc.') + '</b>';
