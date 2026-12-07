@@ -43,7 +43,11 @@
 
   /* ---------- ícones ---------- */
   var I = { plus: 'adicionar', check: 'check', x: 'remover', clock: 'relogio', fire: 'fogo-forte', people: 'turma', share: 'compartilhar',
-    copy: 'copiar', book: 'receitas', bag: 'lista-sacola', arrow: 'avancar', search: 'busca', info: 'info', play: 'play', stop: 'pause', thermo: 'termometro', back: 'voltar' };
+    copy: 'copiar', book: 'receitas', bag: 'lista-sacola', arrow: 'avancar', search: 'busca', info: 'info', play: 'play', stop: 'pause', thermo: 'termometro', back: 'voltar', timer: 'timer', carvao: 'carvao' };
+  var ZIC = { forte: ['fogo-forte', 'i--heat'], media: ['fogo-medio', 'i--mid'], branda: ['fogo-brando', 'i--low'], indireto: ['fogo-indireto', 'i--ind'] };
+  function zic(k) { return ZIC[k] ? ic(ZIC[k][0], ZIC[k][1]) : ic('fogo-forte', 'i--heat'); }
+  // perf: só refaz o DOM quando o HTML mudou (trocar de aba não reconstrói dezenas de SVGs)
+  function setHTML(el, h) { if (!el) return false; if (el.__h === h && el.innerHTML) return false; el.__h = h; el.innerHTML = h; return true; }
   function ic(n, cls) { var id = n.indexOf('x-') === 0 ? n : 'ic-' + (I[n] || n); return '<svg class="i' + (cls ? ' ' + cls : '') + '" viewBox="0 0 24 24" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   function listaBtn(light) { return '<button type="button" class="iconbtn' + (light ? ' iconbtn--glass' : '') + '" data-open="lista" aria-label="Lista de compras, ' + listaCount() + ' itens">' + ic('bag') + '<span class="badge tnum" data-badge aria-hidden="true">' + listaCount() + '</span></button>'; }
 
@@ -263,7 +267,7 @@
   function top(title, kicker) {
     return '<header class="top"><div class="top__t">' + (kicker ? '<p class="eyebrow">' + esc(kicker) + '</p>' : '') + '<h1 class="h2">' + esc(title) + '</h1></div>' + listaBtn() + '</header>';
   }
-  function secHead(t, link) { return '<div class="sec__h"><h2 class="h3">' + esc(t) + '</h2>' + (link || '') + '</div>'; }
+  function secHead(t, link, icn) { return '<div class="sec__h"><h2 class="h3 ic-lead">' + (icn ? ic(icn) : '') + esc(t) + '</h2>' + (link || '') + '</div>'; }
 
   /* ============ INÍCIO ============ */
   var thumbN = 0;
@@ -313,22 +317,22 @@
         '<p class="hero__t">' + oi + ',<br>assador.</p></div></header>' +
       '<div class="pad home cascade">' +
         '<div style="--i:0" class="banner-wrap">' + banner() + '</div>' +
-        '<section class="sec" style="--i:1" aria-label="Em alta">' + secHead('Em alta', '<button type="button" class="link" data-go="cortes">Ver cortes</button>') +
+        '<section class="sec" style="--i:1" aria-label="Em alta">' + secHead('Em alta', '<button type="button" class="link" data-go="cortes">Ver cortes</button>', 'fogo-forte') +
           '<ul class="rail">' + cards.map(function (c) {
-            return '<li><button type="button" class="ccard" data-ficha="' + esc(c.id) + '">' + art(c, 'ccard__art') + '<span class="ccard__k">' + esc(ANIMAL_NOME[c.animal]) + (CAT[c.categoria] ? ' · ' + CAT[c.categoria] : '') + '</span><b class="ccard__n">' + esc(curto(c.nome)) + '</b><span class="ccard__m tnum">' + (tempoMin(c) ? durTxt(tempoMin(c)) : '') + '</span></button></li>';
+            return '<li><button type="button" class="ccard" data-ficha="' + esc(c.id) + '">' + art(c, 'ccard__art') + '<span class="ccard__k ic-lead">' + ic(c.animal) + esc(ANIMAL_NOME[c.animal]) + (CAT[c.categoria] ? ' · ' + CAT[c.categoria] : '') + '</span><b class="ccard__n">' + esc(curto(c.nome)) + '</b><span class="ccard__m tnum">' + (tempoMin(c) ? durTxt(tempoMin(c)) : '') + '</span></button></li>';
           }).join('') + '</ul></section>' +
-        '<section class="sec" style="--i:2" aria-label="Curiosidades">' + secHead('Curiosidades') +
+        '<section class="sec" style="--i:2" aria-label="Curiosidades">' + secHead('Curiosidades', '', 'info') +
           '<ul class="rail rail--facts">' + curiosidades().map(function (f, i) {
             var c = corte(f.id);
             return '<li><article class="fact"><p class="fact__k">' + ic('info') + 'Você sabia</p><p class="fact__t">' + esc(f.t) + '</p><button type="button" class="link link--sm" data-ficha="' + esc(f.id) + '">Ver ' + esc(curto(c.nome).toLowerCase()) + '</button></article></li>';
           }).join('') + '</ul></section>' +
-        '<section class="sec" style="--i:3" aria-label="Receitas da semana">' + secHead('Receitas da semana', '<button type="button" class="link" data-go="receitas">Ver todas</button>') +
+        '<section class="sec" style="--i:3" aria-label="Receitas da semana">' + secHead('Receitas da semana', '<button type="button" class="link" data-go="receitas">Ver todas</button>', 'receitas') +
           '<ul class="list">' + receitasSemana().map(function (r, i) { return R().card(r, i, plan.receitas.indexOf(r.id) >= 0); }).join('') + '</ul></section>' +
-        '<section class="sec" style="--i:4" aria-label="Novos cortes">' + secHead('Novos no guia') +
+        '<section class="sec" style="--i:4" aria-label="Novos cortes">' + secHead('Novos no guia', '', 'faca') +
           '<ul class="list">' + novos.map(function (c) {
             return '<li class="row row--btn"><button type="button" class="row__b" data-ficha="' + esc(c.id) + '">' + art(c, 'thumb') + '<span class="grow"><b class="t">' + esc(curto(c.nome)) + '</b><span class="s s--1">' + esc((c.mercado && c.mercado.escolha) || c.porque || '') + '</span></span><span class="chip brand chip--sm">Novo</span></button></li>';
           }).join('') + '</ul></section>' +
-        '<section class="sec" style="--i:5" aria-label="Seus churrascos" id="memo-sec">' + secHead('Seus churrascos') + '<div id="memo"></div></section>' +
+        '<section class="sec" style="--i:5" aria-label="Seus churrascos" id="memo-sec">' + secHead('Seus churrascos', '', 'turma') + '<div id="memo"></div></section>' +
       '</div>';
     renderMemorias();
     if (window.MOTION) {
@@ -375,23 +379,23 @@
     if (p === 0) {
       var A = apetites();
       body = '<h2 class="h3 step__t">Quantos vêm?</h2><p class="s step__d">Criança conta meia porção.</p>' +
-        '<div class="list">' + stepperRow('adultos', 'Adultos', 'a partir de 13 anos') + stepperRow('criancas', 'Crianças', 'meia porção') + '</div>' +
-        '<h2 class="h3 step__t">Como a turma come?</h2>' +
+        '<div class="list">' + stepperRow('adultos', 'Adultos', 'a partir de 13 anos', 'adulto') + stepperRow('criancas', 'Crianças', 'meia porção', 'crianca') + '</div>' +
+        '<h2 class="h3 step__t ic-lead">' + ic('turma') + 'Como a turma come?</h2>' +
         '<fieldset class="opts" role="radiogroup"><legend class="sr">Apetite</legend>' + Object.keys(A).map(function (k) {
           return '<label class="opt"><input type="radio" class="sr" name="ap" value="' + k + '"' + (plan.apetite === k ? ' checked' : '') + '><span class="opt__b"><b>' + esc(A[k].label) + '</b><span class="s">' + esc(A[k].desc || '') + '</span></span><span class="opt__v tnum">' + A[k].gramas + ' g</span></label>';
         }).join('') + '</fieldset>';
     } else if (p === 1) {
-      body = '<h2 class="h3 step__t">Estilo do churrasco</h2><p class="s step__d">Um ponto de partida. Dá para tirar e pôr cortes.</p>' +
+      body = '<h2 class="h3 step__t ic-lead">' + ic('grelha') + 'Estilo do churrasco</h2><p class="s step__d">Um ponto de partida. Dá para tirar e pôr cortes.</p>' +
         '<div class="chips chips--scroll" role="radiogroup" aria-label="Estilo">' + Object.keys(MIXES).map(function (k) { return '<button type="button" class="chip' + (plan.mix === k ? ' on' : '') + '" role="radio" aria-checked="' + (plan.mix === k) + '" data-mix="' + k + '">' + MIXES[k].label + '</button>'; }).join('') + '</div>' +
         (plan.mix && MIXES[plan.mix] ? '<p class="s mix-d">' + esc(MIXES[plan.mix].desc) + '</p>' : '') +
         '<h2 class="h3 step__t">No plano <span class="label tnum">' + r.linhas.length + '</span></h2><ul class="list" id="picks"></ul>' +
         '<h2 class="h3 step__t">Adicionar</h2><div class="chips" id="sug"></div><button type="button" class="link" data-go="cortes">Ver todos os cortes</button>';
     } else if (p === 2) {
-      body = '<h2 class="h3 step__t">Quanto comprar</h2>' +
+      body = '<h2 class="h3 step__t ic-lead">' + ic('lista-sacola') + 'Quanto comprar</h2>' +
         '<div class="card total"><span class="label">Carne crua</span><b class="display tnum">' + kgN(r.totalG) + '<small> kg</small></b><span class="s">' + r.g + ' g por porção · ' + r.porcoes.toLocaleString('pt-BR') + ' porções</span>' +
         (r.preco ? '<span class="preco tnum">Estimativa: R$ ' + brl(r.preco.min) + '–' + brl(r.preco.max) + (r.preco.parcial ? ' (sem alguns itens)' : '') + '. Preços médios, variam por região.</span>' : '') + '</div>' +
         '<ul class="list">' + r.linhas.map(function (l) { return '<li class="row">' + art(l.c, 'thumb') + '<span class="grow"><b class="t">' + esc(curto(l.c.nome)) + '</b><span class="s">' + esc(ANIMAL_NOME[l.c.animal]) + (l.manual ? ' · ajustado' : '') + '</span></span><span class="val tnum">' + kgTxt(l.g) + '</span></li>'; }).join('') + '</ul>' +
-        '<h2 class="h3 step__t">Para a brasa</h2><ul class="list">' + r.extras.map(function (x) { return '<li class="row"><span class="grow"><b class="t">' + esc(x.nome) + '</b>' + (x.obs ? '<span class="s">' + esc(x.obs) + '</span>' : '') + '</span><span class="val tnum">' + esc(x.qtd) + '</span></li>'; }).join('') + '</ul>' +
+        '<h2 class="h3 step__t ic-lead">' + ic('carvao') + 'Para a brasa</h2><ul class="list">' + r.extras.map(function (x) { return '<li class="row"><span class="grow"><b class="t">' + esc(x.nome) + '</b>' + (x.obs ? '<span class="s">' + esc(x.obs) + '</span>' : '') + '</span><span class="val tnum">' + esc(x.qtd) + '</span></li>'; }).join('') + '</ul>' +
         '<button type="button" class="btn btn-s btn--full" data-open="lista">' + ic('bag') + 'Abrir lista de compras</button>';
     } else {
       var dias = [], b = hoje0();
@@ -401,7 +405,7 @@
           var k = isoDia(d), on = k === sel;
           return '<button type="button" class="day' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-dia="' + k + '"><span>' + (i = Math.round((d - b) / 864e5), i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : DIAS[d.getDay()].slice(0, 3)) + '</span><b class="tnum">' + d.getDate() + '</b></button>';
         }).join('') + '</div>' +
-        '<h2 class="h3 step__t">Que horas sai?</h2><label class="field"><span class="label">Servir às</span>' + horaSel('p-hora') + '</label>' +
+        '<h2 class="h3 step__t ic-lead">' + ic('relogio') + 'Que horas sai?</h2><label class="field"><span class="label">Servir às</span>' + horaSel('p-hora') + '</label>' +
         (s.acender ? '<div class="list"><div class="row"><span class="ico ico--heat">' + ic('fire') + '</span><span class="grow"><b class="t">Acender às <span class="tnum">' + hhmm(s.acender) + '</span></b><span class="s">' + r.carvao + ' kg de carvão, 30–40 min até a brasa ficar branca</span></span></div>' +
           '<div class="row"><span class="ico">' + ic('clock') + '</span><span class="grow"><b class="t">' + esc(curto(s.seq[0].l.c.nome)) + ' entra às <span class="tnum">' + hhmm(s.seq[0].entra) + '</span></b><span class="s">o corte mais demorado vai primeiro</span></span></div></div>' : '');
     }
@@ -413,8 +417,8 @@
     if (p === 1) fillPicks();
     syncCounts();
   }
-  function stepperRow(k, label, sub) {
-    return '<div class="row count" data-k="' + k + '"><span class="grow"><b class="t">' + label + '</b><span class="s">' + sub + '</span></span><span class="stepper"><button type="button" data-d="-1" aria-label="Menos ' + label.toLowerCase() + '">−</button>' +
+  function stepperRow(k, label, sub, icn) {
+    return '<div class="row count" data-k="' + k + '">' + (icn ? '<span class="ico">' + ic(icn) + '</span>' : '') + '<span class="grow"><b class="t">' + label + '</b><span class="s">' + sub + '</span></span><span class="stepper"><button type="button" data-d="-1" aria-label="Menos ' + label.toLowerCase() + '">−</button>' +
       '<output class="tnum" data-odo="' + k + '" aria-live="polite"></output><button type="button" data-d="1" aria-label="Mais ' + label.toLowerCase() + '">+</button></span></div>';
   }
   function fillPicks() {
@@ -451,7 +455,7 @@
       el.dataset.built = '1';
       el.innerHTML = '<div class="pad">' + top('Cortes', 'Guia de carnes') +
         '<label class="search">' + ic('search') + '<span class="sr">Buscar corte</span><input type="search" id="c-q" placeholder="Picanha, vacío, ribeye…" autocomplete="off" enterkeyhint="search"></label>' +
-        '<div class="chips chips--scroll" id="c-an" role="group" aria-label="Animal">' + [['', 'Todos'], ['boi', 'Boi'], ['porco', 'Porco'], ['cordeiro', 'Cordeiro'], ['frango', 'Frango']].map(function (a) { return '<button type="button" class="chip' + (a[0] === cst.animal ? ' on' : '') + '" data-an="' + a[0] + '" aria-pressed="' + (a[0] === cst.animal) + '">' + a[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="chips chips--scroll" id="c-an" role="group" aria-label="Animal">' + [['', 'Todos'], ['boi', 'Boi'], ['porco', 'Porco'], ['cordeiro', 'Cordeiro'], ['frango', 'Frango']].map(function (a) { return '<button type="button" class="chip' + (a[0] === cst.animal ? ' on' : '') + '" data-an="' + a[0] + '" aria-pressed="' + (a[0] === cst.animal) + '">' + ic(a[0] || 'cortes') + a[1] + '</button>'; }).join('') + '</div>' +
         '<p class="label count-line tnum" id="c-n" aria-live="polite"></p><ul class="grid2" id="c-grid"></ul></div>';
       var qT; $('#c-q').addEventListener('input', function (e) { clearTimeout(qT); qT = setTimeout(function () { cst.q = e.target.value; gridCortes(); }, 120); });
     }
@@ -466,13 +470,16 @@
       return [c.nome, c.id].concat(Object.keys(c.nomes || {}).map(function (k) { return c.nomes[k]; }), (c.mercado && c.mercado.rotulos) || []).some(function (n) { return norm(n).indexOf(q) >= 0; });
     });
     $('#c-n').textContent = list.length + (list.length === 1 ? ' corte' : ' cortes');
-    $('#c-grid').innerHTML = list.length ? list.map(function (c, i) {
+    // perf: as ilustrações custam caro; com a mesma lista e o mesmo plano, mantém a grade como está
+    var g = $('#c-grid'), key = list.map(function (c) { return c.id + (has(c.id) ? '+' : ''); }).join(',');
+    if (g.__k === key && g.innerHTML) return; g.__k = key;
+    setHTML($('#c-grid'), list.length ? list.map(function (c, i) {
       var tb = tambem(c);
       return '<li style="--i:' + Math.min(i, 8) + '"><button type="button" class="ccard ccard--grid" data-ficha="' + esc(c.id) + '" aria-label="' + esc(curto(c.nome)) + ': ficha do corte">' + art(c, 'ccard__art') +
-        '<span class="ccard__k">' + esc(ANIMAL_NOME[c.animal] || '') + (CAT[c.categoria] ? ' · ' + CAT[c.categoria] : '') + '</span><b class="ccard__n">' + esc(curto(c.nome)) + '</b>' +
+        '<span class="ccard__k ic-lead">' + ic(c.animal) + esc(ANIMAL_NOME[c.animal] || '') + (CAT[c.categoria] ? ' · ' + CAT[c.categoria] : '') + '</span><b class="ccard__n">' + esc(curto(c.nome)) + '</b>' +
         '<span class="ccard__t">' + (tb ? 'também ' + esc(tb) : '&nbsp;') + '</span>' +
         '<span class="ccard__m tnum">' + (tempoMin(c) ? durTxt(tempoMin(c)) : '') + (has(c.id) ? '<span class="dot-on" aria-label="no plano"></span>' : '') + '</span></button></li>';
-    }).join('') : '<li class="empty"><span class="empty__ic">' + ic('search') + '</span><p class="h3">Nenhum corte com esse nome</p><p class="s">Tente o nome de outro país: vacío, ojo de bife, ribeye.</p></li>';
+    }).join('') : '<li class="empty"><span class="empty__ic">' + ic('search') + '</span><p class="h3">Nenhum corte com esse nome</p><p class="s">Tente o nome de outro país: vacío, ojo de bife, ribeye.</p></li>');
   }
   function tambem(c) {
     var seen = {}, out = [], base = norm(curto(c.nome));
@@ -509,8 +516,8 @@
         var tm = timers[a], c = corte(a), lf = left(a), half = lf > tm.total / 2 && !tm.virou, x = seq.filter(function (q) { return q.l.id === a; })[0];
         var C = 540.4, off = C * (1 - lf / tm.total);
         html += '<section class="card hot" style="--i:0" aria-label="Timer ativo"><div class="ring"><svg width="192" height="192" viewBox="0 0 192 192" aria-hidden="true"><circle cx="96" cy="96" r="86" class="ring__bg"/><circle cx="96" cy="96" r="86" class="ring__fg" id="ring-fg" style="stroke-dasharray:' + C + ';stroke-dashoffset:' + off.toFixed(1) + '"/></svg>' +
-          '<div class="ring__in"><p class="eyebrow" id="ring-k">' + (half ? 'Virar em' : 'Tirar em') + '</p><p class="display tnum' + (tm.total >= 3600 ? ' display--long' : '') + '" id="ring-v" role="timer" aria-live="off">' + mmss(half ? Math.max(0, lf - Math.round(tm.total / 2)) : lf) + '</p><p class="label">' + esc(curto(c.nome)) + (tm.virou ? ' · lado 2' : ' · lado 1') + '</p></div></div>' +
-          '<div class="cells"><div class="cell"><span class="label">Zona</span><b>' + esc(x ? x.z.nome : '') + '</b></div><div class="cell"><span class="label">Tempo total</span><b class="tnum">' + durTxt(Math.round(tm.total / 60)) + '</b></div></div>' +
+          '<div class="ring__in"><p class="eyebrow ic-lead" id="ring-k">' + ic('timer') + (half ? 'Virar em' : 'Tirar em') + '</p><p class="display tnum' + (tm.total >= 3600 ? ' display--long' : '') + '" id="ring-v" role="timer" aria-live="off">' + mmss(half ? Math.max(0, lf - Math.round(tm.total / 2)) : lf) + '</p><p class="label">' + esc(curto(c.nome)) + (tm.virou ? ' · lado 2' : ' · lado 1') + '</p></div></div>' +
+          '<div class="cells"><div class="cell"><span class="label ic-lead">' + (x ? zic(x.z.k) : '') + 'Zona</span><b>' + esc(x ? x.z.nome : '') + '</b></div><div class="cell"><span class="label ic-lead">' + ic('relogio') + 'Tempo total</span><b class="tnum">' + durTxt(Math.round(tm.total / 60)) + '</b></div></div>' +
           '<div class="hot__act"><button type="button" class="btn btn-s btn--sq" data-pausa="' + esc(a) + '" aria-label="' + (tm.pausa != null ? 'Retomar' : 'Pausar') + ' timer">' + ic(tm.pausa != null ? 'play' : 'stop') + '</button>' +
           '<button type="button" class="btn btn-p grow" data-virei="' + esc(a) + '"' + (tm.virou ? ' data-tirar="1"' : '') + '>' + (tm.virou ? 'Tirei da grelha' : 'Virei') + '</button></div></section>';
       } else {
@@ -526,28 +533,28 @@
         '<div class="crono__row"><span class="crono__n">Acender</span><span class="crono__track"><span class="crono__bar crono__bar--fogo" style="--l:0;--w:' + (pos(seq[0].entra) / 100) + '"></span></span></div>' +
         seq.map(function (x) { return '<div class="crono__row"><span class="crono__n">' + esc(curto(x.l.c.nome)) + '</span><span class="crono__track"><span class="crono__bar crono__bar--' + x.z.k + (timers[x.l.id] ? ' is-hot' : '') + '" style="--l:' + (pos(x.entra) / 100) + ';--w:' + (Math.max(2, pos(x.sai) - pos(x.entra)) / 100) + '"></span></span></div>'; }).join('') +
         (Date.now() > acender && Date.now() < T ? '<span class="crono__now" style="--p:' + (pos(new Date()) / 100) + '" aria-hidden="true"></span>' : '') + '</section>' +
-        '<h2 class="h3 sec__t" style="--i:3">Ordem da grelha</h2><ol class="list ordem" style="--i:3">' +
-        '<li class="row"><time class="ordem__h tnum">' + hhmm(acender) + '</time><span class="grow"><b class="t">Acender o carvão</b><span class="s">' + r.carvao + ' kg. Pronta quando cobrir de cinza branca.</span></span></li>' +
+        '<h2 class="h3 sec__t ic-lead" style="--i:3">' + ic('espeto') + 'Ordem da grelha</h2><ol class="list ordem" style="--i:3">' +
+        '<li class="row"><time class="ordem__h tnum">' + hhmm(acender) + '</time><span class="ico">' + ic('carvao', 'i--heat') + '</span><span class="grow"><b class="t">Acender o carvão</b><span class="s">' + r.carvao + ' kg. Pronta quando cobrir de cinza branca.</span></span></li>' +
         seq.map(function (x) {
           var on = !!timers[x.l.id];
-          return '<li class="row' + (on ? ' is-on' : '') + '" data-id="' + esc(x.l.id) + '"><time class="ordem__h tnum">' + hhmm(x.entra) + '</time><span class="grow"><b class="t">' + esc(curto(x.l.c.nome)) + '</b>' +
+          return '<li class="row' + (on ? ' is-on' : '') + '" data-id="' + esc(x.l.id) + '"><time class="ordem__h tnum">' + hhmm(x.entra) + '</time><span class="ico">' + zic(x.z.k) + '</span><span class="grow"><b class="t">' + esc(curto(x.l.c.nome)) + '</b>' +
             '<span class="s tnum">' + esc(x.z.nome) + ' · ' + kgTxt(x.l.g) + ' · ' + durTxt(x.t) + (x.d ? ' · descansa ' + x.d + ' min' : '') + '</span></span>' +
             '<button type="button" class="tbtn' + (on ? ' on' : '') + '" data-timer="' + esc(x.l.id) + '" data-min="' + x.t + '" aria-label="' + (on ? 'Parar timer de ' : 'Iniciar timer de ') + esc(curto(x.l.c.nome)) + '" style="--p:' + (on ? (left(x.l.id) / timers[x.l.id].total).toFixed(3) : 1) + '">' +
             '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="tbtn__bg"/><circle cx="24" cy="24" r="21" class="tbtn__fg" pathLength="100"/></svg>' + ic(on ? 'stop' : 'play') + '</button></li>';
         }).join('') +
-        '<li class="row"><time class="ordem__h tnum">' + hhmm(T) + '</time><span class="grow"><b class="t">Servir</b><span class="s">Fatie contra a fibra, com a faca bem afiada.</span></span></li></ol></div>';
+        '<li class="row"><time class="ordem__h tnum">' + hhmm(T) + '</time><span class="ico">' + ic('faca') + '</span><span class="grow"><b class="t">Servir</b><span class="s">Fatie contra a fibra, com a faca bem afiada.</span></span></li></ol></div>';
     }
-    html += '<h2 class="h3 sec__t">Ponto pelo termômetro</h2>' +
+    html += '<h2 class="h3 sec__t ic-lead">' + ic('termometro') + 'Ponto pelo termômetro</h2>' +
       '<section class="card termo"><div class="termo__top"><p class="display tnum"><span id="t-v">57</span><small> °C</small></p><div><p class="h3 termo__st"><span class="termo__dot" id="t-dot" aria-hidden="true"></span><span id="t-p">Ao ponto</span></p><p class="s" id="t-s">centro rosado</p></div></div>' +
       '<label class="range"><span class="termo__bar" aria-hidden="true"><i id="t-fill"></i></span><span class="sr">Temperatura no centro da peça</span><input type="range" id="t-in" min="40" max="80" value="57" step="1"></label>' +
       '<ul class="termo__list">' + PONTOS.map(function (p) { return '<li><b>' + p.nome + '</b><span class="tnum">' + p.min + '–' + p.max + ' °C</span></li>'; }).join('') + '</ul>' +
       '<p class="s nota">Tire 2–3 °C antes do alvo: a carne continua subindo no descanso.</p></section>' +
       '<ul class="list seguro">' + SEGUROS.map(function (x) { return '<li class="row"><span class="grow"><b class="t">' + x[0] + '</b><span class="s tnum">' + x[1] + '</span></span></li>'; }).join('') + '</ul>' +
-      '<h2 class="h3 sec__t">Zonas de fogo</h2>' +
-      '<ul class="list zonas">' + Object.keys(ZONAS).map(function (k) { var z = ZONAS[k]; return '<li class="row row--top"><span class="heat-m" aria-label="intensidade ' + z.n + ' de 4">' + [1, 2, 3, 4].map(function (j) { return '<i class="' + (j <= z.n ? 'on' : '') + '"></i>'; }).join('') + '</span><span class="grow"><b class="t">' + z.nome + '</b><span class="s tnum">' + z.palmos + ' · a mão aguenta ' + z.mao + '</span><span class="s s--3">' + z.uso + '</span></span></li>'; }).join('') + '</ul>' +
+      '<h2 class="h3 sec__t ic-lead">' + ic('na-brasa') + 'Zonas de fogo</h2>' +
+      '<ul class="list zonas">' + Object.keys(ZONAS).map(function (k) { var z = ZONAS[k]; return '<li class="row row--top"><span class="ico">' + zic(k) + '</span><span class="heat-m" aria-label="intensidade ' + z.n + ' de 4">' + [1, 2, 3, 4].map(function (j) { return '<i class="' + (j <= z.n ? 'on' : '') + '"></i>'; }).join('') + '</span><span class="grow"><b class="t">' + z.nome + '</b><span class="s tnum">' + z.palmos + ' · a mão aguenta ' + z.mao + '</span><span class="s s--3">' + z.uso + '</span></span></li>'; }).join('') + '</ul>' +
       '<p class="s nota">Monte a brasa em degrau: um lado alto e forte, outro baixo, e uma área sem brasa para o indireto.</p>' +
       (plan.ativo || seq.length ? '<button type="button" class="btn btn-s btn--full fim-btn" data-fim="1">' + ic('x-camera') + 'Encerrar churrasco</button>' : '') + '</div>';
-    el.innerHTML = html;
+    setHTML(el, html);
     termo(57);
     if (window.MOTION) MOTION.ring($('.ring', el));
     tickTimers();
@@ -591,7 +598,7 @@
       el.dataset.built = '1';
       el.innerHTML = '<div class="pad">' + top('Receitas', 'O que vai junto') +
         '<p class="s lede">Quantidades para <b class="tnum" id="r-n"></b>, do seu plano.</p>' +
-        '<div class="chips chips--scroll" id="r-cat" role="group" aria-label="Categoria">' + R().CATS.map(function (c) { return '<button type="button" class="chip' + (c[0] === rst.cat ? ' on' : '') + '" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === rst.cat) + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+        '<div class="chips chips--scroll" id="r-cat" role="group" aria-label="Categoria">' + R().CATS.map(function (c) { return '<button type="button" class="chip' + (c[0] === rst.cat ? ' on' : '') + '" data-cat="' + c[0] + '" aria-pressed="' + (c[0] === rst.cat) + '">' + ic(c[0] || 'receitas') + c[1] + '</button>'; }).join('') + '</div>' +
         '<ul class="list cascade" id="r-list"></ul></div>';
     }
     $$('[data-badge]', el).forEach(function (b) { b.textContent = listaCount(); });
@@ -600,8 +607,8 @@
   }
   function listReceitas() {
     var l = R().list().filter(function (r) { return !rst.cat || r.categoria === rst.cat; });
-    $('#r-list').innerHTML = l.length ? l.map(function (r, i) { return R().card(r, Math.min(i, 8), plan.receitas.indexOf(r.id) >= 0); }).join('') :
-      '<li class="empty-row"><p class="s">Nada nessa categoria.</p></li>';
+    setHTML($('#r-list'), l.length ? l.map(function (r, i) { return R().card(r, Math.min(i, 8), plan.receitas.indexOf(r.id) >= 0); }).join('') :
+      '<li class="empty-row"><p class="s">Nada nessa categoria.</p></li>');
   }
   var sheetR = null;
   function openReceita(id, n) {
@@ -659,10 +666,10 @@
       '<div class="prog"><span class="label">Comprado</span><span class="label tnum">' + feitos + ' de ' + tot + '</span></div><div class="bar"><i style="transform:scaleX(' + (tot ? feitos / tot : 0).toFixed(3) + ')"></i></div>' +
       '<div class="share"><a class="btn btn-p grow" id="share-zap" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(shareText()) + '">' + ic('share') + 'Mandar no WhatsApp</a>' +
       '<button type="button" class="btn btn-s btn--sq" id="share-copy" aria-label="Copiar lista">' + ic('copy') + '</button>' + (navigator.share ? '<button type="button" class="btn btn-s btn--sq" id="share-native" aria-label="Compartilhar">' + ic('share') + '</button>' : '') + '</div>' +
-      (r.linhas.length ? '<div class="sec__h sec__h--sheet"><h3 class="eyebrow">Carne</h3><span class="label tnum">' + kgTxt(r.totalG) + '</span></div><ul class="list">' + carne + '</ul>' +
+      (r.linhas.length ? '<div class="sec__h sec__h--sheet"><h3 class="eyebrow ic-lead">' + ic('boi') + 'Carne</h3><span class="label tnum">' + kgTxt(r.totalG) + '</span></div><ul class="list">' + carne + '</ul>' +
         (r.preco ? '<p class="preco tnum">Estimativa: R$ ' + brl(r.preco.min) + '–' + brl(r.preco.max) + '. Preços médios de mercado.</p>' : '') : '') +
-      (brasa ? '<div class="sec__h sec__h--sheet"><h3 class="eyebrow">Brasa</h3></div><ul class="list">' + brasa + '</ul>' : '') +
-      (rec ? '<div class="sec__h sec__h--sheet"><h3 class="eyebrow">Receitas</h3></div><ul class="list">' + rec + '</ul>' : '<button type="button" class="link" data-go="receitas">Escolher farofa, molho, maionese</button>') +
+      (brasa ? '<div class="sec__h sec__h--sheet"><h3 class="eyebrow ic-lead">' + ic('carvao', 'i--heat') + 'Brasa</h3></div><ul class="list">' + brasa + '</ul>' : '') +
+      (rec ? '<div class="sec__h sec__h--sheet"><h3 class="eyebrow ic-lead">' + ic('receitas') + 'Receitas</h3></div><ul class="list">' + rec + '</ul>' : '<button type="button" class="link" data-go="receitas">Escolher farofa, molho, maionese</button>') +
       '</article>';
   }
   function openLista() { openSheet(listaHTML(), 'lista'); setAbout('lista'); }

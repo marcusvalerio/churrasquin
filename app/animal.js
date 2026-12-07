@@ -618,9 +618,9 @@
     }
     var card = add(el('div', 'anm-card'));
     var kv = el('dl', 'anm-kv'); kv.setAttribute('aria-label', 'Perfil');
-    [['Maciez', c.maciez], ['Gordura', c.gordura], ['Sabor', c.sabor]].forEach(function (b) {
+    [['Maciez', c.maciez, 'maciez'], ['Gordura', c.gordura, 'gordura'], ['Sabor', c.sabor, 'sabor']].forEach(function (b) {
       var v = Math.max(0, Math.min(5, +b[1] || 0)), d = el('div');
-      d.appendChild(el('dt', '', b[0]));
+      var dt = el('dt', 'anm-dt', b[0]); dt.insertAdjacentHTML('afterbegin', svgIco(b[2])); d.appendChild(dt);
       var dd = el('dd'); dd.setAttribute('aria-label', v + ' de 5');
       var m = el('span', 'anm-meter'); m.setAttribute('aria-hidden', 'true');
       for (var k = 1; k <= 5; k++) { var it = el('i', k <= v ? 'on' : ''); it.style.setProperty('--k', k); m.appendChild(it); }

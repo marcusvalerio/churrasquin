@@ -15,7 +15,7 @@ img{display:block;max-width:100%}
 .tnum{font-variant-numeric:tabular-nums}
 .grow{flex:1;min-width:0}
 /* ícones da biblioteca em duotone neutro: traço na cor do texto, corpo a 16% */
-.i{width:20px;height:20px;flex:none;--ic-line:currentColor;--ic-body:currentColor;--ic-body-opacity:.16;--ic-line-opacity:1}
+.i{width:20px;height:20px;flex:none;--ic-line:var(--icl,#111111);--ic-body:var(--icb,#DEDAD3);--ic-body-opacity:1;--ic-line-opacity:1}
 
 /* ---------- palco (desktop) e aparelho ---------- */
 .stage{min-height:100%;display:flex;align-items:center;justify-content:center;gap:var(--s-24);padding:var(--s-6) var(--margin-d)}
@@ -161,9 +161,9 @@ label.row{cursor:pointer}
 .tabbar{position:absolute;left:var(--margin-m);right:var(--margin-m);bottom:max(var(--safe-b),16px);z-index:30;display:grid;grid-template-columns:repeat(5,1fr);height:var(--tab-h);padding:var(--s-1);background:rgba(255,255,255,.97);border-radius:var(--r-pill);box-shadow:var(--e-2),inset 0 0 0 1px rgba(20,20,19,.06);transition:transform var(--d-3) var(--ease),opacity var(--d-2) var(--ease)}
 .tabbar.away{transform:translateY(calc(100% + 40px));opacity:0;pointer-events:none}
 .tab{position:relative;z-index:1;min-width:44px;height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:500 12px/16px var(--font);color:var(--n-700);white-space:nowrap;transition:color var(--d-2) var(--ease)}
-.tab .i{width:22px;height:22px;--ic-body-opacity:0;transition:transform var(--d-2) var(--ease)}
+.tab .i{width:22px;height:22px;--ic-line:#111111;--ic-body:#E2DED7;transition:transform var(--d-2) var(--ease)}
 .tab.on{color:var(--brand-ink);font-weight:600}
-.tab.on .i{--ic-body:var(--brand-ink);--ic-body-opacity:1;--ic-line:var(--brand-ink);transform:translateY(-1px)}
+.tab.on .i{--ic-body:rgba(244,242,238,.28);--ic-line:#F4F2EE;transform:translateY(-1px)}
 .tab:focus-visible{outline:2px solid var(--n-900);outline-offset:-2px;border-radius:var(--r-pill)}
 .tabbar__ink{position:absolute;top:var(--s-1);left:var(--s-1);width:calc((100% - var(--s-2)) / 5);height:56px;pointer-events:none;transform:translateX(calc(var(--x,0) * 100%));will-change:transform}
 .tabbar__ink::before{content:"";position:absolute;inset:0 2px;border-radius:var(--r-pill);background:var(--brand)}
@@ -477,3 +477,17 @@ label.row{cursor:pointer}
 /* perf: o canvas do topo roda em meia resolução e é ampliado pelo CSS; seções fora da tela não pintam */
 .hero__fire{image-rendering:auto;transform:translateZ(0)}
 .view>.home>*:nth-child(n+3){content-visibility:auto;contain-intrinsic-size:auto 320px}
+
+/* ícones duotone (icons/icons.css) na paleta atual: linha carvão, corpo neutro, calor em laranja */
+:root{--ic-line:#111111;--ic-body:#DEDAD3}
+.i--heat,.ic-heat .i{--ic-body:#FF5A1F;--ic-line:#111111}
+.i--mid{--ic-body:#FFB547}.i--low{--ic-body:#FFD9A8}.i--ind{--ic-body:#DEDAD3}
+.hero .i,.btn-p .i{--ic-line:currentColor;--ic-body:rgba(255,255,255,.22)}
+.rc-ico,.anm-ico,.cat-ico{width:22px;height:22px;flex:none;--ic-line:#111111;--ic-body:#DEDAD3}
+.ic-lead{display:inline-flex;align-items:center;gap:6px}
+.ic-lead .i{width:18px;height:18px}
+.flag{width:20px;height:14px;border-radius:2px;flex:none;vertical-align:-2px}
+.anm-dt{display:flex;align-items:center;gap:6px}.anm-dt .anm-ico{width:18px;height:18px}
+.ccard__k .i{width:14px;height:14px}.label.ic-lead .i{width:14px;height:14px}
+.chip .i{--ic-body:#E2DED7}.chip.on .i{--ic-line:currentColor;--ic-body:rgba(255,255,255,.25)}
+.grid2>li,.rail>li{content-visibility:auto;contain-intrinsic-size:auto 160px auto 220px}.list>li{content-visibility:auto;contain-intrinsic-size:auto 72px}
