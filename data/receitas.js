@@ -211,5 +211,43 @@
     'legumes-brasa': ['abobrinha', 'pimentao', 'cebola', 'berinjela'],
     'abacaxi-canela': ['abacaxi']
   };
-  (window.RECEITAS || []).forEach(function (r) { r.brasa = BRASA[r.id] || []; });
+  /* foto: nome-base em assets/receitas/<foto>.jpg (prato) e <foto>-ingredientes.jpg (docs/muse-receitas.md) */
+  var FOTO = { 'farofa-banana': 'farofa-banana-terra', 'farofa-bacon': 'farofa-bacon', 'farofa-linguica': 'farofa-linguica', vinagrete: 'vinagrete-brasa',
+    'molho-campanha': 'molho-campanha', chimichurri: 'chimichurri', 'salsa-criolla': 'salsa-criolla', 'pao-alho': 'pao-de-alho', 'abacaxi-canela': 'abacaxi-canela',
+    provoleta: 'provoleta', 'queijo-coalho-melaco': 'queijo-coalho-melado', 'legumes-brasa': 'legumes-brasa', 'mandioca-cozida-frita': 'mandioca-manteiga',
+    'maionese-batata': 'maionese-batata', 'maionese-verde': 'maionese-verde', 'arroz-carreteiro': 'arroz-carreteiro', 'barbecue-caseiro': 'molho-barbecue' };
+  BRASA['legumes-brasa'] = ['abobrinha', 'pimentao', 'cebola', 'berinjela', 'cogumelo'];
+  BRASA.vinagrete = ['tomate', 'cebola', 'pimentao'];
+  function i(q, un, item) { return { q: q, un: un, item: item }; }
+  var G = 'g', ML = 'ml', CS = 'colher (sopa)', U = 'unid.', AG = 'a gosto';
+  function n(id, nome, cat, resumo, rende, tempo, brasa, ing, passos, dica, combina) {
+    return { id: id, foto: id, nome: nome, categoria: cat, resumo: resumo, rende: rende, tempo: tempo, dificuldade: 1, combinaCom: combina || [], ingredientes: ing, passos: passos, dica: dica, tags: brasa.length ? ['brasa'] : [], brasa: brasa };
+  }
+  window.RECEITAS.push(
+    n('alho-confitado-brasa', 'Alho assado na brasa com azeite', 'acompanhamento', 'Cabeças de alho macias e doces, para espalhar no pão ou na carne.', 6, 35, ['alho-azeite'],
+      [i(3, U, 'cabeças de alho'), i(4, CS, 'azeite'), i(2, U, 'ramos de alecrim'), i(null, AG, 'sal grosso')],
+      ['Corte a tampa das cabeças de alho.', 'Regue com azeite, sal e alecrim e feche no papel-alumínio.', 'Deixe no canto da brasa fraca 30-35 min.', 'Sirva quando os dentes amassarem no garfo.'], 'Entra junto com as carnes lentas e espera sem pressa.', ['picanha', 'fraldinha']),
+    n('banana-brasa-doce', 'Banana na brasa com doce de leite', 'acompanhamento', 'Banana com casca até ficar preta, aberta com doce de leite e canela.', 6, 20, ['banana-da-terra'],
+      [i(3, U, 'bananas-da-terra com casca'), i(150, G, 'doce de leite'), i(null, AG, 'canela'), i(40, G, 'castanha picada')],
+      ['Leve as bananas com casca à grelha, brasa média.', 'Vire até a casca escurecer por inteiro, 15-20 min.', 'Abra no comprido e recheie com doce de leite.', 'Finalize com canela e castanha.'], 'Sobremesa que aproveita a brasa do fim.'),
+    n('romeu-julieta-bacon', 'Espetinho romeu e julieta com bacon', 'acompanhamento', 'Queijo coalho e goiabada enrolados no bacon, no espeto.', 6, 15, ['espetinho-romeu-julieta-bacon'],
+      [i(300, G, 'queijo coalho em cubos'), i(200, G, 'goiabada em cubos'), i(200, G, 'bacon fatiado'), i(6, U, 'espetos')],
+      ['Monte cubos de queijo e goiabada alternados.', 'Enrole cada par numa fatia de bacon e espete.', 'Leve à brasa média, virando, até o bacon estalar.'], 'Goiabada firme não derrete antes do bacon ficar pronto.'),
+    n('milho-manteiga', 'Milho na brasa com manteiga temperada', 'acompanhamento', 'Espigas tostadas com manteiga de páprica e limão.', 6, 25, ['milho'],
+      [i(6, U, 'espigas de milho'), i(80, G, 'manteiga'), i(1, CS, 'páprica defumada'), i(1, U, 'limão'), i(null, AG, 'sal')],
+      ['Cozinhe as espigas 10 min (opcional, encurta a brasa).', 'Misture manteiga, páprica, raspas de limão e sal.', 'Toste o milho na grelha girando.', 'Pincele a manteiga ainda quente.'], 'Cozido antes, só precisa de 8 min de brasa.'),
+    n('batata-brasa', 'Batata na brasa com manteiga e ervas', 'acompanhamento', 'Batata no papel-alumínio, aberta com manteiga, alho e alecrim.', 6, 50, ['batata'],
+      [i(6, U, 'batatas médias'), i(60, G, 'manteiga'), i(2, U, 'dentes de alho picados'), i(2, U, 'ramos de alecrim'), i(null, AG, 'sal grosso')],
+      ['Embrulhe cada batata no papel-alumínio com sal grosso.', 'Coloque direto na brasa por 40-50 min.', 'Abra em cruz e recheie com manteiga, alho e alecrim.'], 'Pronta quando o palito entra sem esforço.'),
+    n('salada-grelhados', 'Salada com grelhados', 'acompanhamento', 'Folhas com tomate e cebola roxa tostados, queijo e limão.', 6, 20, ['tomate', 'cebola'],
+      [i(1, U, 'maço de folhas verdes'), i(3, U, 'tomates'), i(1, U, 'cebola roxa'), i(150, G, 'queijo em lascas'), i(3, CS, 'azeite'), i(1, U, 'limão'), i(null, AG, 'sal')],
+      ['Grelhe tomates em metades e cebola em rodelas grossas.', 'Corte em pedaços e junte às folhas.', 'Tempere com azeite, limão e sal; finalize com queijo.'], 'Monte só na hora de servir para as folhas não murcharem.'),
+    n('manteiga-ervas', 'Manteiga de ervas para finalizar', 'tempero', 'Manteiga com alecrim, tomilho e alho para pôr sobre a carne fatiada.', 8, 10, [],
+      [i(150, G, 'manteiga em temperatura ambiente'), i(1, CS, 'alecrim picado'), i(1, CS, 'tomilho'), i(1, U, 'dente de alho ralado'), i(null, AG, 'sal em flocos')],
+      ['Misture todos os ingredientes.', 'Enrole em filme como um cilindro e gele 1 h.', 'Fatie rodelas sobre a carne recém-cortada.'], 'Dura uma semana na geladeira.', ['ancho', 'picanha', 'file-mignon']),
+    n('caipirinha-abacaxi', 'Caipirinha de abacaxi tostado', 'bebida', 'Abacaxi grelhado amassado com limão, hortelã e gelo.', 6, 15, ['abacaxi'],
+      [i(0.5, U, 'abacaxi em fatias grossas'), i(3, U, 'limões'), i(6, CS, 'açúcar'), i(1, U, 'maço de hortelã'), i(null, AG, 'gelo'), i(null, AG, 'cachaça (opcional)')],
+      ['Toste as fatias de abacaxi na brasa forte.', 'Corte em cubos e amasse com limão, açúcar e hortelã.', 'Complete com gelo e, se quiser, cachaça.'], 'Versão sem cachaça agrada as crianças.')
+  );
+  (window.RECEITAS || []).forEach(function (r) { if (!r.brasa) r.brasa = BRASA[r.id] || []; if (!r.foto && FOTO[r.id]) r.foto = FOTO[r.id]; });
 })();

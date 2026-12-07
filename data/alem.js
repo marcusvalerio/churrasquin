@@ -13,7 +13,7 @@
   function a(id, nome, cat, o) { o = o || {}; o.id = id; o.nome = nome; o.cat = cat; return o; }
   window.ALEM = [
     a('pao-de-alho', 'Pão de alho', 'brasa', { tempo: 10, zona: 'Borda, brasa média; vire a cada 2 min', porPessoa: [1, 'unid.'], foto: 'pao-de-alho-pre-assado', match: ['pão francês', 'pão de alho'], dica: 'Embrulhe em papel-alumínio nos primeiros 5 min e abra para dourar.' }),
-    a('alho-azeite', 'Alho com azeite', 'brasa', { tempo: 30, zona: 'Canto, brasa fraca, em papel-alumínio', porPessoa: [0.25, 'cabeça'], match: ['cabeça de alho'], dica: 'Corte a tampa da cabeça, regue com azeite e sal grosso e feche no alumínio. Pronto quando os dentes amassam com o garfo.' }),
+    a('alho-azeite', 'Alho com azeite', 'brasa', { tempo: 30, zona: 'Canto, brasa fraca, em papel-alumínio', porPessoa: [0.25, 'cabeça'], match: ['cabeça de alho', 'cabeças de alho'], dica: 'Corte a tampa da cabeça, regue com azeite e sal grosso e feche no alumínio. Pronto quando os dentes amassam com o garfo.' }),
     a('abacaxi', 'Abacaxi', 'brasa', { tempo: 15, zona: 'Espeto, 1 palmo, brasa forte', porPessoa: [0.12, 'unid.'], match: ['abacaxi'], dica: 'Fatias grossas com canela e açúcar mascavo. Sai quando caramelizar nas pontas.' }),
     a('banana-da-terra', 'Banana-da-terra', 'brasa', { tempo: 15, zona: 'Grelha, brasa média, com casca', porPessoa: [0.5, 'unid.'], match: ['banana-da-terra', 'bananas-da-terra', 'banana'], dica: 'Com casca até ela ficar preta; abra e finalize com queijo ou canela.' }),
     a('cebola', 'Cebola', 'brasa', { tempo: 40, zona: 'Direto na brasa ou na borda, com casca', porPessoa: [0.3, 'unid.'], match: ['cebola'], dica: 'Inteira com casca no meio do carvão; a casca queima e o miolo fica doce.' }),
