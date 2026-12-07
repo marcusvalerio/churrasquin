@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>churrasquin · Quintal — página de decisão</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-16:64px;--s-24:96px;
+  --r-s:12px;--r-m:20px;--r-l:28px;--r-xl:36px;--r-pill:999px;
+  --font:'Geist',system-ui,sans-serif;
+  --brasa:cubic-bezier(.2,.8,.2,1);--fole:cubic-bezier(.65,0,.35,1);
+  --page:#F6F0E4;--ink:#1B1A17;--ink2:#5E5A50;--line:#E6DDCB;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 0}
+.wrap{max-width:1312px;margin:0 auto;padding:var(--s-16) var(--s-16) var(--s-24)}
+header.doc{display:grid;gap:var(--s-4);margin-bottom:var(--s-16);max-width:800px}
+.eyebrow{font:500 11px/16px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+h1{font:600 48px/52px var(--font);letter-spacing:-.02em}
+h2{font:600 32px/36px var(--font);letter-spacing:-.02em}
+h3{font:600 18px/24px var(--font)}
+p.lead{font:400 18px/28px var(--font);color:var(--ink2)}
+section{margin-top:var(--s-24)}
+.sec-h{display:grid;gap:var(--s-2);margin-bottom:var(--s-8);max-width:760px}
+.sec-h p{font:400 16px/24px var(--font);color:var(--ink2)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-6)}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--s-6);max-width:880px}
+.card{background:#FFFDF8;border:1px solid var(--line);border-radius:var(--r-l);padding:var(--s-6);display:grid;gap:var(--s-5);align-content:start}
+.card .tag{font:500 13px/16px var(--font);color:var(--ink2)}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--s-2)}
+.sw div{height:64px;border-radius:var(--r-s);border:1px solid rgba(0,0,0,.06);display:flex;align-items:flex-end;padding:var(--s-2);font:500 11px/16px var(--font)}
+table{width:100%;border-collapse:collapse;font:400 13px/16px var(--font)}
+td,th{padding:var(--s-2) 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font:500 11px/16px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ok{color:#2E6B3A;font-weight:600}.bad{color:#B3261E;font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-2px;margin-right:var(--s-2);border:1px solid rgba(0,0,0,.1)}
+code{font:500 12px/16px ui-monospace,monospace}
+
+/* ===== celular ===== */
+.phone{width:320px;height:660px;border-radius:44px;background:#141413;padding:8px;box-shadow:0 8px 16px rgba(40,30,10,.08),0 32px 64px rgba(40,30,10,.16);justify-self:center;position:relative}
+.screen{width:100%;height:100%;border-radius:36px;overflow:hidden;position:relative;background:var(--p-bg);color:var(--p-ink)}
+.screen .notch{position:absolute;top:8px;left:50%;width:96px;height:28px;margin-left:-48px;border-radius:20px;background:#141413;z-index:9}
+.home{position:absolute;inset:0;overflow:hidden;font-family:var(--font)}
+.top{position:relative;height:300px;overflow:hidden;background:var(--p-bg)}
+.top canvas,.top .layer{position:absolute;inset:0;width:100%;height:100%}
+.top .txt{position:absolute;left:var(--s-5);right:var(--s-5);top:64px;display:grid;gap:var(--s-1);z-index:3}
+.top .date{font:500 13px/16px var(--font);color:var(--p-ink2)}
+.top .hi{font:600 28px/32px var(--font);letter-spacing:-.02em;color:var(--p-ink)}
+.banner{position:absolute;left:var(--s-4);right:var(--s-4);bottom:var(--s-4);z-index:4;display:flex;align-items:center;gap:var(--s-3);padding:var(--s-3) var(--s-4) var(--s-3) var(--s-3);border-radius:var(--r-m);background:var(--p-surface);box-shadow:0 2px 4px rgba(40,30,10,.04),0 12px 32px rgba(40,30,10,.10);font:500 14px/20px var(--font);color:var(--p-ink)}
+.banner .ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--p-accent-soft);display:grid;place-items:center}
+.banner .ic svg{width:20px;height:20px}
+.banner .chev{margin-left:auto;flex:none;opacity:.5}
+.body{padding:var(--s-5) var(--s-4);display:grid;gap:var(--s-3)}
+.body .lbl{font:600 16px/24px var(--font);padding:0 var(--s-1);display:flex;justify-content:space-between;align-items:baseline}
+.body .lbl a{font:500 13px/16px var(--font);color:var(--p-leaf-ink);text-decoration:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3)}
+.mini{background:var(--p-surface);border-radius:var(--r-m);padding:var(--s-3);display:grid;gap:var(--s-2);box-shadow:0 1px 2px rgba(40,30,10,.04),0 2px 8px rgba(40,30,10,.04)}
+.mini .ph{height:64px;border-radius:var(--r-s);background:var(--p-leaf-soft);overflow:hidden;position:relative}
+.mini .t{font:500 13px/16px var(--font)}
+.mini .s{font:500 11px/16px var(--font);color:var(--p-ink2)}
+.chip{display:inline-flex;align-self:start;justify-self:start;padding:0 var(--s-2);height:20px;align-items:center;border-radius:var(--r-pill);font:500 11px/16px var(--font);background:var(--p-leaf-soft);color:var(--p-leaf-ink)}
+.chip.hot{background:var(--p-accent-soft);color:var(--p-accent-ink)}
+.cta{height:48px;border-radius:var(--r-pill);background:var(--p-btn);color:var(--p-btn-ink);display:grid;place-items:center;font:600 15px/20px var(--font)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:72px;background:var(--p-surface);border-top:1px solid var(--p-line);display:grid;grid-template-columns:repeat(4,1fr);padding:var(--s-2) var(--s-3) var(--s-5)}
+.tabbar span{display:grid;justify-items:center;gap:var(--s-1);font:500 11px/16px var(--font);color:var(--p-ink2)}
+.tabbar span i{width:20px;height:20px;border-radius:6px;border:1.5px solid currentColor}
+.tabbar span.on{color:var(--p-ink)}
+.tabbar span.on i{background:var(--p-ink)}
+
+/* topo (b) foto */
+.top-b .layer.img{background:url(a/quintal.jpg) 58% 30%/cover;transform-origin:60% 40%;will-change:transform}
+.top-b .layer.grad{background:linear-gradient(180deg,rgba(var(--p-bg-rgb),.96) 0%,rgba(var(--p-bg-rgb),.80) 34%,rgba(var(--p-bg-rgb),.10) 62%,rgba(var(--p-bg-rgb),0) 72%,rgba(var(--p-bg-rgb),.55) 100%)}
+.top-b .layer.warm{background:radial-gradient(120% 80% at 90% 0%,rgba(255,196,110,.35),transparent 60%);mix-blend-mode:soft-light}
+@keyframes kb{0%{transform:scale(1.06) translate3d(0,0,0)}100%{transform:scale(1.16) translate3d(-3%,-2%,0)}}
+.top-b.run .layer.img{animation:kb 18s var(--fole) infinite alternate}
+.paused .layer, .paused *{animation-play-state:paused!important}
+
+/* topo (c) svg camadas */
+.top-c>svg{position:absolute;inset:0;width:100%;height:100%}
+.top-c .lay{will-change:transform}
+
+.tops .cap,.opens .cap{display:grid;gap:var(--s-1)}
+.cap p{font:400 14px/20px var(--font);color:var(--ink2)}
+.btn{justify-self:center;height:40px;padding:0 var(--s-5);border-radius:var(--r-pill);background:#111;color:#F6F0E4;border:0;font:600 14px/20px var(--font);cursor:pointer}
+.btn:focus-visible{outline:2px solid #C4501A;outline-offset:2px}
+
+/* aberturas */
+.intro{position:absolute;inset:0;z-index:8;pointer-events:none}
+.rec{background:#111;color:#F6F0E4;border-radius:var(--r-xl);padding:var(--s-12);display:grid;gap:var(--s-4)}
+.rec h2{color:#F6F0E4}
+.rec ol{display:grid;gap:var(--s-3);padding-left:var(--s-6);font:400 18px/28px var(--font);color:#E8DFCC;max-width:960px}
+.rec b{color:#fff;font-weight:600}
+footer{margin-top:var(--s-16);font:400 13px/20px var(--font);color:var(--ink2)}
+footer a{color:inherit}
+@media (max-width:1100px){.grid3{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}.wrap{padding:var(--s-10) var(--s-5) var(--s-16)}h1{font-size:36px;line-height:40px}}
+@media (max-width:360px){.phone{width:300px;height:620px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="doc">
+  <span class="eyebrow">churrasquin · banca sênior · virada de marca</span>
+  <h1>Quintal: sábado à tarde, luz dourada</h1>
+  <p class="lead">Saímos do escuro com fogo. A cena agora é o quintal de dia: folhagem, amigos e a brasa como acento. Grade 4pt, Geist, cards brancos arredondados e ação em carvão continuam iguais.</p>
+</header>
+
+<section id="paletas">
+  <div class="sec-h"><span class="eyebrow">1 · Paletas</span><h2>Três paletas quintal</h2><p>Contraste calculado na página pela fórmula WCAG 2.x (luminância relativa). AA: 4,5 para texto normal, 3 para texto grande e ícones.</p></div>
+  <div class="grid3" id="pals"></div>
+</section>
+
+<section id="topos" class="tops">
+  <div class="sec-h"><span class="eyebrow">2 · Topo da Início</span><h2>Três topos claros e vivos</h2><p>Animação leve: canvas em meia resolução ou só transform. Pausa fora da tela (IntersectionObserver) e fica estática com prefers-reduced-motion. Paleta A aplicada.</p></div>
+  <div class="grid3" id="tops"></div>
+</section>
+
+<section id="aberturas" class="opens">
+  <div class="sec-h"><span class="eyebrow">3 · Abertura</span><h2>Duas aberturas de dia</h2><p>Até 2,4 s, terminando exatamente no topo da Início.</p></div>
+  <div class="grid2" id="opens"></div>
+</section>
+
+<section id="rec">
+  <div class="rec">
+    <span class="eyebrow" style="color:#B9AE97">4 · Recomendação da banca</span>
+    <h2>Paleta A “Sombra de mangueira” + Topo (a) + Abertura 1</h2>
+    <ol>
+      <li><b>Paleta A</b> passa AA em todos os pares de texto, mantém o carvão #111 como ação e usa o verde só como apoio, então a brasa continua sendo o único ponto quente da tela.</li>
+      <li><b>Topo (a)</b> conta “sábado à tarde” sem foto de pessoas que envelhece, pesa 0 KB de imagem e a sombra de folhas dá vida contínua sem competir com o banner.</li>
+      <li><b>Abertura 1</b> (sol abre a cena, fumaça escreve o nome) liga marca e topo num só gesto de 2,4 s; a foto (b) fica para Lembranças e marketing.</li>
+    </ol>
+  </div>
+</section>
+<footer>Foto do topo (b): <a href="https://unsplash.com/photos/UX_SMoJhekc">Stefan Vibes / Unsplash</a> (Licença Unsplash). Ilustrações e animações desenhadas em código nesta página.</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- paletas ---------- */
+var PALS = [
+ {id:'A',nome:'Sombra de mangueira',desc:'Areia quente, verde-folha profundo, brasa queimada.',
+  c:{bg:'#F5EEDF',surface:'#FFFDF8',ink:'#1B1A17',ink2:'#5E5A50',leaf:'#3F6B45',leafSoft:'#E3EAD9',leafInk:'#2F5435',accent:'#D4561C',accentSoft:'#FBE3D3',accentInk:'#9E3A0E',btn:'#111111',btnInk:'#F5EEDF',line:'#EAE1CF'}},
+ {id:'B',nome:'Sálvia e palha',desc:'Creme claro, sálvia acinzentada, laranja-tijolo.',
+  c:{bg:'#F7F2E7',surface:'#FFFFFF',ink:'#191A16',ink2:'#5B5D52',leaf:'#6F8A64',leafSoft:'#E6ECDD',leafInk:'#45603D',accent:'#E0662A',accentSoft:'#FCE6D6',accentInk:'#A3420F',btn:'#111111',btnInk:'#F7F2E7',line:'#ECE5D6'}},
+ {id:'C',nome:'Oliva no fim da tarde',desc:'Areia dourada, oliva quente, brasa âmbar.',
+  c:{bg:'#F2E8D4',surface:'#FFFCF5',ink:'#1E1B15',ink2:'#615949',leaf:'#5A6B2F',leafSoft:'#E7E6CC',leafInk:'#45521F',accent:'#C9541B',accentSoft:'#F8DFC9',accentInk:'#93390B',btn:'#111111',btnInk:'#F2E8D4',line:'#E6DAC1'}}
+];
+function lum(h){h=h.replace('#','');var r=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+window.__cr=cr;
+function rgb(h){h=h.replace('#','');return [0,2,4].map(function(i){return parseInt(h.substr(i,2),16)}).join(',')}
+function vars(c){return '--p-bg:'+c.bg+';--p-bg-rgb:'+rgb(c.bg)+';--p-surface:'+c.surface+';--p-ink:'+c.ink+';--p-ink2:'+c.ink2+';--p-leaf:'+c.leaf+';--p-leaf-soft:'+c.leafSoft+';--p-leaf-ink:'+c.leafInk+';--p-accent:'+c.accent+';--p-accent-soft:'+c.accentSoft+';--p-accent-ink:'+c.accentInk+';--p-btn:'+c.btn+';--p-btn-ink:'+c.btnInk+';--p-line:'+c.line}
+
+var ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>';
+var CHEV='<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+function hoje(){var d=new Date(2026,11,10);return d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,function(s){return s.toUpperCase()})}
+function homeHTML(topInner,topCls){
+ return '<div class="home"><div class="top '+(topCls||'')+'">'+(topInner||'')+
+  '<div class="txt"><span class="date">'+hoje()+'</span><span class="hi">Boa tarde, Rafa</span></div>'+
+  '<div class="banner"><span class="ic" style="color:var(--p-accent-ink)">'+ICO+'</span><span>Tá chegando o fim de semana. Planeje o churrasco</span>'+CHEV+'</div></div>'+
+  '<div class="body"><div class="lbl">Em alta <a href="#">Ver tudo</a></div><div class="row">'+
+  '<div class="mini"><div class="ph"></div><span class="chip hot">Na brasa</span><span class="t">Picanha</span><span class="s">400 g por 3 pessoas</span></div>'+
+  '<div class="mini"><div class="ph"></div><span class="chip">Da horta</span><span class="t">Vinagrete</span><span class="s">10 min</span></div></div>'+
+  '<div class="cta">Planejar churrasco</div></div>'+
+  '<div class="tabbar"><span class="on"><i></i>Início</span><span><i></i>Planejar</span><span><i></i>Cortes</span><span><i></i>Perfil</span></div></div>';
+}
+function phone(c,inner){return '<div class="phone"><div class="screen" style="'+vars(c)+'"><div class="notch"></div>'+inner+'</div></div>'}
+
+var pals=document.getElementById('pals'), h='';
+PALS.forEach(function(p,i){
+ var c=p.c;
+ var roles=[['bg','Fundo (areia)'],['surface','Card'],['leaf','Folha (apoio)'],['accent','Brasa (acento)'],['btn','Carvão (ação)']];
+ var pairs=[['Texto','ink','bg',4.5],['Texto secundário','ink2','bg',4.5],['Secundário no card','ink2','surface',4.5],['Link folha no card','leafInk','surface',4.5],['Chip folha','leafInk','leafSoft',4.5],['Chip brasa','accentInk','accentSoft',4.5],['Botão carvão','btnInk','btn',4.5],['Brasa como ícone','accent','surface',3],['Folha como ícone','leaf','bg',3]];
+ h+='<div class="card" data-pal="'+p.id+'"><div><span class="tag">Paleta '+p.id+'</span><h3>'+p.nome+'</h3><p class="cap" style="font:400 14px/20px var(--font);color:var(--ink2)">'+p.desc+'</p></div>';
+ h+='<div class="sw">'+roles.map(function(r){var v=c[r[0]];return '<div style="background:'+v+';color:'+(lum(v)>.3?'#1B1A17':'#fff')+'">'+v+'</div>'}).join('')+'</div>';
+ h+='<table><tr><th>Papel</th><th></th><th style="text-align:right">Hex</th></tr>'+roles.map(function(r){return '<tr><td>'+r[1]+'</td><td></td><td class="n"><code>'+c[r[0]]+'</code></td></tr>'}).join('')+
+   '<tr><td>Texto / secundário</td><td></td><td class="n"><code>'+c.ink+' / '+c.ink2+'</code></td></tr></table>';
+ h+='<table><tr><th>Par</th><th style="text-align:right">Razão</th><th style="text-align:right">Meta</th></tr>'+pairs.map(function(q){var r=cr(c[q[1]],c[q[2]]);return '<tr><td><span class="dot" style="background:'+c[q[2]]+';box-shadow:inset 0 0 0 3px '+c[q[1]]+'"></span>'+q[0]+'</td><td class="n '+(r>=q[3]?'ok':'bad')+'" data-cr="'+r.toFixed(2)+'" data-min="'+q[3]+'">'+r.toFixed(2).replace('.',',')+':1</td><td class="n">'+(q[3]===3?'3 ícone':'4,5 AA')+'</td></tr>'}).join('')+'</table>';
+ h+=phone(c,homeHTML('<canvas data-leaf="'+i+'"></canvas>','top-a'))+'</div>';
+});
+pals.innerHTML=h;
+
+/* ---------- topos ---------- */
+var A=PALS[0].c;
+var SVGC='<svg viewBox="0 0 304 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
+ '<defs><linearGradient id="skyc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7EEDC"/><stop offset=".55" stop-color="#F6E2BE"/><stop offset="1" stop-color="#F1D3A2"/></linearGradient>'+
+ '<radialGradient id="sunc" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF3D6"/><stop offset=".35" stop-color="#FFD79A" stop-opacity=".9"/><stop offset="1" stop-color="#F7C77E" stop-opacity="0"/></radialGradient></defs>'+
+ '<rect width="304" height="300" fill="url(#skyc)"/>'+
+ '<g class="lay" data-d="2"><circle cx="232" cy="176" r="88" fill="url(#sunc)"/><circle cx="232" cy="176" r="22" fill="#FBE3B4"/></g>'+
+ '<g class="lay" data-d="4"><path d="M-40 206 C 20 178 70 186 120 196 S 220 170 260 184 S 330 196 360 190 V300 H-40Z" fill="#C9C59A" opacity=".75"/></g>'+
+ '<g class="lay" data-d="7"><path d="M-40 226 C 30 204 90 214 150 222 S 250 202 360 214 V300 H-40Z" fill="#93A06E"/>'+
+   '<g fill="#7E8C5B"><ellipse cx="44" cy="212" rx="22" ry="16"/><ellipse cx="62" cy="206" rx="16" ry="14"/><rect x="51" y="214" width="3" height="14"/></g></g>'+
+ '<g class="lay" data-d="11"><path d="M-40 250 C 40 232 110 244 170 250 S 280 236 360 244 V300 H-40Z" fill="#5F7A4A"/></g>'+
+ '<g class="lay" data-d="16"><path d="M-40 276 C 60 262 140 272 210 276 S 300 268 360 272 V300 H-40Z" fill="#3F5E38"/></g>'+
+ '<g class="lay sway" data-d="20" style="transform-origin:300px 0">'+
+   (function(){var s='',k;for(k=0;k<11;k++){var a=-30+k*13,x=300-Math.cos(a*Math.PI/180)*(40+k*7),y=-6+k*11;s+='<path d="M300 -10 Q '+(x+20)+' '+(y-10)+' '+x+' '+y+'" stroke="#2F4A2C" stroke-width="1.5" fill="none" opacity=".55"/><path transform="translate('+x+' '+y+') rotate('+(a+150)+')" d="M0 0 C 8 -6 26 -6 34 0 C 26 6 8 6 0 0Z" fill="#2F4A2C" opacity="'+(.5+k*.03)+'"/>'}return s})()+
+ '</g></svg>';
+
+var tops=document.getElementById('tops');
+tops.innerHTML=[
+ ['a','Luz de fim de tarde','Céu creme dourado, sol baixo, sombra de folhas balançando com o vento e fumaça leve subindo da brasa. Canvas a 50%.','<canvas data-leaf="0"></canvas>','top-a'],
+ ['b','Foto real de quintal','Amigos na grelha à tarde. Ken Burns de 18 s (só transform) e degradê da areia para o texto e o banner.','<div class="layer img"></div><div class="layer warm"></div><div class="layer grad"></div>','top-b'],
+ ['c','Colinas em camadas','Cinco planos de colina com parallax lento, sol baixo e um ramo em silhueta que balança. SVG + transform.',SVGC,'top-c']
+].map(function(t){return '<div class="card"><div class="cap"><span class="tag">Topo ('+t[0]+')</span><h3>'+t[1]+'</h3><p>'+t[2]+'</p></div>'+phone(A,homeHTML(t[3],t[4]))+'</div>'}).join('');
+
+/* ---------- motor de cena (a): canvas baixa resolução ---------- */
+function mkLeaves(seed){var r=seed,L=[];function rnd(){r=(r*9301+49297)%233280;return r/233280}
+ for(var i=0;i<70;i++){L.push({x:rnd()*1.3-.15,y:rnd()*.55-.05,s:.04+rnd()*.06,a:rnd()*6.28,p:rnd()*6.28,d:.3+rnd()*.7})}return L}
+var LEAVES=mkLeaves(7);
+function sceneA(cv,pal){
+ var c=pal.c,ctx=cv.getContext('2d'),W,H,DPR=.5,smoke=[],t0=performance.now();
+ function size(){var b=cv.getBoundingClientRect();W=Math.max(2,Math.round(b.width*DPR));H=Math.max(2,Math.round(b.height*DPR));cv.width=W;cv.height=H}
+ size();
+ for(var i=0;i<14;i++)smoke.push({k:i/14});
+ function draw(now){
+  var t=(now-t0)/1000;
+  var g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,c.bg);g.addColorStop(.6,mix(c.bg,'#F6D9A6',.45));g.addColorStop(1,mix(c.bg,'#F2C98A',.55));
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  var sx=W*.82,sy=H*.30,rg=ctx.createRadialGradient(sx,sy,0,sx,sy,W*.7);rg.addColorStop(0,'rgba(255,236,190,.95)');rg.addColorStop(.25,'rgba(255,214,150,.45)');rg.addColorStop(1,'rgba(255,214,150,0)');
+  ctx.fillStyle=rg;ctx.fillRect(0,0,W,H);
+  // grama/chão
+  ctx.fillStyle=hexa(c.leaf,.16);ctx.beginPath();ctx.moveTo(0,H*.82);ctx.bezierCurveTo(W*.3,H*.76,W*.7,H*.8,W,H*.74);ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+  // sombra de folhas (desfocada, multiplicada)
+  ctx.save();ctx.filter='blur('+(2.5)+'px)';ctx.fillStyle=hexa(c.leafInk,.16);
+  var wind=Math.sin(t*.7)*.6+Math.sin(t*1.9)*.25;
+  for(var i=0;i<LEAVES.length;i++){var l=LEAVES[i],sw=wind*l.d*.03+Math.sin(t*1.3+l.p)*.006;
+   var x=(l.x+sw)*W,y=(l.y+sw*.4)*H,s=l.s*W;
+   ctx.save();ctx.translate(x,y);ctx.rotate(l.a+wind*.15*l.d);ctx.beginPath();ctx.ellipse(0,0,s,s*.42,0,0,6.283);ctx.fill();ctx.restore()}
+  ctx.restore();
+  // fumaça leve
+  var bx=W*.12,by=H*.78;
+  ctx.save();ctx.filter='blur(3px)';
+  for(var j=0;j<smoke.length;j++){var k=(smoke[j].k+t*.06)%1,yy=by-k*H*.75,xx=bx+Math.sin(k*5+t*.6)*W*.04+k*W*.10,rr=W*(.015+k*.06);
+   ctx.fillStyle='rgba(255,255,255,'+(.30*Math.sin(k*Math.PI)).toFixed(3)+')';ctx.beginPath();ctx.arc(xx,yy,rr,0,6.283);ctx.fill()}
+  ctx.restore();
+  // brasa (acento)
+  var gl=ctx.createRadialGradient(bx,by+2,0,bx,by+2,W*.06);gl.addColorStop(0,hexa(c.accent,.55+.15*Math.sin(t*3)));gl.addColorStop(1,hexa(c.accent,0));ctx.fillStyle=gl;ctx.fillRect(bx-W*.08,by-W*.06,W*.16,W*.12);
+ }
+ return {draw:draw,size:size};
+}
+function hexa(h,a){return 'rgba('+rgb(h)+','+a+')'}
+function mix(a,b,k){var x=rgb(a).split(',').map(Number),y=rgb(b).split(',').map(Number);return 'rgb('+x.map(function(v,i){return Math.round(v+(y[i]-v)*k)}).join(',')+')'}
+
+/* ---------- registro de animações, pausa fora da tela ---------- */
+var live=[];
+function register(el,step){var o={el:el,step:step,vis:false};live.push(o);io.observe(el);if(RM)step(performance.now()+0);return o}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){live.forEach(function(o){if(o.el===e.target){o.vis=e.isIntersecting;var top=o.el.closest('.top');if(top){top.classList.toggle('paused',!e.isIntersecting||RM);top.classList.toggle('run',!RM)}}})})},{rootMargin:'64px'});
+function loop(now){for(var i=0;i<live.length;i++){var o=live[i];if(o.vis&&!RM)o.step(now)}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+function bindTop(top){
+ if(top.__b)return;top.__b=1;
+ var pal=PALS[+(top.querySelector('canvas')||{dataset:{}}).dataset.leaf||0]||PALS[0];
+ if(top.classList.contains('top-a')){var cv=top.querySelector('canvas');var sc=sceneA(cv,pal);sc.draw(performance.now()+4000);register(top,sc.draw)}
+ else if(top.classList.contains('top-b')){register(top,function(){})}
+ else if(top.classList.contains('top-c')){var lays=[].slice.call(top.querySelectorAll('.lay'));var t0=performance.now();
+  register(top,function(now){var t=(now-t0)/1000;lays.forEach(function(g){var d=+g.dataset.d;if(g.classList.contains('sway')){g.style.transform='rotate('+(Math.sin(t*.9)*2.2+Math.sin(t*2.3)*.6).toFixed(3)+'deg)'}else{g.style.transform='translate3d('+(Math.sin(t*.25)*d*.5).toFixed(2)+'px,'+(Math.sin(t*.18)*d*.12).toFixed(2)+'px,0)'}})})}
+}
+document.querySelectorAll('.top').forEach(bindTop);
+
+/* ---------- aberturas ---------- */
+var opens=document.getElementById('opens');
+opens.innerHTML=[
+ ['1','O sol abre a cena','O céu clareia da aurora para a areia, o sol sobe, a fumaça desenha “churrasquin” e assenta no topo (a). 2,4 s.'],
+ ['2','Folhas se abrem','Duas folhagens em silhueta afastam com a curva fole, revelando o quintal da foto (b). 2,2 s.']
+].map(function(o,i){return '<div class="card"><div class="cap"><span class="tag">Abertura '+o[0]+'</span><h3>'+o[1]+'</h3><p>'+o[2]+'</p></div><div id="op'+i+'">'+phone(A,homeHTML(i?'<div class="layer img"></div><div class="layer warm"></div><div class="layer grad"></div>':'<canvas data-leaf="0"></canvas>',i?'top-b':'top-a')+'<div class="intro"></div>')+'</div><button class="btn" data-rep="'+i+'">Repetir</button></div>'}).join('');
+opens.querySelectorAll('.top').forEach(bindTop);
+
+function leafSVG(flip){var s='<svg viewBox="0 0 200 640" preserveAspectRatio="none" style="position:absolute;top:0;'+(flip?'right':'left')+':0;width:62%;height:100%;'+(flip?'transform:scaleX(-1)':'')+'"><rect width="40" height="640" fill="#2F5435"/>';
+ var cols=['#2F5435','#3F6B45','#4C7A4F','#355E3B'];
+ for(var k=0;k<14;k++){var y=k*48-10,len=120+((k*37)%60),a=-20+((k*23)%40);s+='<path transform="translate(20 '+y+') rotate('+a+')" d="M0 0 C 30 -34 '+(len-30)+' -30 '+len+' 0 C '+(len-30)+' 30 30 34 0 0Z" fill="'+cols[k%4]+'"/><path transform="translate(20 '+y+') rotate('+a+')" d="M4 0 L '+(len-8)+' 0" stroke="rgba(255,255,255,.18)" stroke-width="1.5"/>'}
+ return s+'</svg>'}
+
+function play(i){
+ var box=document.getElementById('op'+i),intro=box.querySelector('.intro'),home=box.querySelector('.home');
+ intro.innerHTML='';intro.getAnimations&&intro.getAnimations({subtree:true}).forEach(function(a){a.cancel()});
+ var T=RM?1:1;
+ if(i===0){
+  intro.innerHTML='<div class="sky" style="position:absolute;inset:0;background:linear-gradient(180deg,#E8DCC8,#D9B98E)"></div>'+
+   '<div class="sun" style="position:absolute;left:50%;top:60%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:radial-gradient(circle,#FFF1CF 0,#FFD596 22%,rgba(255,200,120,.35) 45%,rgba(255,200,120,0) 70%)"></div>'+
+   '<svg viewBox="0 0 304 120" style="position:absolute;left:0;right:0;top:38%;width:100%"><text x="152" y="70" text-anchor="middle" font-family="Geist" font-weight="600" font-size="40" letter-spacing="-1" fill="none" stroke="#5E5A50" stroke-width="1.2" stroke-dasharray="600" stroke-dashoffset="600" class="word">churrasquin</text></svg>';
+  var sky=intro.querySelector('.sky'),sun=intro.querySelector('.sun'),w=intro.querySelector('.word');
+  if(RM){intro.innerHTML='';return}
+  home.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:2400,easing:'linear'});
+  sky.animate([{opacity:1,filter:'brightness(1)'},{opacity:1,background:'linear-gradient(180deg,#F5EEDF,#F2C98A)',offset:.45},{opacity:1,offset:.75},{opacity:0}],{duration:2400,fill:'forwards',easing:'cubic-bezier(.65,0,.35,1)'});
+  sun.animate([{transform:'translate3d(0,120px,0) scale(.6)',opacity:0},{transform:'translate3d(0,0,0) scale(1)',opacity:1,offset:.45},{transform:'translate3d(90px,-80px,0) scale(1.6)',opacity:.9,offset:.8},{transform:'translate3d(100px,-90px,0) scale(1.8)',opacity:0}],{duration:2400,fill:'forwards',easing:'cubic-bezier(.2,.8,.2,1)'});
+  w.animate([{strokeDashoffset:600,fill:'rgba(27,26,23,0)',stroke:"#5E5A50",opacity:1},{strokeDashoffset:600,offset:.2},{strokeDashoffset:0,fill:'rgba(27,26,23,0)',stroke:'#5E5A50',offset:.6},{strokeDashoffset:0,fill:'rgba(27,26,23,1)',stroke:'rgba(0,0,0,0)',offset:.75,opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-24px)'}],{duration:2400,fill:'forwards',easing:'cubic-bezier(.65,0,.35,1)'});
+ } else {
+  intro.innerHTML=leafSVG(0)+leafSVG(1);
+  if(RM){intro.innerHTML='';return}
+  var Ls=intro.querySelectorAll('svg');
+  home.animate([{transform:'scale(1.08)',filter:'brightness(.85)'},{transform:'scale(1.08)',offset:.25},{transform:'scale(1)',filter:'brightness(1)'}],{duration:2200,easing:'cubic-bezier(.2,.8,.2,1)'});
+  Ls[0].animate([{transform:'translateX(0) rotate(0)'},{transform:'translateX(4%) rotate(1deg)',offset:.2},{transform:'translateX(-105%) rotate(-6deg)'}],{duration:2200,fill:'forwards',easing:'cubic-bezier(.65,0,.35,1)'});
+  Ls[1].animate([{transform:'scaleX(-1) translateX(0) rotate(0)'},{transform:'scaleX(-1) translateX(4%) rotate(1deg)',offset:.2},{transform:'scaleX(-1) translateX(-105%) rotate(-6deg)'}],{duration:2200,fill:'forwards',easing:'cubic-bezier(.65,0,.35,1)'});
+ }
+}
+opens.addEventListener('click',function(e){var b=e.target.closest('[data-rep]');if(b)play(+b.dataset.rep)});
+var played={};var io2=new IntersectionObserver(function(es){es.forEach(function(e){var i=e.target.id.slice(2);if(e.isIntersecting&&!played[i]){played[i]=1;play(+i)}})},{threshold:.5});
+io2.observe(document.getElementById('op0'));io2.observe(document.getElementById('op1'));
+window.__play=play;
+addEventListener('resize',function(){document.querySelectorAll('.top-a canvas').forEach(function(){})});
+})();
+</script>
+</body>
+</html>
