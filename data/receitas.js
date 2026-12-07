@@ -194,3 +194,22 @@
     });
   };
 })();
+
+/* brasa: ids de data/alem.js que vão pra brasa como parte da receita. Ao escolher a receita no plano,
+ * esses itens entram na linha do tempo da brasa e na tela Na brasa. */
+(function () {
+  var BRASA = {
+    'farofa-banana': ['banana-da-terra'],
+    'farofa-cebola-caramelizada': ['cebola'],
+    'vinagrete': ['tomate', 'cebola'],
+    'molho-campanha': ['tomate', 'cebola', 'pimentao'],
+    'salsa-criolla': ['cebola', 'pimentao'],
+    'pao-alho': ['pao-de-alho'],
+    'mandioca-cozida-frita': ['mandioca'],
+    'queijo-coalho-melaco': ['espetinho-queijo-coalho'],
+    'provoleta': ['provoleta'],
+    'legumes-brasa': ['abobrinha', 'pimentao', 'cebola', 'berinjela'],
+    'abacaxi-canela': ['abacaxi']
+  };
+  (window.RECEITAS || []).forEach(function (r) { r.brasa = BRASA[r.id] || []; });
+})();
