@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>churrasquin · Quintal 2: Sálvia na brasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font:'Geist',system-ui,sans-serif;
+  /* Paleta B ajustada: Sálvia na brasa */
+  --bg:#F6F1E3; --surface:#FFFFFF; --ink:#12140E; --ink2:#454A3E;
+  --leaf:#3D7A35; --leaf-ink:#24521F; --leaf-deep:#163A13; --leaf-soft:#DCEBD0;
+  --brasa:#F2551B; --brasa-ink:#B03A0A; --brasa-soft:#FFE1CF; --sol:#FFC629;
+  --line:#E4DCC8;
+  --punch:cubic-bezier(.2,1.4,.4,1); --snap:cubic-bezier(.3,0,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:56px 32px 40px}
+.eyebrow{font:700 12px/16px var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--brasa-ink)}
+h1{font:800 56px/58px var(--font);letter-spacing:-.035em;margin:10px 0 14px;max-width:900px}
+h2{font:700 34px/38px var(--font);letter-spacing:-.025em;margin:6px 0 10px}
+h3{font:700 18px/24px var(--font)}
+p.lead{font:500 18px/27px var(--font);color:var(--ink2);max-width:720px}
+section{padding:56px 0;border-top:2px solid var(--ink)}
+section:first-of-type{border-top:0}
+.num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--ink);color:var(--bg);font:700 15px var(--font);margin-right:10px;vertical-align:4px}
+
+/* paleta */
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-top:24px}
+.sw div{border-radius:14px;overflow:hidden;border:1.5px solid var(--ink)}
+.sw b{display:block;height:84px}
+.sw span{display:block;padding:10px 12px;font:600 13px/18px var(--font);background:#fff}
+.sw small{display:block;font:500 12px/16px var(--font);color:var(--ink2)}
+table.aa{margin-top:24px;border-collapse:collapse;width:100%;font:500 14px/20px var(--font)}
+table.aa td,table.aa th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+table.aa th{font-weight:700}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-weight:700;font-size:13px}
+.ok{background:var(--leaf-soft);color:var(--leaf-ink)}
+.lg{background:#FFF1C2;color:#6B4E00}
+.sample{display:inline-block;padding:4px 10px;border-radius:6px;font-weight:700}
+
+/* grid de telefones */
+.phones{display:flex;gap:20px;flex-wrap:wrap;margin-top:28px;align-items:flex-start}
+.ph-col{width:390px;max-width:100%}
+.ph-col h3{margin-bottom:4px}
+.ph-col p{font:500 14px/20px var(--font);color:var(--ink2);margin-bottom:12px;min-height:40px}
+.phone{position:relative;width:390px;max-width:100%;border-radius:36px;overflow:hidden;background:var(--bg);border:2px solid var(--ink);box-shadow:0 14px 0 -6px rgba(18,20,14,.12)}
+.phone.short{height:360px}
+.btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button.b{font:700 14px var(--font);padding:10px 14px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;transition:transform .12s var(--snap)}
+button.b:active{transform:scale(.96)}
+button.b.dark{background:var(--ink);color:var(--bg)}
+button.b:focus-visible{outline:3px solid var(--brasa);outline-offset:2px}
+
+/* ---------- TOPOS ---------- */
+.top{position:relative;overflow:hidden}
+.status{display:flex;justify-content:space-between;padding:14px 26px 0;font:700 14px var(--font);position:relative;z-index:3}
+/* T1 foto de ação */
+.t1{height:360px;background:var(--leaf-deep);color:#fff}
+.t1 .img{position:absolute;inset:0;background:url(a/pinca.jpg) center 42%/cover;clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+.t1 .grad{position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,58,19,.0) 0%,rgba(22,58,19,.0) 30%,rgba(22,58,19,.92) 78%);clip-path:polygon(0 0,100% 0,100% 78%,0 100%)}
+.t1 .cut{position:absolute;left:0;right:0;bottom:0;height:90px;background:var(--brasa);clip-path:polygon(0 100%,100% 70%,100% 78%,0 100%)}
+.t1 .tx{position:absolute;left:22px;right:22px;bottom:70px;z-index:2}
+.tag{display:inline-block;font:800 12px/16px var(--font);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:8px;background:var(--sol);color:var(--ink)}
+.t1 h4,.t2 h4,.t3 h4{font:800 34px/36px var(--font);letter-spacing:-.03em;margin-top:10px}
+/* T2 bloco gráfico */
+.t2{height:360px;background:var(--leaf);color:#fff}
+.t2 .tx{position:absolute;left:22px;top:66px;right:22px;z-index:2}
+.t2 .big{font:800 76px/70px var(--font);letter-spacing:-.05em;display:block}
+.t2 .big em{font-style:normal;color:var(--sol)}
+.t2 .sub{font:600 17px/22px var(--font);margin-top:12px;display:block;max-width:200px}
+.t2 .flame{position:absolute;right:-6px;bottom:-4px;width:170px;height:230px;z-index:1}
+.t2 .bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--brasa)}
+/* T3 grelha */
+.t3{height:360px;background:var(--ink);color:#fff}
+.t3 canvas{position:absolute;left:0;right:0;bottom:0;width:100%;height:170px}
+.t3 .tx{position:absolute;left:22px;right:22px;top:58px;z-index:2}
+.t3 .live{display:inline-flex;align-items:center;gap:8px;font:700 13px var(--font);color:var(--sol)}
+.t3 .live i{width:9px;height:9px;border-radius:50%;background:var(--brasa);box-shadow:0 0 0 0 rgba(242,85,27,.7)}
+
+/* entrada com punch (dispara quando visível) */
+.pu{opacity:0;transform:translateY(22px) scale(.96)}
+.in .pu{animation:pu .42s var(--punch) forwards}
+.in .pu.d1{animation-delay:.06s}.in .pu.d2{animation-delay:.12s}.in .pu.d3{animation-delay:.18s}
+@keyframes pu{to{opacity:1;transform:none}}
+.in.t1 .img{animation:slam .5s var(--snap) both}
+@keyframes slam{from{transform:scale(1.12)}to{transform:scale(1)}}
+.flame path{transform-box:fill-box;transform-origin:50% 100%}
+.run .flame .f1{animation:fl1 .46s ease-in-out infinite alternate}
+.run .flame .f2{animation:fl2 .34s ease-in-out infinite alternate}
+.run .flame .f3{animation:fl1 .28s ease-in-out infinite alternate-reverse}
+@keyframes fl1{from{transform:scale(1,1) skewX(0)}to{transform:scale(.94,1.08) skewX(-3deg)}}
+@keyframes fl2{from{transform:scale(1,.92) skewX(2deg)}to{transform:scale(1.04,1.06) skewX(-2deg)}}
+.run .live i{animation:ping 1s var(--snap) infinite}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(242,85,27,0)}}
+
+/* ---------- HOME ---------- */
+.body{padding:18px 18px 100px;background:var(--bg)}
+.card{background:var(--surface);border:1.5px solid var(--ink);border-radius:18px;padding:16px}
+.q{display:flex;align-items:center;justify-content:space-between;margin-top:-34px;position:relative;z-index:4;box-shadow:0 6px 0 var(--ink)}
+.q b{display:block;font:800 20px/24px var(--font)}
+.q small{font:500 14px/18px var(--font);color:var(--ink2)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:40px;height:40px;border-radius:12px;border:2px solid var(--ink);background:#fff;font:800 20px var(--font);color:var(--ink);cursor:pointer}
+.step button.plus{background:var(--brasa);border-color:var(--brasa);color:var(--ink)}
+.step output{font:800 26px var(--font);min-width:34px;text-align:center;font-variant-numeric:tabular-nums;display:inline-block}
+.step output.bump{animation:bump .22s var(--punch)}
+@keyframes bump{40%{transform:scale(1.3)}}
+.lbl{display:flex;justify-content:space-between;align-items:baseline;margin:22px 2px 10px;font:800 18px var(--font)}
+.lbl a{font:700 14px var(--font);color:var(--leaf-ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{border:1.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff}
+.mini .pic{height:96px;background-size:cover;background-position:center}
+.mini div{padding:10px 12px 12px}
+.mini b{display:block;font:800 16px/20px var(--font)}
+.mini small{font:500 13px/18px var(--font);color:var(--ink2)}
+.chip{display:inline-block;font:700 11px/14px var(--font);text-transform:uppercase;letter-spacing:.05em;padding:4px 7px;border-radius:6px;background:var(--leaf-soft);color:var(--leaf-ink);margin-bottom:6px}
+.chip.hot{background:var(--brasa-soft);color:var(--brasa-ink)}
+.list{margin-top:10px;display:grid;gap:8px}
+.li{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font:600 15px var(--font)}
+.li i{width:22px;height:22px;border-radius:7px;border:2px solid var(--ink);flex:none}
+.li.done i{background:var(--leaf);border-color:var(--leaf)}
+.li.done span{color:var(--ink2);text-decoration:line-through}
+.li em{margin-left:auto;font:700 13px var(--font);font-style:normal;color:var(--ink2)}
+.cta{display:block;width:100%;margin-top:20px;padding:17px;border-radius:16px;border:0;background:var(--ink);color:#fff;font:800 17px var(--font);text-align:center;cursor:pointer;transition:transform .12s var(--snap)}
+.cta:active{transform:scale(.97)}
+.cta span{color:var(--sol)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 0 24px;background:#fff;border-top:1.5px solid var(--ink);font:600 12px var(--font);color:var(--ink2);z-index:6}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabbar i{width:22px;height:22px;border-radius:7px;border:2px solid currentColor}
+.tabbar .on{color:var(--ink);font-weight:800}.tabbar .on i{background:var(--brasa);border-color:var(--brasa)}
+
+/* ---------- ABERTURAS ---------- */
+.intro{position:absolute;inset:0;z-index:20;display:grid;place-items:center;overflow:hidden;pointer-events:none;visibility:hidden}
+.intro.go{visibility:visible}
+.logo{font:800 44px/1 var(--font);letter-spacing:-.045em;color:#fff;position:relative;z-index:3}
+.logo b{color:var(--sol);font-weight:800}
+/* A1 fogo acende */
+.a1{background:var(--ink)}
+.a1 .flash{position:absolute;inset:0;background:var(--brasa);opacity:0}
+.a1 .fire{position:absolute;left:50%;bottom:44%;width:120px;height:160px;margin-left:-60px;transform:scaleY(0);transform-origin:50% 100%}
+.a1 .logo{opacity:0;margin-top:120px}
+.a1.go .fire{animation:ign .38s var(--punch) .12s forwards}
+.a1.go .flash{animation:flash .5s ease-out .14s}
+.a1.go .logo{animation:hit .34s var(--punch) .55s forwards}
+.a1.go{animation:out .26s var(--snap) 1.7s forwards}
+@keyframes ign{0%{transform:scale(.4,0)}100%{transform:scale(1,1)}}
+@keyframes flash{0%{opacity:0}20%{opacity:.85}100%{opacity:0}}
+@keyframes hit{0%{opacity:0;transform:scale(1.8);letter-spacing:.1em}60%{opacity:1}100%{opacity:1;transform:scale(1);letter-spacing:-.045em}}
+@keyframes out{to{transform:translateY(-100%)}}
+/* A2 cortes */
+.a2{background:var(--ink)}
+.a2 .fr{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0}
+.a2 .fr:nth-child(1){background-image:url(a/chama.jpg)}
+.a2 .fr:nth-child(2){background-image:url(a/pinca.jpg)}
+.a2 .fr:nth-child(3){background-image:url(a/quintal.jpg)}
+.a2 .end{position:absolute;inset:0;background:var(--leaf);display:grid;place-items:center;opacity:0}
+.a2 .cap{position:absolute;left:22px;bottom:120px;font:800 30px/32px var(--font);color:#fff;opacity:0;z-index:4;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.a2.go .fr:nth-child(1){animation:cut .36s steps(1) 0s forwards}
+.a2.go .fr:nth-child(2){animation:cut .36s steps(1) .36s forwards}
+.a2.go .fr:nth-child(3){animation:cut .36s steps(1) .72s forwards}
+.a2.go .fr{animation-fill-mode:both}
+.a2.go .c1{animation:cap .36s steps(1) 0s}
+.a2.go .c2{animation:cap .36s steps(1) .36s}
+.a2.go .c3{animation:cap .36s steps(1) .72s}
+.a2.go .end{animation:endin .01s 1.08s forwards}
+.a2.go .end .logo{animation:hit .3s var(--punch) 1.08s both}
+.a2.go{animation:out .26s var(--snap) 1.72s forwards}
+@keyframes cut{0%{opacity:1;transform:scale(1.08)}100%{opacity:0}}
+@keyframes cap{0%{opacity:1}100%{opacity:0}}
+@keyframes endin{to{opacity:1}}
+.a2.go .fr{transition:none}
+/* quadro de cada corte: zoom curto dentro de cada segmento */
+.a2.go .fr:nth-child(1){animation:cutz .36s linear 0s forwards}
+.a2.go .fr:nth-child(2){animation:cutz .36s linear .36s forwards}
+.a2.go .fr:nth-child(3){animation:cutz .36s linear .72s forwards}
+@keyframes cutz{0%{opacity:1;transform:scale(1.1)}99.9%{opacity:1;transform:scale(1)}100%{opacity:0}}
+
+.rec{margin-top:18px;font:600 20px/30px var(--font);max-width:900px}
+.rec li{margin-left:22px}
+footer{border-top:2px solid var(--ink);margin-top:40px;padding-top:18px;font:500 13px/20px var(--font);color:var(--ink2)}
+footer a{color:var(--leaf-ink);font-weight:700}
+
+@media (max-width:600px){
+  .wrap{padding:28px 0 28px}
+  .wrap>header,.wrap section>h2,.wrap section>p,.wrap section>.eyebrow,.sw,table.aa,.rec,footer{margin-left:16px;margin-right:16px}
+  table.aa{width:calc(100% - 32px);font-size:12px}
+  h1{font-size:38px;line-height:40px}
+  .phones{gap:40px}
+  .ph-col h3,.ph-col p,.btns{padding:0 16px}
+  .phone{border-radius:0;border-left:0;border-right:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
+  .pu{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="eyebrow">churrasquin · revisão da banca · quintal 2</span>
+  <h1>Menos pôr do sol. Mais brasa, turma e sábado.</h1>
+  <p class="lead">A Paleta B (Sálvia) continua como base, agora com o verde mais firme, tinta mais escura e uma brasa viva para tudo que é ação. Luz de dia, foto de mão na pinça, número grande, movimento curto e com batida.</p>
+</header>
+
+<section id="paleta">
+  <span class="eyebrow">01</span>
+  <h2><span class="num">1</span>Paleta B: Sálvia na brasa</h2>
+  <p class="lead">Sálvia acinzentada (#6F8A64) virou verde de folha com sol (#3D7A35). Laranja-tijolo virou brasa viva (#F2551B). Entra um amarelo de dia (#FFC629) só para destaque curto, nunca como texto sobre claro.</p>
+  <div class="sw" id="sw"></div>
+  <table class="aa" id="aa"><thead><tr><th>Par</th><th>Amostra</th><th>Contraste</th><th>Uso</th></tr></thead><tbody></tbody></table>
+</section>
+
+<section id="topos">
+  <span class="eyebrow">02</span>
+  <h2><span class="num">2</span>Três topos da Início</h2>
+  <p class="lead">Animação começa quando o topo entra na tela e para quando sai. Com movimento reduzido, tudo fica no quadro final.</p>
+  <div class="phones" id="topos-g"></div>
+</section>
+
+<section id="aberturas">
+  <span class="eyebrow">03</span>
+  <h2><span class="num">3</span>Duas aberturas (1,7 s)</h2>
+  <p class="lead">A1: o fogo acende de uma vez, a tela pisca brasa e o nome bate no centro. A2: três cortes secos de 0,36 s (chama, pinça, turma) e fecha no logo sobre o verde.</p>
+  <div class="phones" id="ab-g"></div>
+</section>
+
+<section id="inicio">
+  <span class="eyebrow">04</span>
+  <h2><span class="num">4</span>Início completa, 390</h2>
+  <p class="lead">Cada topo com a Início inteira e a copy nova. Os botões tocam cada abertura antes da tela, para ver as seis combinações.</p>
+  <div class="phones" id="home-g"></div>
+</section>
+
+<section id="rec">
+  <span class="eyebrow">05</span>
+  <h2><span class="num">5</span>Recomendação</h2>
+  <ol class="rec">
+    <li>Topo 2 (Sábado, 13h + chama) na Início: é a informação mais útil e a cara mais própria da marca.</li>
+    <li>Abertura A1 (fogo acende e o nome bate), só no primeiro uso do dia; A2 fica para campanha e redes.</li>
+    <li>Paleta B ajustada: verde #3D7A35 e brasa #F2551B só em ação, texto sempre em tinta #12140E.</li>
+  </ol>
+</section>
+
+<footer>
+  Fotos via Unsplash (Licença Unsplash):
+  <a href="https://unsplash.com/@plhrmnn">Paul Hermann</a> (pinça),
+  <a href="https://unsplash.com/@dannysgallegos">Danny Gallegos</a> (chama),
+  <a href="https://unsplash.com/@eusuntvibes">Stefan Vibes</a> (quintal),
+  <a href="https://unsplash.com/@joseignaciopompe">José Ignacio Pompé</a> (tábua),
+  <a href="https://unsplash.com/@emersonvieira">Emerson Vieira</a> (costela).
+  Créditos completos em brand/v6/creditos.md.
+</footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---- paleta + contraste ---- */
+var P=[['bg','Fundo','#F6F1E3'],['surface','Superfície','#FFFFFF'],['ink','Tinta','#12140E'],['ink2','Tinta 2','#454A3E'],['leaf','Folha','#3D7A35'],['leaf-ink','Folha texto','#24521F'],['leaf-deep','Folha funda','#163A13'],['leaf-soft','Folha clara','#DCEBD0'],['brasa','Brasa','#F2551B'],['brasa-ink','Brasa texto','#B03A0A'],['brasa-soft','Brasa clara','#FFE1CF'],['sol','Sol','#FFC629']];
+function lum(h){h=h.replace('#','');var r=[0,2,4].map(function(i){var v=parseInt(h.substr(i,2),16)/255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*r[0]+.7152*r[1]+.0722*r[2]}
+function cr(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+document.getElementById('sw').innerHTML=P.map(function(p){return '<div><b style="background:'+p[2]+'"></b><span>'+p[1]+'<small>'+p[2]+' · var(--'+p[0]+')</small></span></div>'}).join('');
+var pairs=[['#12140E','#F6F1E3','Texto sobre fundo'],['#454A3E','#F6F1E3','Texto secundário'],['#454A3E','#FFFFFF','Secundário em card'],['#FFFFFF','#3D7A35','Texto branco no topo verde'],['#FFC629','#3D7A35','Destaque “13h” no verde (texto grande)'],['#24521F','#DCEBD0','Chip da horta'],['#B03A0A','#FFE1CF','Chip na brasa'],['#12140E','#F2551B','Tinta sobre brasa (botão +)'],['#FFFFFF','#163A13','Título sobre degradê da foto'],['#FFC629','#12140E','Sol no botão escuro'],['#12140E','#FFC629','Etiqueta sol'],['#FFFFFF','#12140E','Botão principal']];
+document.querySelector('#aa tbody').innerHTML=pairs.map(function(p){var r=cr(p[0],p[1]),t=r>=7?'AAA':r>=4.5?'AA':r>=3?'AA texto grande':'falha';
+ return '<tr><td>'+p[0]+' / '+p[1]+'</td><td><span class="sample" style="color:'+p[0]+';background:'+p[1]+'">Bora</span></td><td><span class="pill '+(r>=4.5?'ok':'lg')+'">'+r.toFixed(2)+':1 '+t+'</span></td><td>'+p[2]+'</td></tr>'}).join('');
+
+/* ---- peças ---- */
+var FLAME='<svg class="flame" viewBox="0 0 170 230" aria-hidden="true"><path class="f1" fill="#F2551B" d="M85 230C30 230 8 196 14 150c6-44 40-62 44-110 22 26 22 50 18 70 18-14 26-40 22-74 40 30 66 78 62 130-4 40-34 64-75 64z"/><path class="f2" fill="#FFC629" d="M88 230c-30 0-46-20-42-48 4-26 24-36 28-62 16 18 16 34 12 46 12-8 18-22 18-40 22 22 32 44 28 66-4 24-20 38-44 38z"/><path class="f3" fill="#FFF3D1" d="M88 230c-14 0-22-10-20-24 2-12 10-18 14-30 10 12 20 22 18 34-2 12-6 20-12 20z"/></svg>';
+var ST='<div class="status"><span>12:41</span><span>●●● 5G</span></div>';
+var TOPS=[
+ {n:'Topo 1 · Foto de ação',d:'Pinça virando a carne em luz de dia, recorte diagonal e faixa de brasa. Entrada: a foto bate e assenta em 0,5 s.',
+  h:function(){return '<div class="top t1">'+ST+'<div class="img"></div><div class="grad"></div><div class="cut"></div><div class="tx"><span class="tag pu">Sábado, 13h</span><h4 class="pu d1">Bora planejar o churrasco de sábado</h4></div></div>'}},
+ {n:'Topo 2 · Bloco gráfico',d:'O dia e a hora em 76 px, chama desenhada que tremula rápido (0,3 s), sem brilho difuso.',
+  h:function(){return '<div class="top t2">'+ST+'<div class="tx"><span class="big pu">Sábado,<br><em>13h</em></span><span class="sub pu d1">Quantos vêm? A gente calcula o resto.</span></div>'+FLAME+'<div class="bar"></div></div>'}},
+ {n:'Topo 3 · Faixa de grelha',d:'Grelha desenhada em canvas, brasa pulsando e faíscas subindo rápido. Para fora da tela.',
+  h:function(){return '<div class="top t3">'+ST+'<div class="tx"><span class="live pu"><i></i>A brasa tá pronta</span><h4 class="pu d1">Sábado tem churrasco. Quantos vêm?</h4></div><canvas></canvas></div>'}}
+];
+function intro(k){
+ if(k===1)return '<div class="intro a1"><div class="flash"></div>'+FLAME.replace('class="flame"','class="flame fire"')+'<div class="logo">churras<b>quin</b></div></div>';
+ return '<div class="intro a2"><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="cap c1">Acende.</div><div class="cap c2">Vira.</div><div class="cap c3">Chama a turma.</div><div class="end"><div class="logo">churras<b>quin</b></div></div></div>';
+}
+function home(i){
+ return TOPS[i].h()+'<div class="body">'+
+ '<div class="card q"><div><b>Quantos vêm?</b><small>Adultos no sábado</small></div><div class="step"><button aria-label="Menos uma pessoa" data-d="-1">−</button><output>12</output><button class="plus" aria-label="Mais uma pessoa" data-d="1">+</button></div></div>'+
+ '<div class="lbl">Pra 12 pessoas <a href="#inicio">Ajustar</a></div>'+
+ '<div class="row"><div class="mini"><div class="pic" style="background-image:url(a/costela.jpg)"></div><div><span class="chip hot">Na brasa</span><b>Picanha</b><small>2,4 kg · 3 peças</small></div></div>'+
+ '<div class="mini"><div class="pic" style="background-image:url(a/tabua.jpg)"></div><div><span class="chip">Pra cortar</span><b>Fraldinha</b><small>1,8 kg</small></div></div></div>'+
+ '<div class="lbl">Lista do mercado <a href="#inicio">Ver tudo</a></div>'+
+ '<div class="list"><div class="li done"><i></i><span>Carvão 2 sacos</span><em>ok</em></div><div class="li"><i></i><span>Linguiça toscana</span><em>1,5 kg</em></div><div class="li"><i></i><span>Pão de alho</span><em>2 pct</em></div></div>'+
+ '<button class="cta">Fechar o churrasco <span>→</span></button></div>'+
+ '<div class="tabbar"><span class="on"><i></i>Início</span><span><i></i>Planejar</span><span><i></i>Cortes</span><span><i></i>Perfil</span></div>'+intro(1)+intro(2);
+}
+function col(t,d,inner,cls,btns){return '<div class="ph-col"><h3>'+t+'</h3><p>'+d+'</p><div class="phone '+(cls||'')+'">'+inner+'</div>'+(btns||'')+'</div>'}
+document.getElementById('topos-g').innerHTML=TOPS.map(function(t){return col(t.n,t.d,t.h(),'short')}).join('');
+document.getElementById('ab-g').innerHTML=
+ col('A1 · O fogo acende','Chama sobe em 0,38 s com sobra, flash de brasa, nome entra grande e bate em 0,34 s. Sai para cima em 1,7 s.','<div class="intro a1 keep"><div class="flash"></div>'+FLAME.replace('class="flame"','class="flame fire"')+'<div class="logo">churras<b>quin</b></div></div>','short','<div class="btns"><button class="b dark" data-replay>Tocar de novo</button></div>')+
+ col('A2 · Três cortes','Chama, pinça, turma: cortes secos a cada 0,36 s com legenda curta, fecha no logo sobre o verde em 1,08 s.','<div class="intro a2 keep"><div class="fr"></div><div class="fr"></div><div class="fr"></div><div class="cap c1">Acende.</div><div class="cap c2">Vira.</div><div class="cap c3">Chama a turma.</div><div class="end"><div class="logo">churras<b>quin</b></div></div></div>','short','<div class="btns"><button class="b dark" data-replay>Tocar de novo</button></div>');
+document.getElementById('home-g').innerHTML=TOPS.map(function(t,i){return col('Início com '+t.n.split(' · ')[0].toLowerCase(),t.n.split(' · ')[1],home(i),'','<div class="btns"><button class="b dark" data-play="1">Abrir com A1</button><button class="b" data-play="2">Abrir com A2</button></div>')}).join('');
+
+/* ---- aberturas ---- */
+function play(el){if(RM){el.classList.remove('go');return}el.classList.remove('go');void el.offsetWidth;el.classList.add('go');
+ var fire=el.querySelector('.flame');if(fire)fire.parentNode.classList.add('run');
+ clearTimeout(el._t);if(!el.classList.contains('keep'))el._t=setTimeout(function(){el.classList.remove('go')},2000)}
+/* nas aberturas de vitrine, segura o quadro final em vez de sair */
+var sk=document.createElement('style');sk.textContent='.intro.keep.go{animation:none!important}.intro.keep{visibility:visible}';document.head.appendChild(sk);
+document.addEventListener('click',function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-replay'))play(b.closest('.ph-col').querySelector('.intro'));
+ if(b.dataset.play)play(b.closest('.ph-col').querySelector('.intro.a'+b.dataset.play));
+ if(b.dataset.d){var o=b.parentNode.querySelector('output');o.value=Math.max(1,Math.min(60,(+o.value||12)+(+b.dataset.d)));o.textContent=o.value;o.classList.remove('bump');void o.offsetWidth;o.classList.add('bump');
+  var ph=b.closest('.phone'),n=+o.textContent;ph.querySelector('.lbl').firstChild.nodeValue='Pra '+n+' pessoas ';
+  var s=ph.querySelectorAll('.mini small');s[0].textContent=(n*.2).toFixed(1).replace('.',',')+' kg · '+Math.ceil(n/4)+' peças';s[1].textContent=(n*.15).toFixed(1).replace('.',',')+' kg';}
+});
+
+/* ---- grelha em canvas ---- */
+function Grill(cv){
+ var ctx=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),W,H,sp=[],em=[],raf=0,on=false,last=0;
+ function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  em=[];for(var i=0;i<46;i++)em.push({x:Math.random()*W,y:H*.45+Math.random()*H*.55,r:6+Math.random()*16,p:Math.random()*6.28,s:2+Math.random()*4})}
+ function frame(t){var dt=Math.min(.05,(t-last)/1000||.016);last=t;
+  ctx.fillStyle='#12140E';ctx.fillRect(0,0,W,H);
+  for(var i=0;i<em.length;i++){var e=em[i];e.p+=dt*e.s;var a=.55+.45*Math.sin(e.p);
+   var g=ctx.createRadialGradient(e.x,e.y,0,e.x,e.y,e.r);g.addColorStop(0,'rgba(255,198,41,'+a+')');g.addColorStop(.45,'rgba(242,85,27,'+(a*.9)+')');g.addColorStop(1,'rgba(242,85,27,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(e.x,e.y,e.r,0,6.29);ctx.fill()}
+  if(sp.length<40&&Math.random()<.6)sp.push({x:Math.random()*W,y:H,vy:-(120+Math.random()*180),vx:(Math.random()-.5)*40,l:1});
+  ctx.fillStyle='#FFC629';
+  for(i=sp.length-1;i>=0;i--){var s=sp[i];s.y+=s.vy*dt;s.x+=s.vx*dt;s.l-=dt*1.4;if(s.l<=0||s.y<0){sp.splice(i,1);continue}ctx.globalAlpha=s.l;ctx.fillRect(s.x,s.y,2.5,2.5)}
+  ctx.globalAlpha=1;
+  ctx.fillStyle='#2A2D24';for(var x=-10;x<W+20;x+=22)ctx.fillRect(x,8,9,H);
+  ctx.fillStyle='#3A3E32';ctx.fillRect(0,8,W,8);
+  if(on)raf=requestAnimationFrame(frame)}
+ size();
+ return{start:function(){if(on)return;on=true;last=performance.now();raf=requestAnimationFrame(frame)},stop:function(){on=false;cancelAnimationFrame(raf)},still:function(){on=false;frame(performance.now())}};
+}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var el=e.target;
+ if(e.isIntersecting){el.classList.add('in');if(!RM){el.classList.add('run');el._g&&el._g.start()}}
+ else{el.classList.remove('run');el._g&&el._g.stop()}})},{threshold:.15});
+document.querySelectorAll('.top').forEach(function(t){var c=t.querySelector('canvas');if(c){t._g=Grill(c);if(RM)t._g.still()}if(RM)t.classList.add('in');io.observe(t)});
+/* aberturas de vitrine tocam ao entrar na tela */
+var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!e.target._p){e.target._p=1;play(e.target)}})},{threshold:.5});
+document.querySelectorAll('.intro.keep').forEach(function(x){if(RM)x.classList.add('go');io2.observe(x)});
+})();
+</script>
+</body>
+</html>
