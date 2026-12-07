@@ -317,19 +317,19 @@
   }
   function askAlem() {
     if (S.incluir === null) return '<section class="ask" aria-labelledby="askt"><h2 id="askt">Quer incluir itens de Além da carne?</h2><p>Pão de alho, queijo coalho, legumes, abacaxi, temperos e molhos entram na lista e na linha do tempo.</p><div class="row"><button type="button" class="btn pri" data-incl="1">Incluir</button><button type="button" class="btn" data-incl="0">Só carne, pode passar</button></div></section>';
-    return '<div class="ask done"><span>' + (S.incluir ? 'Com itens de Além da carne' : 'Só carne') + '</span><button type="button" class="link" data-incl="' + (S.incluir ? '0' : '1') + '" style="padding:0 8px">' + (S.incluir ? 'Tirar' : 'Incluir além da carne') + '</button></div>';
+    return '<div class="ask done"><span>' + (S.incluir ? 'Com itens de Além da carne' : 'Só carne') + '</span><button type="button" class="link" data-incl="' + (S.incluir ? '0' : '1') + '" style="padding:0 var(--s8)">' + (S.incluir ? 'Tirar' : 'Incluir além da carne') + '</button></div>';
   }
   function vPlan(n) {
     var head = '<div class="bar"><a class="ib" href="' + (n > 1 ? '#/planejar/' + (n - 1) : '#/inicio') + '" aria-label="Voltar">' + ico('back') + '</a><h1>Planejar</h1><span class="kick num">' + n + ' de 4</span></div>' + stepsBar(n);
     var p = plano(), body = '', next = '';
     if (n === 1) {
-      body = askAlem() + '<h2 class="q" style="margin-top:24px">Quem vem e quanto tempo?</h2>' +
+      body = askAlem() + '<h2 class="q" style="margin-top:var(--sect)">Quem vem e quanto tempo?</h2>' +
         '<span class="lbl" id="la">Adultos</span>' + stepper('adultos', S.adultos, 'adultos', 'la', 1, 99, lastDir.adultos) +
         '<span class="lbl" id="lc">Crianças <small>contam meia porção</small></span>' + stepper('criancas', S.criancas, 'crianças', 'lc', 0, 99, lastDir.criancas) +
         '<span class="lbl" id="lap">Fome da turma <small>g de carne pronta por adulto</small></span><div class="seg" role="group" aria-labelledby="lap">' + Object.keys(AP).map(function (k) { return '<button type="button" data-ap="' + k + '" aria-pressed="' + (S.ap === k) + '">' + AP[k].label + '<small>' + AP[k].gramas + ' g</small></button>'; }).join('') + '</div>' +
         '<span class="lbl" id="ldur">Duração <small>muda carne, carvão e gelo</small></span><div class="seg" role="group" aria-labelledby="ldur">' + [2, 4, 6].map(function (h) { return '<button type="button" data-dur="' + h + '" aria-pressed="' + (S.dur === h) + '"><span class="num">' + h + ' h</span><small>' + ({ 2: 'almoço rápido', 4: 'tarde', 6: 'até a noite' })[h] + '</small></button>'; }).join('') + '</div>' +
         '<div class="calc" aria-live="polite"><div><small>carne crua</small><b class="num">' + (p.tg ? nf(p.tg / 1000, 1) : nf(p.por * AP[S.ap].gramas * ({ 2: 0.85, 4: 1, 6: 1.2 }[S.dur]) / 1000 / 0.7, 1)) + '</b><span>kg</span></div><div><small>carvão</small><b class="num">' + p.carvao + '</b><span>kg</span></div><div><small>sal grosso</small><b class="num">' + nf(p.sal, p.sal % 1 ? 1 : 0) + '</b><span>kg</span></div><div><small>gelo</small><b class="num">' + p.gelo + '</b><span>kg</span></div></div>' +
-        '<p class="kick" style="margin-top:8px">Carne estimada antes de escolher os cortes (rendimento médio de 70%).</p>';
+        '<p class="kick" style="margin-top:var(--s8)">Carne estimada antes de escolher os cortes (rendimento médio de 70%).</p>';
       next = '<a class="btn pri full" href="#/planejar/2">Escolher cortes</a>';
     } else if (n === 2) {
       var pop = ['picanha', 'fraldinha', 'contrafile', 'maminha', 'ancho', 'alcatra', 'costela', 'cupim', 'costelinha-suina', 'linguica-toscana', 'coracao-frango', 'coxa-sobrecoxa', 'panceta', 'carre-cordeiro'];
@@ -338,15 +338,15 @@
       body = '<h2 class="q">O que vai pra grelha?</h2>' +
         '<div class="pmap"><div class="sub" style="margin-top:0"><b>' + esc(lc.nome) + '</b><span class="num">' + (ll ? kg(ll.g) + ' no plano' : 'fora do plano') + ' · ' + ANIMAL[lc.animal] + '</span></div>' + mapa(lc) + '</div>' +
         '<div class="pick">' + pop.map(function (id) { var c = byId[id], l = p.linhas.filter(function (x) { return x.c.id === id; })[0]; return '<button type="button" data-sel="' + id + '" aria-pressed="' + (!!S.sel[id]) + '">' + ph({ src: 'assets/cortes/web/' + fotoDe(c), alt: '', nome: c.nome }) + '<span class="t">' + esc(c.nome) + '</span><small>' + (l ? kg(l.g) : SELO[seloDe(c)][0] + ' · rende ' + Math.round(c.rendimento * 100) + '%') + '</small></button>'; }).join('') + '</div>' +
-        '<a class="btn full" style="margin-top:16px" href="#/cortes">' + ico('search') + 'Buscar entre os ' + C.length + ' cortes</a>';
-      next = '<div class="row" style="justify-content:space-between;margin-bottom:8px"><span class="kick num">' + p.linhas.length + ' cortes</span><span class="num" style="font-weight:600">' + kg(p.tg) + '</span></div><a class="btn pri full" href="#/planejar/3"' + (p.linhas.length ? '' : ' aria-disabled="true"') + '>' + (S.incluir ? 'Além da carne e receitas' : 'Receitas') + '</a>';
+        '<a class="btn full" style="margin-top:var(--s16)" href="#/cortes">' + ico('search') + 'Buscar entre os ' + C.length + ' cortes</a>';
+      next = '<div class="row" style="justify-content:space-between;margin-bottom:var(--s8)"><span class="kick num">' + p.linhas.length + ' cortes</span><span class="num" style="font-weight:600">' + kg(p.tg) + '</span></div><a class="btn pri full" href="#/planejar/3"' + (p.linhas.length ? '' : ' aria-disabled="true"') + '>' + (S.incluir ? 'Além da carne e receitas' : 'Receitas') + '</a>';
     } else if (n === 3) {
       var br = A.filter(function (a) { return a.cat === 'brasa'; }), tm = A.filter(function (a) { return a.cat !== 'brasa' && !a.auto; });
       var am = brasaAlemIds();
-      body = (S.incluir ? '<h2 class="q">Além da carne</h2><p class="muted" style="margin:-8px 0 12px">Entra na lista e, se vai pra brasa, na linha do tempo.</p>' +
+      body = (S.incluir ? '<h2 class="q">Além da carne</h2><p class="muted" style="margin:calc(-1 * var(--s8)) 0 var(--s12)">Entra na lista e, se vai pra brasa, na linha do tempo.</p>' +
         '<div class="agrid">' + br.map(function (a) { var on = !!am[a.id]; return '<button type="button" class="acard" data-alem="' + a.id + '" aria-pressed="' + on + '">' + ph(phAlem(a)) + '<b>' + esc(a.nome) + '</b><small class="num">' + a.tempo + ' min' + (on && am[a.id] !== 'você' ? ' · da receita' : '') + '</small></button>'; }).join('') + '</div>' +
         '<h3 class="glabel">Temperos e molhos</h3><div class="chips" style="flex-wrap:wrap;overflow:visible">' + tm.map(function (a) { return '<button type="button" class="chip" data-alem="' + a.id + '" aria-pressed="' + (!!S.alem[a.id]) + '">' + esc(a.nome) + '</button>'; }).join('') + '</div>'
-        : '<h2 class="q">Receitas</h2><div class="ask done" style="margin-bottom:12px"><span>Só carne. Receitas com itens de brasa ainda podem entrar.</span><button type="button" class="link" data-incl="1" style="padding:0 8px">Incluir além da carne</button></div>') +
+        : '<h2 class="q">Receitas</h2><div class="ask done" style="margin-bottom:var(--s12)"><span>Só carne. Receitas com itens de brasa ainda podem entrar.</span><button type="button" class="link" data-incl="1" style="padding:0 var(--s8)">Incluir além da carne</button></div>') +
         '<h3 class="glabel">Receitas para o churrasco<span class="num">' + Object.keys(S.recs).length + ' escolhidas</span></h3>' +
         R.filter(function (r) { return r.categoria !== 'bebida'; }).map(function (r) { var on = !!S.recs[r.id]; return '<div class="rtog"><div><b>' + esc(r.nome) + '</b><small>' + esc(r.resumo) + '</small>' + (r.brasa.length ? '<div class="bthumbs">' + r.brasa.map(function (id) { return ph(phAlem(aById[id])); }).join('') + '<span class="tagb">' + ico('fire') + 'na brasa</span></div>' : '') + '</div><button type="button" class="btn sm tgl" data-rec="' + r.id + '" aria-pressed="' + on + '">' + (on ? ico('check') + 'No plano' : ico('plus') + 'Incluir') + '</button></div>'; }).join('');
       next = '<a class="btn pri full" href="#/planejar/4">Hora e linha do tempo</a>';
@@ -355,7 +355,7 @@
       body = '<h2 class="q">Que horas servir?</h2>' +
         '<div class="clock24" role="group" aria-label="Hora de servir, formato 24 horas"><div>' + stepper('h', pad(hh), '', 'lh', -1, 99, lastDir.h).replace('aria-labelledby="lh"', 'aria-label="Hora"') + '</div><i aria-hidden="true">:</i><div>' + stepper('m', pad(mm), '', 'lm', -1, 99, lastDir.m).replace('aria-labelledby="lm"', 'aria-label="Minutos"') + '</div></div>' +
         '<div class="sub"><b>Linha do tempo da brasa</b><span>entra · vira · descansa</span></div><ol class="tl">' + tlItems() + '</ol>' +
-        '<div class="sub" style="margin-top:28px"><b>Resumo</b><span>preço é estimativa</span></div>' +
+        '<div class="sub" style="margin-top:var(--sect)"><b>Resumo</b><span>preço é estimativa</span></div>' +
         '<div class="grid2"><div class="readout"><span class="big">' + nf(p.tg / 1000, 1) + '</span><small>kg de carne crua</small></div><div class="readout"><span class="big">' + Math.round(p.tr).toLocaleString('pt-BR') + '</span><small>R$ em carne (est.)</small></div></div>' +
         '<table class="sumtab"><caption class="vh">Quantidade por item</caption><tbody>' + p.linhas.map(function (l) { return '<tr><td>' + esc(l.c.nome) + '<br><small>rende ' + Math.round(l.c.rendimento * 100) + '% · ' + brl(l.r) + '</small></td><td>' + kg(l.g) + '</td></tr>'; }).join('') +
         p.alem.filter(function (x) { return !x.a.auto; }).map(function (x) { return '<tr><td>' + esc(x.a.nome) + '<br><small>' + (x.de === 'você' ? 'além da carne' : 'para ' + esc(x.de)) + '</small></td><td>' + esc(x.q) + '</td></tr>'; }).join('') +
@@ -392,7 +392,7 @@
       return '<a class="frow" href="#/corte/' + c.id + '">' + ph(phCorte(c)) + '<div><span class="code">' + ANIMAL[c.animal] + ' · ' + (CAT[c.categoria] || c.categoria) + '</span><h3>' + esc(c.nome) + '</h3><div class="bars">' + seloHTML(c) + '<span>Maciez ' + seg5(c.maciez) + '</span></div></div>' + (S.sel[c.id] ? '<span class="added">' + ico('check') + 'No plano</span>' : '<span></span>') + '</a>';
     }).join('');
   }
-  function abas(cur) { return '<div class="seg" role="tablist" aria-label="Tipo" style="margin-bottom:14px"><button type="button" role="tab" data-aba="carnes" aria-selected="' + (cur === 'carnes') + '">Carnes<small class="num">' + C.length + '</small></button><button type="button" role="tab" data-aba="alem" aria-selected="' + (cur === 'alem') + '">Além da carne<small class="num">' + A.length + '</small></button></div>'; }
+  function abas(cur) { return '<div class="seg" role="tablist" aria-label="Tipo" style="margin-bottom:var(--s12)"><button type="button" role="tab" data-aba="carnes" aria-selected="' + (cur === 'carnes') + '">Carnes<small class="num">' + C.length + '</small></button><button type="button" role="tab" data-aba="alem" aria-selected="' + (cur === 'alem') + '">Além da carne<small class="num">' + A.length + '</small></button></div>'; }
   function vCortes(aba) {
     var head = '<div class="bar"><h1>Cortes</h1></div>' + abas(aba);
     if (aba === 'alem') {
@@ -408,8 +408,8 @@
     return head +
       '<label class="search">' + ico('search') + '<span class="vh">Buscar corte</span><input type="search" id="q" name="q" placeholder="Picanha, vacío, ribeye…" value="' + esc(S.q) + '" autocomplete="off" spellcheck="false"></label>' +
       '<div class="chips" role="group" aria-label="Animal">' + f.map(function (x) { return '<button type="button" class="chip" data-f="' + x[0] + '" aria-pressed="' + (S.filtro === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="seg" role="group" aria-label="Selo de preço" style="margin-bottom:6px">' + [0, 1, 2, 3].map(function (s) { return '<button type="button" data-selo="' + s + '" aria-pressed="' + (S.selo === s) + '">' + (s ? SELO[s][0] + '<small>' + SELO[s][1] + '</small>' : 'Todos<small>preço</small>') + '</button>'; }).join('') + '</div>' +
-      '<p class="kick num" style="margin-bottom:12px">$ até R$ ' + nf(T1, T1 % 1 ? 2 : 0) + '/kg · $$ até R$ ' + nf(T2, T2 % 1 ? 2 : 0) + ' · $$$ acima. Preço médio estimado, por tercis.</p>' +
+      '<div class="seg" role="group" aria-label="Selo de preço" style="margin-bottom:var(--s4)">' + [0, 1, 2, 3].map(function (s) { return '<button type="button" data-selo="' + s + '" aria-pressed="' + (S.selo === s) + '">' + (s ? SELO[s][0] + '<small>' + SELO[s][1] + '</small>' : 'Todos<small>preço</small>') + '</button>'; }).join('') + '</div>' +
+      '<p class="kick num" style="margin-bottom:var(--s12)">$ até R$ ' + nf(T1, T1 % 1 ? 2 : 0) + '/kg · $$ até R$ ' + nf(T2, T2 % 1 ? 2 : 0) + ' · $$$ acima. Preço médio estimado, por tercis.</p>' +
       '<div class="flist two" id="flist">' + rowsCortes() + '</div>';
   }
   var FLAG = {
@@ -428,8 +428,8 @@
       '<article class="ft-card"><div class="row" style="justify-content:space-between"><span class="code">' + ANIMAL[c.animal] + ' · ' + (CAT[c.categoria] || c.categoria) + '</span>' + seloHTML(c) + '</div><h1>' + esc(c.nome) + '</h1>' +
       '<ul class="paises" aria-label="Nomes por país">' + nomes.map(function (x) { return '<li>' + FLAG[x[0]] + '<code>' + x[0] + '</code><span><span class="vh">' + x[1] + ': </span>' + esc(x[2]) + '</span></li>'; }).join('') + '</ul>' +
       '<div class="spec"><div><b>' + minutos(c) + '</b><span>min na brasa</span></div><div><b>' + Math.round(c.rendimento * 100) + '%</b><span>rende</span></div><div><b>' + c.precoKg.min + '–' + c.precoKg.max + '</b><span>R$/kg est.</span></div></div>' +
-      '<div class="bars" style="gap:16px;margin-bottom:14px"><span>Maciez ' + seg5(c.maciez) + '</span><span>Gordura ' + seg5(c.gordura) + '</span><span>Sabor ' + seg5(c.sabor) + '</span></div>' +
-      (on ? '<div class="row" style="justify-content:space-between;border-top:1px solid var(--tinta);padding-top:10px"><div><span class="kick">No seu churrasco</span><div class="num" style="font-size:28px;font-weight:600;letter-spacing:-.04em">' + (l ? kg(l.g) : '') + '</div></div><button type="button" class="btn" data-add="' + id + '">Tirar</button></div>' : '<button type="button" class="btn pri full" data-add="' + id + '">' + ico('plus') + 'Adicionar ao churrasco</button>') +
+      '<div class="bars" style="gap:var(--s16);margin-bottom:var(--s12)"><span>Maciez ' + seg5(c.maciez) + '</span><span>Gordura ' + seg5(c.gordura) + '</span><span>Sabor ' + seg5(c.sabor) + '</span></div>' +
+      (on ? '<div class="row" style="justify-content:space-between;border-top:1px solid var(--tinta);padding-top:var(--s8)"><div><span class="kick">No seu churrasco</span><div class="num" style="font-size:28px;font-weight:600;letter-spacing:-.04em">' + (l ? kg(l.g) : '') + '</div></div><button type="button" class="btn" data-add="' + id + '">Tirar</button></div>' : '<button type="button" class="btn pri full" data-add="' + id + '">' + ico('plus') + 'Adicionar ao churrasco</button>') +
       '<div class="sub">De onde vem<span>' + esc(MAPA.REG[c.regiao] || '') + '</span></div>' + mapa(c) +
       '<dl class="kv"><dt>Ponto</dt><dd>' + esc(c.ponto) + '</dd><dt>Tempo</dt><dd>' + esc(c.tempo) + '</dd>' + (c.brasa ? '<dt>Brasa</dt><dd>' + esc(c.brasa) + '</dd>' : '') + '<dt>Preparo</dt><dd>' + esc(c.preparo) + '</dd><dt>Por quê</dt><dd>' + esc(c.porque) + '</dd><dt>Peça</dt><dd>' + esc(c.pesoPeca) + '</dd>' + (c.mercado ? '<dt>Mercado</dt><dd>' + esc(c.mercado.escolha) + '</dd>' : '') + '</dl>' +
       (recs.length ? '<div class="sub">Combina com</div><div class="chips">' + recs.map(function (r) { return '<a class="chip" href="#/receita/' + r.id + '">' + esc(r.nome) + '</a>'; }).join('') + '</div>' : '') +
@@ -458,7 +458,7 @@
     return '<div class="bar"><h1>Na brasa</h1><span class="solbadge">Modo sol</span></div>' +
       '<div class="stbar num" aria-label="Estados"><span><i></i>' + cnt.cru + ' cru</span><span><i class="d-brasa"></i>' + cnt.brasa + ' na brasa</span><span><i class="d-pronto"></i>' + cnt.pronto + ' pronto</span></div>' +
       '<div class="chs">' + ch + '</div>' +
-      (it.length ? '<div class="sub" style="margin-top:28px"><b>Linha do tempo</b><span>servir ' + hm(S.hora) + ' · <a class="link" href="#/planejar/4" style="min-height:0;display:inline">mudar</a></span></div><ol class="tl">' + tlItems(true) + '</ol>' : '');
+      (it.length ? '<div class="sub" style="margin-top:var(--sect)"><b>Linha do tempo</b><span>servir ' + hm(S.hora) + ' · <a class="link" href="#/planejar/4" style="min-height:0;display:inline">mudar</a></span></div><ol class="tl">' + tlItems(true) + '</ol>' : '');
   }
   function chCard(l, tm, i) {
     var r = rest(tm), C2 = 2 * Math.PI * 30, done = r <= 0;
@@ -489,7 +489,7 @@
   function vReceitas() {
     var cats = ['todas'].concat(Object.keys(RCAT)), l = R.filter(function (r) { return S.rcat === 'todas' || r.categoria === S.rcat; });
     return '<div class="bar"><h1>Receitas</h1><span class="kick num">' + R.length + '</span></div><div class="chips" role="group" aria-label="Categoria">' + cats.map(function (c) { return '<button type="button" class="chip" data-rc="' + c + '" aria-pressed="' + (S.rcat === c) + '">' + (c === 'todas' ? 'Todas' : RCAT[c]) + '</button>'; }).join('') + '</div>' +
-      '<div class="rlist">' + l.map(function (r) { return '<a class="rcard" href="#/receita/' + r.id + '"><div><span class="code">' + (RCAT[r.categoria] || r.categoria) + (S.recs[r.id] ? ' · no plano' : '') + '</span><h3>' + esc(r.nome) + '</h3><p>' + esc(r.resumo) + '</p>' + (r.brasa.length ? '<p style="margin-top:6px"><span class="tagb">' + ico('fire') + 'na brasa: ' + r.brasa.map(function (i) { return esc(aById[i].nome.toLowerCase()); }).join(', ') + '</span></p>' : '') + '</div><div class="rmeta"><b>' + r.tempo + '</b>min</div></a>'; }).join('') + '</div>';
+      '<div class="rlist">' + l.map(function (r) { return '<a class="rcard" href="#/receita/' + r.id + '"><div><span class="code">' + (RCAT[r.categoria] || r.categoria) + (S.recs[r.id] ? ' · no plano' : '') + '</span><h3>' + esc(r.nome) + '</h3><p>' + esc(r.resumo) + '</p>' + (r.brasa.length ? '<p style="margin-top:var(--s4)"><span class="tagb">' + ico('fire') + 'na brasa: ' + r.brasa.map(function (i) { return esc(aById[i].nome.toLowerCase()); }).join(', ') + '</span></p>' : '') + '</div><div class="rmeta"><b>' + r.tempo + '</b>min</div></a>'; }).join('') + '</div>';
   }
   function alemDoIngrediente(r, txt) {
     var t = norm(txt);
@@ -504,15 +504,15 @@
       return '<div class="car-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' de 2: ' + x[1] + '"><span class="ph none" data-rimg="' + (r.foto ? 'assets/receitas/' + r.foto + x[0] + '.jpg' : '') + '" data-ralt="' + esc(r.nome + ' — ' + x[1].toLowerCase()) + '"><span>' + esc(i ? 'Ingredientes' : r.nome) + '</span></span></div>';
     }).join('') + '</div><button type="button" class="ib car-b prev" data-car="-1" aria-label="Foto anterior">' + ico('back') + '</button><button type="button" class="ib car-b next" data-car="1" aria-label="Próxima foto">' + ico('arrow') + '</button><div class="car-dots" aria-hidden="true"><i class="on"></i><i></i></div></section>';
     return car + '<div class="bar"><a class="ib" href="#/receitas" aria-label="Voltar para receitas">' + ico('back') + '</a><h1 style="font-size:24px">' + esc(r.nome) + '</h1></div>' +
-      '<p class="muted" style="margin-bottom:12px">' + esc(r.resumo) + '</p><div class="grid2" style="margin-bottom:12px"><div class="readout"><span class="big">' + r.tempo + '</span><small>minutos</small></div><div class="readout"><span class="big">' + por + '</span><small>porções (sua turma)</small></div></div>' +
+      '<p class="muted" style="margin-bottom:var(--s12)">' + esc(r.resumo) + '</p><div class="grid2" style="margin-bottom:var(--s12)"><div class="readout"><span class="big">' + r.tempo + '</span><small>minutos</small></div><div class="readout"><span class="big">' + por + '</span><small>porções (sua turma)</small></div></div>' +
       '<section class="panel"><h2 class="ptitle">Ingredientes<span>×' + nf(f, 1) + ' para ' + por + '</span></h2><ul class="ing">' + r.ingredientes.map(function (x) {
         var a = alemDoIngrediente(r, x.item), q = '<b>' + (x.q == null ? esc(x.un) : fmtQ(x.q * f, x.un)) + '</b>';
         if (a) return '<li>' + q + '<a class="lnk" href="#/alem/' + a.id + '">' + ph(phAlem(a)) + '<span><span class="t">' + esc(x.item) + '</span> <span class="tagb">' + ico('fire') + 'na brasa</span></span></a></li>';
         return '<li>' + q + '<span>' + esc(x.item) + '</span></li>';
       }).join('') + '</ul></section>' +
       '<section class="panel"><h2 class="ptitle">Passo a passo<span>' + r.passos.length + ' passos</span></h2><ol class="passos">' + r.passos.map(function (p) { return '<li><span>' + esc(p) + '</span></li>'; }).join('') + '</ol>' + (r.dica ? '<p class="dica"><b>Dica:</b> ' + esc(r.dica) + '</p>' : '') + '</section>' +
-      (r.brasa.length ? '<p class="kick" style="margin:4px 0 0">Ao incluir, ' + r.brasa.map(function (i) { return esc(aById[i].nome.toLowerCase()); }).join(', ') + ' entra' + (r.brasa.length > 1 ? 'm' : '') + ' na linha do tempo da brasa.</p>' : '') +
-      (r.combinaCom && r.combinaCom.length ? '<p class="kick" style="margin:16px 0 8px">Combina com</p><div class="chips">' + r.combinaCom.filter(function (i) { return byId[i]; }).map(function (i) { return '<a class="chip" href="#/corte/' + i + '">' + esc(byId[i].nome) + '</a>'; }).join('') + '</div>' : '') +
+      (r.brasa.length ? '<p class="kick" style="margin:var(--s4) 0 0">Ao incluir, ' + r.brasa.map(function (i) { return esc(aById[i].nome.toLowerCase()); }).join(', ') + ' entra' + (r.brasa.length > 1 ? 'm' : '') + ' na linha do tempo da brasa.</p>' : '') +
+      (r.combinaCom && r.combinaCom.length ? '<p class="kick" style="margin:var(--s16) 0 var(--s8)">Combina com</p><div class="chips">' + r.combinaCom.filter(function (i) { return byId[i]; }).map(function (i) { return '<a class="chip" href="#/corte/' + i + '">' + esc(byId[i].nome) + '</a>'; }).join('') + '</div>' : '') +
       '<div class="foot"><button type="button" class="btn ' + (S.recs[id] ? '' : 'pri ') + 'full" data-rec="' + id + '" aria-pressed="' + !!S.recs[id] + '">' + (S.recs[id] ? ico('check') + 'No plano · tirar' : ico('plus') + 'Incluir no churrasco') + '</button></div>';
   }
 
@@ -542,7 +542,7 @@
     it.forEach(function (x) { (g[x.g] = g[x.g] || []).push(x); });
     return '<div class="bar"><a class="ib" href="javascript:history.back()" aria-label="Voltar">' + ico('back') + '</a><h1>Lista de compras</h1></div>' +
       (vazio ? '<p class="empty">Lista vazia. <a href="#/planejar/1">Planeje o churrasco</a> e ela se monta sozinha.</p>' :
-      '<div style="margin-bottom:16px"><div class="lhead"><span class="kick num">gerada do plano · ' + S.adultos + '+' + S.criancas + ' · ' + S.dur + ' h</span><span class="num">' + ok + '<span style="font-size:20px;color:var(--tinta2)">/' + it.length + '</span></span></div><div class="meter"><i style="transform:scaleX(' + (ok / Math.max(1, it.length)) + ')"></i></div></div>' +
+      '<div style="margin-bottom:var(--s16)"><div class="lhead"><span class="kick num">gerada do plano · ' + S.adultos + '+' + S.criancas + ' · ' + S.dur + ' h</span><span class="num">' + ok + '<span style="font-size:20px;color:var(--tinta2)">/' + it.length + '</span></span></div><div class="meter"><i style="transform:scaleX(' + (ok / Math.max(1, it.length)) + ')"></i></div></div>' +
       '<form id="addf" class="search" autocomplete="off"><label class="vh" for="addi">Adicionar item</label><input id="addi" name="item" placeholder="Adicionar: cerveja, guardanapo…" autocomplete="off"><button type="submit" class="ib" aria-label="Adicionar item" style="width:40px;height:40px">' + ico('plus') + '</button></form>' +
       Object.keys(g).map(function (k) {
         return '<h2 class="glabel">' + esc(k) + '</h2>' + g[k].map(function (x) {
