@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>churrasquin — selo personalizado</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playball&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F2EE;--ink:#111;--mut:#6B6862;--line:#E2DED6;--r:14px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;font-feature-settings:"tnum"}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 4px}h2{font-size:18px;margin:48px 0 4px}p.s{color:var(--mut);margin:0 0 24px}
+.grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:16px;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:500}
+input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;height:44px;width:100%}
+.seg{display:flex;gap:4px;background:var(--bg);border-radius:10px;padding:4px}
+.seg button{flex:1;border:0;background:none;font:inherit;font-size:13px;font-weight:500;height:36px;border-radius:8px;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.seg button.on{background:var(--ink);color:#fff}
+.tg{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--ink)}
+.tg input{width:20px;height:20px;accent-color:#111}
+.prev{display:flex;gap:24px;flex-wrap:wrap}.prev>div{flex:none;max-width:100%}
+.stage{position:relative;border-radius:var(--r);overflow:hidden;background:#222 url(fundo.webp) center/cover}
+.stage.q{width:420px;max-width:100%;aspect-ratio:1}.stage.s{width:236px;max-width:100%;aspect-ratio:9/16}
+.stage::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:12px;color:var(--mut);margin-top:8px}
+.acts{display:flex;gap:8px}.acts button{flex:1;height:44px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.acts button.g{background:#fff;color:var(--ink)}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:760px){.ba{grid-template-columns:1fr}}
+.ph{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ph .top{height:120px;background:#555 url(fundo.webp) center/cover}
+.ph .sheet{position:relative;background:#fff;margin-top:-1px;padding:20px}
+.ph .tab{position:absolute;top:-30px;left:0;background:#fff;height:31px;padding:0 16px;display:flex;align-items:center;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-radius:12px 12px 0 0}
+.ph h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}.ph .m{color:var(--mut);font-size:14px}
+.tagx{font-size:12px;font-weight:600;margin-bottom:8px;display:inline-block;padding:2px 8px;border-radius:6px}
+.bad{background:#FBE3DC;color:#9B2C0E}.good{background:#E2EFDF;color:#24521F}
+</style></head><body><main>
+<h1>Selo do churrasco, personalizado</h1>
+<p class="s">O selo é montado pelo app com os dados do seu churrasco, com fundo transparente para colar por cima da foto nos stories. Mude os campos e veja os dois formatos.</p>
+<div class="grid">
+<form id="f" onsubmit="return false">
+<label>Nome do churrasco<input type="text" id="t" value="Churrasco de fim de ano" maxlength="34"></label>
+<label>Local<input type="text" id="l" value="Guaratiba · RJ" maxlength="28"></label>
+<label>Data<input type="date" id="d" value="2026-12-07"></label>
+<label>Horas de brasa<input type="number" id="h" value="6" min="1" max="24"></label>
+<label>Cortes do dia<input type="text" id="c" value="Picanha · Costela · Linguiça" maxlength="40"></label>
+<div class="tg">Mostrar os cortes<input type="checkbox" id="sc" checked></div>
+<label>Cor do selo<div class="seg" id="cor"><button type="button" class="on" data-v="#FFFFFF">Branco</button><button type="button" data-v="#111111">Preto</button></div></label>
+<div class="acts"><button type="button" id="bq">Quadrado</button><button type="button" class="g" id="bs">Stories</button></div>
+</form>
+<div class="prev">
+<div><div class="stage q"><canvas id="cq" width="1080" height="1080"></canvas></div><div class="cap">Quadrado 1080×1080, sobre uma foto de exemplo</div></div>
+<div><div class="stage s"><canvas id="cs" width="1080" height="1920"></canvas></div><div class="cap">Stories 1080×1920</div></div>
+</div></div>
+
+<h2>Título repetido no Na brasa e em Receitas</h2>
+<p class="s">A aba já diz o nome da seção. O título logo abaixo passa a dizer o que está acontecendo agora.</p>
+<div class="ba">
+<div><span class="tagx bad">Hoje</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Na brasa</div><h3>Na brasa</h3><div class="m">4 itens na grelha</div></div></div></div>
+<div><span class="tagx good">Proposta</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Na brasa</div><h3>Picanha vira em 04:12</h3><div class="m">4 itens na grelha · servir às 13:00</div></div></div></div>
+<div><span class="tagx bad">Hoje</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Receitas</div><h3>Receitas</h3><div class="m">35 receitas</div></div></div></div>
+<div><span class="tagx good">Proposta</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Receitas</div><h3>O que vai junto da carne</h3><div class="m">35 receitas · 17 usam a brasa</div></div></div></div>
+</div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i)},cor='#FFFFFF',ic={};
+var M=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+function data(){var v=$('d').value.split('-');return v.length<3?'':(+v[2])+' '+M[+v[1]-1]+' '+v[0]}
+function loadIcons(){return Promise.all(['local','data','carne','brasa'].map(function(n){return fetch(n+'.svg').then(function(r){return r.text()}).then(function(s){return new Promise(function(ok){var im=new Image();im.onload=function(){ic[n]=im;ok()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/#FFFFFF/gi,cor))})})}))}
+function fit(x,txt,max,size,w){x.font=w+' '+size+'px Inter';while(x.measureText(txt).width>max&&size>12){size-=2;x.font=w+' '+size+'px Inter'}return size}
+function row(x,items,y,size,W){x.textAlign='left';x.font='500 '+size+'px Inter';var g=size*.45,tw=0;items.forEach(function(it,i){tw+=(it.i?size*1.25+g:0)+x.measureText(it.t).width+(i<items.length-1?size*1.4:0)});var cx=(W-tw)/2;items.forEach(function(it,i){if(it.i){x.drawImage(ic[it.i],cx,y-size*1.0,size*1.25,size*1.25);cx+=size*1.25+g}x.fillText(it.t,cx,y);cx+=x.measureText(it.t).width;if(i<items.length-1){x.fillText('·',cx+size*.55,y);cx+=size*1.4}})}
+function draw(c,stories){var x=c.getContext('2d'),W=c.width,H=c.height;x.clearRect(0,0,W,H);x.fillStyle=cor;x.textBaseline='alphabetic';x.textAlign='left';
+x.shadowColor=cor=='#FFFFFF'?'rgba(0,0,0,.35)':'rgba(255,255,255,.25)';x.shadowBlur=18;
+var t=$('t').value.trim(),l=$('l').value.trim(),d=data(),h=($('h').value||'0')+'h',cs=$('c').value.trim(),show=$('sc').checked&&cs;
+var y=stories?560:250;
+if(t){if(stories){var s=fit(x,t,W-160,56,'500');x.textAlign='center';x.fillText(t,W/2,y);y+=110}else{var s2=fit(x,t.toUpperCase(),W-160,30,'500');x.font='500 '+s2+'px Inter';x.textAlign='center';if(x.letterSpacing!==undefined)x.letterSpacing='4px';x.fillText(t.toUpperCase(),W/2,y-40);if(x.letterSpacing!==undefined)x.letterSpacing='0px'}}
+x.textAlign='left';
+if(stories){row(x,[{i:'local',t:l}],y,46,W);y+=90;row(x,[{i:'data',t:d}],y,46,W);y+=60}
+x.textAlign='center';var hs=stories?420:330;x.font='800 '+hs+'px Inter';if(x.letterSpacing!==undefined)x.letterSpacing='-12px';x.fillText(h,W/2,y+hs*.78+(stories?20:0));if(x.letterSpacing!==undefined)x.letterSpacing='0px';y+=hs*.78+(stories?20:0)+(stories?110:90);
+x.font='500 '+(stories?84:64)+'px Inter';x.fillText('de brasa',W/2,y);y+=stories?90:100;
+x.textAlign='left';if(!stories){row(x,[{i:'local',t:l},{i:'data',t:d}],y,46,W);y+=110}
+if(show){x.font='400 46px Inter';x.textAlign='center';if(stories)row(x,[{i:'carne',t:cs}],y+20,46,W);else x.fillText(cs,W/2,y)}
+x.shadowBlur=0;x.textAlign='center';x.font='italic 400 '+(stories?96:72)+'px Playball';x.fillText('churrasquin',W/2,H-(stories?260:70))}
+function all(){loadIcons().then(function(){draw($('cq'),false);draw($('cs'),true)})}
+document.querySelectorAll('input').forEach(function(i){i.addEventListener('input',all)});
+document.querySelectorAll('#cor button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#cor button').forEach(function(o){o.classList.toggle('on',o===b)});cor=b.dataset.v;all()}});
+function dl(id,n){var a=document.createElement('a');a.download=n;a.href=$(id).toDataURL('image/png');a.click()}
+$('bq').onclick=function(){dl('cq','selo-churrasquin.png')};$('bs').onclick=function(){dl('cs','selo-churrasquin-stories.png')};
+document.fonts.ready.then(all);all();
+</script></body></html>
