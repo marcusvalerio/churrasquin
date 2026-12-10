@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>churrasquin — selo personalizado</title>
+<link rel="icon" href="data:,"><title>churrasquin — selo personalizado</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=Playball&display=swap" rel="stylesheet">
 <style>
@@ -53,9 +53,30 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 @keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 #repetir{margin-top:16px;font:500 13px Inter,sans-serif;color:var(--mut);background:none;border:1px solid #ddd9cf;border-radius:999px;padding:6px 14px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.folha.abre,.folha.abre *{animation:none!important}}
+.cc-wrap{display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start;min-width:0}
+.cc{position:relative;width:320px;max-width:100%;height:569px;border-radius:24px;overflow:hidden;background:#222;flex:none}
+.cc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cc .fl{position:absolute;left:0;right:0;bottom:0;will-change:transform}
+.cc .corpo{padding:10px 22px 0;margin-top:0}
+.k-h{margin:0;height:48px;font:600 44px/48px Inter,sans-serif;letter-spacing:-.025em;color:#111;white-space:nowrap}
+.k-m{margin-top:8px;height:20px;display:flex;align-items:center;font:500 15px/20px Inter,sans-serif;color:#111;white-space:nowrap}
+.k-m img{width:16px;height:16px;margin-right:6px;flex:none}.k-m i{font-style:normal;margin:0 8px}
+.k-c{margin-top:4px;height:20px;font:400 15px/20px Inter,sans-serif;color:var(--mut);white-space:nowrap}
+.k-s{margin-top:16px;height:32px;font:400 26px/32px Playball,cursive;color:#111}
+.cc .fl.abre{animation:sobe .8s cubic-bezier(.22,1.25,.36,1) both}
+.cc .fl.abre .aba svg{animation:desdobra .45s cubic-bezier(.2,.8,.2,1) .25s both}
+.cc .fl.abre .aba span b,.cc .fl.abre .seq{animation:entra .45s cubic-bezier(.2,.8,.2,1) both}
+.cc .fl.abre .aba span b{animation-delay:.3s}.cc .fl.abre .seq:nth-child(1){animation-delay:.4s}.cc .fl.abre .seq:nth-child(2){animation-delay:.5s}.cc .fl.abre .seq:nth-child(3){animation-delay:.6s}.cc .fl.abre .seq:nth-child(4){animation-delay:.7s}
+.cvs{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;min-width:0}.cvs>div{flex:none;max-width:100%}
+.cvs canvas{display:block;border-radius:10px;background:#222;max-width:100%}
+#ks{width:180px}#kq{width:240px}#kf{width:240px;background:repeating-conic-gradient(#e6e3dc 0 25%,#f4f2ee 0 50%) 0 0/16px 16px}
+.mini{font:500 13px Inter,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;white-space:nowrap}
+.file{position:relative;display:inline-flex}.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.cc .fl.abre,.cc .fl.abre *{animation:none!important}}
 </style></head><body><main>
-<h1>Selo do churrasco, personalizado</h1>
-<p class="s">O selo é montado pelo app com os dados do seu churrasco, com fundo transparente para colar por cima da foto nos stories. Mude os campos e veja os dois formatos.</p>
+<h1>Cartão de compartilhamento</h1>
+<p class="s">A foto do churrasco em cima e a mesma folha com aba das telas do app por baixo. O app monta o cartão com os dados do churrasco. Os valores abaixo e a foto são exemplo.</p>
 <div class="grid">
 <form id="f" onsubmit="return false">
 <label>Nome do churrasco<input type="text" id="t" value="Churrasco de fim de ano" maxlength="34"></label>
@@ -64,13 +85,19 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 <label>Horas de brasa<input type="number" id="h" value="6" min="1" max="24"></label>
 <label>Cortes do dia<input type="text" id="c" value="Picanha · Costela · Linguiça" maxlength="40"></label>
 <div class="tg">Mostrar os cortes<input type="checkbox" id="sc" checked></div>
-<label>Cor do selo<div class="seg" id="cor"><button type="button" class="on" data-v="#FFFFFF">Branco</button><button type="button" data-v="#111111">Preto</button></div></label>
-<div class="acts"><button type="button" id="bq">Quadrado</button><button type="button" class="g" id="bs">Stories</button></div>
+<label>Cor do selo (só na versão anterior)<div class="seg" id="cor"><button type="button" class="on" data-v="#FFFFFF">Branco</button><button type="button" data-v="#111111">Preto</button></div></label>
 </form>
+<div style="min-width:0"><div class="cc-wrap"><div><div class="cc" id="cc"><img id="ccimg" src="fundo.webp" alt="Foto do churrasco (exemplo)"><div class="fl abre" id="cfl"><div class="aba"><span><b id="cab">churrasquin</b></span><svg viewBox="0 0 44 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C20 0 24 34 44 34 L0 34 Z"/></svg></div><div class="corpo"><div class="k-h seq" id="ch"></div><div class="k-m seq" id="cm"></div><div class="k-c seq" id="cc2"></div><div class="k-s seq">churrasquin</div></div></div></div>
+<div class="row"><label class="mini file">Trocar foto<input type="file" id="foto" accept="image/*"></label><button type="button" class="mini" id="rep2">Repetir</button></div></div>
+<div class="cvs"><div><canvas id="ks" width="1080" height="1920"></canvas><div class="cap">Stories 1080×1920</div></div><div><canvas id="kq" width="1080" height="1080"></canvas><div class="cap">Quadrado 1080×1080</div><canvas id="kf" width="1080" height="10" style="margin-top:16px"></canvas><div class="cap">Só a folha, fundo transparente</div></div></div></div>
+<div class="acts" style="margin-top:16px;max-width:520px"><button type="button" id="es">Stories</button><button type="button" class="g" id="eq">Quadrado</button><button type="button" class="g" id="ef">Só a folha</button></div></div></div>
+
+<h2>Versão anterior: selo transparente</h2>
+<p class="s">O selo é montado pelo app com os dados do seu churrasco, com fundo transparente para colar por cima da foto nos stories. Usa os mesmos campos acima.</p>
 <div class="prev">
 <div><div class="stage q"><canvas id="cq" width="1080" height="1080"></canvas></div><div class="cap">Quadrado 1080×1080, sobre uma foto de exemplo</div></div>
 <div><div class="stage s"><canvas id="cs" width="1080" height="1920"></canvas></div><div class="cap">Stories 1080×1920</div></div>
-</div></div>
+</div><div class="acts" style="margin-top:16px;max-width:320px"><button type="button" id="bq">Quadrado</button><button type="button" class="g" id="bs">Stories</button></div>
 
 <h2>Folha com aba, como na sua referência</h2>
 <p class="s">A aba é a parte alta da própria folha, com o nome da seção, e desce numa curva suave até o resto da borda. O título grande fica logo abaixo e diz o que está acontecendo, sem repetir a aba.</p>
@@ -104,4 +131,43 @@ function dl(id,n){var a=document.createElement('a');a.download=n;a.href=$(id).to
 $('bq').onclick=function(){dl('cq','selo-churrasquin.png')};$('bs').onclick=function(){dl('cs','selo-churrasquin-stories.png')};
 document.fonts.ready.then(all);all();
 $('repetir').onclick=function(){document.querySelectorAll('.folha').forEach(function(f){f.classList.remove('abre');void f.offsetWidth;f.classList.add('abre')})};
+/* cartão de compartilhamento: medidas em px de base (largura do cartão vivo = 320) */
+var icd={},foto=new Image(),TAB=34;foto.src='fundo.webp';
+function loadDark(){return Promise.all(['local','data'].map(function(n){return icd[n]?0:fetch(n+'.svg').then(function(r){return r.text()}).then(function(s){return new Promise(function(ok){var im=new Image();im.onload=function(){icd[n]=im;ok()};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace(/#FFFFFF/gi,'#111111'))})})}))}
+var mc=document.createElement('canvas').getContext('2d');
+function mw(f,ls,t){mc.font=f;mc.letterSpacing=ls+'px';return mc.measureText(t).width}
+function bl(top,lh,f){mc.font=f;mc.letterSpacing='0px';var m=mc.measureText('Hg'),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;return top+(lh-a-d)/2+a}
+function dados(W){var t=$('t').value.trim(),l=$('l').value.trim(),d=data(),h=$('h').value,cs=$('c').value.trim();
+var aba=(t||'churrasquin').toUpperCase(),af=15;while(af>11&&22+4+mw('500 '+af+'px Inter',af*.01,aba)>W-44-24)af-=.5;
+var mf=15,meta=[];if(l)meta.push({i:'local',t:l});if(d)meta.push({i:'data',t:d});
+function mww(f){var w=0;meta.forEach(function(m,i){w+=22+mw('500 '+f+'px Inter',0,m.t)+(i?16+mw('500 '+f+'px Inter',0,'·'):0)});return w}
+while(mf>11&&mww(mf)>W-44)mf-=.5;
+var cf=15;var show=$('sc').checked&&cs;while(show&&cf>11&&mw('400 '+cf+'px Inter',0,cs)>W-44)cf-=.5;
+return{aba:aba,af:af,big:h?h+'h de brasa':'',meta:meta,mf:mf,cs:show?cs:'',cf:cf}}
+function lay(H,D,bottom){var ch=TAB+10+48+8+20+(D.cs?24:0)+16+32;var top=H-bottom-ch;return{top:top,h:top+TAB+10,m:top+TAB+66,c:top+TAB+90,s:top+TAB+(D.cs?126:102),end:top+ch}}
+function folhaPath(x,W,top,bot,aw,round){x.beginPath();x.moveTo(0,top+16);x.arcTo(0,top,16,top,16);x.lineTo(aw,top);x.bezierCurveTo(aw+20,top,aw+24,top+TAB,aw+44,top+TAB);x.lineTo(W-16,top+TAB);x.arcTo(W,top+TAB,W,top+TAB+16,16);
+if(round){x.lineTo(W,bot-16);x.arcTo(W,bot,W-16,bot,16);x.lineTo(16,bot);x.arcTo(0,bot,0,bot-16,16)}else{x.lineTo(W,bot);x.lineTo(0,bot)}x.closePath()}
+function card(c,k,bottom,mode){var x=c.getContext('2d'),W=c.width/k,H=c.height/k,D=dados(W),L;
+if(mode=='folha'){var L0=lay(0,D,0),nh=Math.round((L0.end-L0.top+22)*k);if(c.height!==nh)c.height=nh;H=nh/k;L=lay(H,D,22)}else L=lay(H,D,bottom);
+x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(k,0,0,k,0,0);
+if(mode!='folha'&&foto.naturalWidth){var s=Math.max(W/foto.naturalWidth,H/foto.naturalHeight),iw=foto.naturalWidth*s,ih=foto.naturalHeight*s;x.drawImage(foto,(W-iw)/2,(H-ih)/2,iw,ih)}
+var aw=22+4+mw('500 '+D.af+'px Inter',D.af*.01,D.aba);
+x.fillStyle='#F8F7F3';folhaPath(x,W,L.top,mode=='folha'?H:H+1,aw,mode=='folha');x.fill();
+x.fillStyle='#111';x.textAlign='left';x.textBaseline='alphabetic';
+x.font='500 '+D.af+'px Inter';x.letterSpacing=(D.af*.01)+'px';x.fillText(D.aba,22,bl(L.top+2,32,'500 '+D.af+'px Inter'));
+x.font='600 44px Inter';x.letterSpacing='-1.1px';x.fillText(D.big,22,bl(L.h,48,'600 44px Inter'));x.letterSpacing='0px';
+var cx=22;x.font='500 '+D.mf+'px Inter';D.meta.forEach(function(m,i){if(i){cx+=8;x.fillText('·',cx,bl(L.m,20,'500 '+D.mf+'px Inter'));cx+=x.measureText('·').width+8}x.drawImage(icd[m.i],cx,L.m+2,16,16);cx+=22;x.fillText(m.t,cx,bl(L.m,20,'500 '+D.mf+'px Inter'));cx+=x.measureText(m.t).width});
+if(D.cs){x.fillStyle='#6B6862';x.font='400 '+D.cf+'px Inter';x.fillText(D.cs,22,bl(L.c,20,'400 '+D.cf+'px Inter'));x.fillStyle='#111'}
+x.font='400 26px Playball';x.fillText('churrasquin',22,bl(L.s,32,'400 26px Playball'));}
+function vivo(){var D=dados(320),L=lay(569,D,80);
+$('cab').textContent=D.aba;$('cab').parentNode.style.fontSize=D.af+'px';$('ch').textContent=D.big;
+$('cm').innerHTML='';$('cm').style.fontSize=D.mf+'px';D.meta.forEach(function(m,i){if(i){var s=document.createElement('i');s.textContent='·';$('cm').appendChild(s)}var im=document.createElement('img');im.src=icd[m.i].src;im.alt='';$('cm').appendChild(im);$('cm').appendChild(document.createTextNode(m.t))});
+$('cc2').textContent=D.cs;$('cc2').style.fontSize=D.cf+'px';$('cc2').style.display=D.cs?'':'none';$('cfl').style.top=L.top+'px'}
+function cartao(){loadDark().then(function(){vivo();card($('ks'),1080/320,80,'s');card($('kq'),2.7,22,'q');card($('kf'),1080/320,0,'folha')})}
+foto.onload=cartao;
+$('foto').onchange=function(e){var f=e.target.files[0];if(!f)return;var u=URL.createObjectURL(f);foto.src=u;$('ccimg').src=u};
+document.querySelectorAll('input').forEach(function(i){if(i.type!='file')i.addEventListener('input',cartao)});
+$('rep2').onclick=function(){var f=$('cfl');f.classList.remove('abre');void f.offsetWidth;f.classList.add('abre')};
+$('es').onclick=function(){dl('ks','churrasquin-stories.png')};$('eq').onclick=function(){dl('kq','churrasquin-quadrado.png')};$('ef').onclick=function(){dl('kf','churrasquin-folha.png')};
+Promise.all([document.fonts.load('500 15px Inter'),document.fonts.load('600 44px Inter'),document.fonts.load('400 26px Playball')]).then(cartao);
 </script></body></html>
