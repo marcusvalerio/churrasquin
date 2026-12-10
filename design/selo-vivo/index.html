@@ -33,6 +33,17 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 .ph h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}.ph .m{color:var(--mut);font-size:14px}
 .tagx{font-size:12px;font-weight:600;margin-bottom:8px;display:inline-block;padding:2px 8px;border-radius:6px}
 .bad{background:#FBE3DC;color:#9B2C0E}.good{background:#E2EFDF;color:#24521F}
+.phones{display:flex;gap:32px;flex-wrap:wrap}
+.phone{width:340px;max-width:100%;height:520px;border-radius:40px;overflow:hidden;position:relative;border:10px solid #1a1a1a;background:#F8F7F3}
+.phone .media{position:absolute;inset:0 0 auto 0;height:300px;background:url(fundo.webp) center/cover}
+.folha{position:absolute;left:0;right:0;top:240px;bottom:0}
+.aba{display:flex;align-items:stretch;height:40px}
+.aba span{background:#F8F7F3;min-width:52%;border-top-left-radius:20px;padding:0 4px 0 24px;display:flex;align-items:center;font-size:13px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#1b1b1b}
+.aba svg{width:64px;height:40px;flex:none;fill:#F8F7F3;display:block;margin-left:-1px}
+
+.corpo{background:#F8F7F3;border-top-right-radius:20px;padding:16px 24px 24px;margin-top:-1px;height:100%}
+.corpo h3{margin:0 0 8px;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:600}
+.corpo p{margin:0;color:var(--mut);font-size:15px}
 </style></head><body><main>
 <h1>Selo do churrasco, personalizado</h1>
 <p class="s">O selo é montado pelo app com os dados do seu churrasco, com fundo transparente para colar por cima da foto nos stories. Mude os campos e veja os dois formatos.</p>
@@ -52,13 +63,11 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 <div><div class="stage s"><canvas id="cs" width="1080" height="1920"></canvas></div><div class="cap">Stories 1080×1920</div></div>
 </div></div>
 
-<h2>Título repetido no Na brasa e em Receitas</h2>
-<p class="s">A aba já diz o nome da seção. O título logo abaixo passa a dizer o que está acontecendo agora.</p>
-<div class="ba">
-<div><span class="tagx bad">Hoje</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Na brasa</div><h3>Na brasa</h3><div class="m">4 itens na grelha</div></div></div></div>
-<div><span class="tagx good">Proposta</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Na brasa</div><h3>Picanha vira em 04:12</h3><div class="m">4 itens na grelha · servir às 13:00</div></div></div></div>
-<div><span class="tagx bad">Hoje</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Receitas</div><h3>Receitas</h3><div class="m">35 receitas</div></div></div></div>
-<div><span class="tagx good">Proposta</span><div class="ph"><div class="top"></div><div class="sheet"><div class="tab">Receitas</div><h3>O que vai junto da carne</h3><div class="m">35 receitas · 17 usam a brasa</div></div></div></div>
+<h2>Folha com aba, como na sua referência</h2>
+<p class="s">A aba é a parte alta da própria folha, com o nome da seção em letras pequenas, e desce numa curva suave até o resto da borda. O título grande fica logo abaixo e diz o que está acontecendo, sem repetir a aba.</p>
+<div class="phones">
+<div class="phone"><div class="media"></div><div class="folha"><div class="aba"><span>Na brasa</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C22 0 26 6 34 16 C42 26 46 40 64 40 L64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>Picanha vira em 04:12</h3><p>4 itens na grelha · servir às 13:00</p></div></div></div>
+<div class="phone"><div class="media"></div><div class="folha"><div class="aba"><span>Receitas</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C22 0 26 6 34 16 C42 26 46 40 64 40 L64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>O que vai junto da carne</h3><p>35 receitas · 17 usam a brasa</p></div></div></div>
 </div>
 </main>
 <script>
