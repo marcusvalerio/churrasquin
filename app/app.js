@@ -173,7 +173,7 @@
     if (!o.src) return '<span class="ph none" role="img" aria-label="' + esc(o.nome) + ' (sem foto)"><span aria-hidden="true">' + esc(o.nome) + '</span></span>';
     var w = size || 400, ws = o.ws || [400, 800];
     var set = ws.map(function (x) { return o.src + '-' + x + '.webp ' + x + 'w'; }).join(', ');
-    return '<span class="ph"><img src="' + o.src + '-' + w + '.webp" srcset="' + set + '" sizes="' + (sizes || (w >= 800 ? '(min-width:1000px) 440px, 100vw' : '160px')) + '" width="' + w + '" height="' + Math.round(w * (o.r || 1)) + '" alt="' + esc(o.alt == null ? o.nome : o.alt) + '" ' + (eager ? 'fetchpriority="high"' : 'loading="lazy"') + ' decoding="async"></span>';
+    return '<span class="ph"><img src="' + o.src + '-' + w + '.webp" srcset="' + set + '" sizes="' + (sizes || (w >= 800 ? '(min-width:1000px) 440px, 100vw' : '160px')) + '" width="' + w + '" height="' + Math.round(w * (o.r || 1)) + '" alt="' + esc(o.alt == null ? o.nome : o.alt) + '" ' + (eager ? 'fetchpriority="high"' : (JA[o.src] ? '' : 'loading="lazy"')) + ' decoding="' + (JA[o.src] ? 'sync' : 'async') + '"></span>';
   }
 
   /* ---------- timers reais ---------- */
@@ -201,6 +201,9 @@
   var main = $('#main'), tabs = $('#tabs'), top = $('#top'), toastEl = $('#toast');
   function route() { var h = location.hash; if (h.indexOf('#/') !== 0) return ['inicio']; return h.slice(2).split('/').map(decodeURIComponent); }
   var lastName = '', lastRot = '';
+  /* imagens já carregadas voltam sem lazy/async: re-render não pisca */
+  var JA = {};
+  document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG') { var m = (t.currentSrc || t.src).match(/\/assets\/(.+?)-\d+\.webp/); if (m) JA['assets/' + m[1]] = 1; } }, true);
   function render(soft) {
     var r = route(), n = r[0], html;
     if (n === 'abertura') { abertura(true); location.replace('#/inicio'); return; }
