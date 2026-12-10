@@ -191,8 +191,9 @@
   function thumb(k, id) {
     var e = estado(id), tm = S.timers[id], f = tm ? 1 - rest(tm) / tm.tot : 0, C2 = 2 * Math.PI * 21;
     var fe = fotoEst(k, id, e), o = fe.o, asd = fe.asd;
+    if (e === 'brasa') f = Math.max(f, .04);
     return '<span class="st st-' + e + (asd ? ' assada' : '') + '" data-st="' + k + ':' + id + '">' + ph({ src: o.src, ws: o.ws, alt: o.nome + ' — ' + EST[e].toLowerCase(), nome: o.nome }, 400, false, '44px') +
-      (e === 'cru' ? '' : '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rf" stroke-dasharray="' + C2.toFixed(1) + '" stroke-dashoffset="' + (C2 * (1 - f)).toFixed(1) + '"/></svg>') +
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rb"/>' + (e === 'cru' ? '' : '<circle cx="24" cy="24" r="21" class="rf" stroke-dasharray="' + C2.toFixed(1) + '" stroke-dashoffset="' + (C2 * (1 - f)).toFixed(1) + '"/>') + '</svg>' +
       '<em>' + EST[e] + '</em></span>';
   }
 
@@ -240,6 +241,8 @@
     setupCapa();
     tick();
   }
+  function topRolou() { top.classList.toggle('rolou', window.scrollY > 4); }
+  window.addEventListener('scroll', topRolou, { passive: true });
   function rerender() { var y = window.scrollY; render(true); window.scrollTo(0, y); }
   function go(p) { location.hash = '#/' + p; }
   window.addEventListener('hashchange', function () { render(); });
@@ -643,21 +646,25 @@
   window.addEventListener('resize', function () { if (route()[0] === 'fim') ccVivo(); });
   var bFil = null; /* filtro da faixa: null = todos; tocar seleciona, tocar de novo limpa */
   var RC = 2 * Math.PI * 34;
+  /* anel: nunca menos de 4% visível enquanto há tempo (o relógio diz o tempo real) */
+  function ringOff(r, tot) { var q = Math.max(0, r) / tot; return (RC * (q > 0 ? Math.min(q, .96) : 0)).toFixed(1); }
   function chCard(l, tm, e, hid) {
     var r = rest(tm), done = r <= 0, cru = e === 'cru' && !tm.run;
     var vira = !done && tm.run && r <= tm.tot / 2 && r > tm.tot / 2 - 45;
     var fe = fotoEst(l.k, l.id, e), o = fe.o;
     var av = '<span class="bav' + (fe.asd ? ' assada' : '') + '"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="bg" cx="36" cy="36" r="34"/>' +
-      (cru ? '' : '<circle class="fg" data-ring="' + l.id + '" cx="36" cy="36" r="34" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + (RC * Math.max(0, r) / tm.tot).toFixed(1) + '"/>') + '</svg>' +
+      (cru ? '' : '<circle class="fg" data-ring="' + l.id + '" cx="36" cy="36" r="34" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + ringOff(r, tm.tot) + '"/>') + '</svg>' +
       ph({ src: o.src, ws: o.ws, alt: o.nome + ' — ' + EST[e].toLowerCase(), nome: o.nome }, 400, false, '56px') + '</span>';
     var meta = esc(l.info || '') + (cru ? (l.info ? ' · ' : '') + '~' + l.min + ' min' : '');
     var top = '<div class="bc-top">' + av + '<div class="bc-id"><span class="bchip">' + EST[e] + '</span><b class="bc-nm">' + esc(l.nome) + '</b><span class="bc-meta num">' + meta + '</span></div></div>';
-    var acts = cru
+    var acts = done
+      ? '<div class="bc-acts">' + (tm.tir ? '' : '<button type="button" class="pr" data-ttir="' + l.id + '">Tirei</button>') + '<button type="button" data-tadd="' + l.id + '" aria-label="Mais 1 minuto em ' + esc(l.nome) + '">+1 min</button><button type="button" class="ic" data-treset="' + l.id + '" aria-label="Desfazer: zerar ' + esc(l.nome) + '">' + ico('reset') + '</button></div>'
+      : cru
       ? '<div class="bc-acts"><button type="button" class="pr" data-tgo="' + l.id + '">' + ico('play') + 'Começar</button></div>'
       : '<div class="bc-acts"><button type="button" class="pr" data-tgo="' + l.id + '">' + (tm.run ? ico('pause') + 'Pausar' : ico('play') + (done ? 'De novo' : 'Seguir')) + '</button><button type="button" data-tadd="' + l.id + '" aria-label="Mais 1 minuto em ' + esc(l.nome) + '">+1 min</button><button type="button" class="ic" data-treset="' + l.id + '" aria-label="Zerar ' + esc(l.nome) + '">' + ico('reset') + '</button></div>';
-    var body = cru ? (l.dica ? '<p class="bc-hint">' + esc(l.dica) + '</p>' : '') :
+    var body = done ? '<p class="bc-done" data-hint="' + l.id + '"><b>' + (tm.tir ? 'Tirado' : 'Pronto') + '</b> · ' + (tm.tir ? 'descansando 5 min' : 'tirar e descansar 5 min') + '</p>' : cru ? (l.dica ? '<p class="bc-hint">' + esc(l.dica) + '</p>' : '') :
       '<span class="bc-clock num" data-clock="' + l.id + '" role="timer" aria-live="off">' + fmt(r) + '</span><p class="bc-hint' + (done || vira ? ' go' : '') + '" data-hint="' + l.id + '">' + (done ? 'Tirar e descansar 5 min' : vira ? 'Virar agora' : esc(l.dica || '')) + '</p>';
-    return '<section class="bc bc-' + e + '" id="ch-' + l.id + '" aria-label="Timer ' + esc(l.nome) + '"' + (hid ? ' hidden' : '') + '>' + top + body + acts + '</section>';
+    return '<section class="bc bc-' + e + (done ? ' bc-fim' : '') + '" id="ch-' + l.id + '" aria-label="Timer ' + esc(l.nome) + '"' + (hid ? ' hidden' : '') + '>' + top + body + acts + '</section>';
   }
   var lastSt = {};
   function tick() {
@@ -668,7 +675,7 @@
       lastSt[id] = e;
       if (tm.run && r <= 0) { tm.run = false; tm.left = 0; save(); }
       var ck = $('[data-clock="' + id + '"]'); if (ck) ck.textContent = fmt(r);
-      var rg = $('[data-ring="' + id + '"]'); if (rg) rg.setAttribute('stroke-dashoffset', (RC * Math.max(0, r) / tm.tot).toFixed(1));
+      var rg = $('[data-ring="' + id + '"]'); if (rg) rg.setAttribute('stroke-dashoffset', ringOff(r, tm.tot));
       if (tm.run) { var h = $('[data-hint="' + id + '"]'); if (h && r <= tm.tot / 2 && r > tm.tot / 2 - 45 && h.textContent !== 'Virar agora') { h.textContent = 'Virar agora'; h.classList.add('go'); } }
     });
     if (need && route()[0] === 'brasa') rerender();
@@ -819,9 +826,10 @@
     else if (d.rec) { var rr = rById[d.rec]; if (S.recs[d.rec]) { delete S.recs[d.rec]; upd(); toast(rr.nome + ' saiu do plano.'); } else { S.recs[d.rec] = 1; upd(); toast(rr.nome + ' no plano' + (rr.brasa.length ? ', com ' + rr.brasa.map(function (i) { return aById[i].nome.toLowerCase(); }).join(', ') + ' na brasa.' : '.')); } }
     else if (d.bf) { bFil = bFil === d.bf ? null : d.bf; rerender(); var fb = $('[data-bf="' + d.bf + '"]'); if (fb) fb.focus({ preventScroll: true }); }
     else if (b.hasAttribute('data-bsol')) { S.sol = S.sol === false; upd(); var sb = $('[data-bsol]'); if (sb) sb.focus({ preventScroll: true }); }
-    else if (d.tgo) { var tm = S.timers[d.tgo], r = rest(tm); if (!S.brasa0 || Date.now() - S.brasa0 > 864e5) S.brasa0 = Date.now(); if (r <= 0) { tm.left = tm.tot; tm.run = true; tm.t0 = Date.now(); } else if (tm.run) { tm.left = r; tm.run = false; } else { tm.run = true; tm.t0 = Date.now(); } lastSt[d.tgo] = estado(d.tgo); upd(); }
-    else if (d.tadd) { var t2 = S.timers[d.tadd], r2 = rest(t2) + 60; if (t2.run) { t2.left = r2; t2.t0 = Date.now(); } else t2.left = r2; t2.tot = Math.max(t2.tot, r2); if (r2 > 0 && !t2.run && t2.left === 60) { t2.run = false; } lastSt[d.tadd] = estado(d.tadd); upd(); }
-    else if (d.treset) { var t3 = S.timers[d.treset], prev = { left: rest(t3), run: t3.run, t0: Date.now() }; t3.left = t3.tot; t3.run = false; lastSt[d.treset] = 'cru'; upd(); toast('Timer zerado.', function () { t3.left = prev.left; t3.run = prev.run; t3.t0 = Date.now(); lastSt[d.treset] = estado(d.treset); upd(); }); }
+    else if (d.tgo) { var tm = S.timers[d.tgo], r = rest(tm); if (!S.brasa0 || Date.now() - S.brasa0 > 864e5) S.brasa0 = Date.now(); if (r <= 0) { tm.left = tm.tot; tm.run = true; tm.t0 = Date.now(); tm.tir = false; } else if (tm.run) { tm.left = r; tm.run = false; } else { tm.run = true; tm.t0 = Date.now(); } lastSt[d.tgo] = estado(d.tgo); upd(); }
+    else if (d.ttir) { var t4 = S.timers[d.ttir]; t4.tir = true; upd(); toast('Tirado do fogo.', function () { t4.tir = false; upd(); }); }
+    else if (d.tadd) { if (S.timers[d.tadd]) S.timers[d.tadd].tir = false; var t2 = S.timers[d.tadd], r2 = rest(t2) + 60; if (t2.run) { t2.left = r2; t2.t0 = Date.now(); } else t2.left = r2; t2.tot = Math.max(t2.tot, r2); if (r2 > 0 && !t2.run && t2.left === 60) { t2.run = false; } lastSt[d.tadd] = estado(d.tadd); upd(); }
+    else if (d.treset) { var t3 = S.timers[d.treset], prev = { left: rest(t3), run: t3.run, t0: Date.now() }; t3.left = t3.tot; t3.run = false; t3.tir = false; lastSt[d.treset] = 'cru'; upd(); toast('Timer zerado.', function () { t3.left = prev.left; t3.run = prev.run; t3.t0 = Date.now(); lastSt[d.treset] = estado(d.treset); upd(); }); }
     else if (d.rmx) { var n = d.rmx, ix = S.extra.indexOf(n); S.extra.splice(ix, 1); upd(); toast('“' + n + '” removido.', function () { S.extra.splice(ix, 0, n); upd(); }); }
   });
   document.addEventListener('change', function (e) {
