@@ -35,7 +35,7 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 .bad{background:#FBE3DC;color:#9B2C0E}.good{background:#E2EFDF;color:#24521F}
 .phones{display:flex;gap:32px;flex-wrap:wrap}
 .phone{width:340px;max-width:100%;height:520px;border-radius:40px;overflow:hidden;position:relative;border:10px solid #1a1a1a;background:#F8F7F3}
-.phone .media{position:absolute;inset:0 0 auto 0;height:300px;background:url(fundo.webp) center/cover}
+.phone .media{position:absolute;inset:0 0 auto 0;width:100%;height:300px;object-fit:cover;background:#222}
 .folha{position:absolute;left:0;right:0;top:240px;bottom:0}
 .aba{display:flex;align-items:stretch;height:40px}
 .aba span{background:#F8F7F3;border-top-left-radius:20px;padding:0 12px 0 24px;display:flex;align-items:flex-end;font-size:13px;line-height:16px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#1b1b1b}
@@ -65,10 +65,8 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 
 <h2>Folha com aba, como na sua referência</h2>
 <p class="s">A aba é a parte alta da própria folha, com o nome da seção em letras pequenas, e desce numa curva suave até o resto da borda. O título grande fica logo abaixo e diz o que está acontecendo, sem repetir a aba.</p>
-<div class="phones">
-<div class="phone"><div class="media"></div><div class="folha"><div class="aba"><span>Na brasa</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>Picanha vira em 04:12</h3><p>4 itens na grelha · servir às 13:00</p></div></div></div>
-<div class="phone"><div class="media"></div><div class="folha"><div class="aba"><span>Receitas</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>O que vai junto da carne</h3><p>35 receitas · 17 usam a brasa</p></div></div></div>
-</div>
+<div class="phones"><div class="phone"><video class="media" src="planejar-leve.mp4" autoplay muted loop playsinline></video><div class="folha"><div class="aba"><span>Planejar</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>Quantos vêm no sábado?</h3><p>Turma, fome e duração · 1 de 4</p></div></div></div><div class="phone"><video class="media" src="abertura-leve.mp4" autoplay muted loop playsinline></video><div class="folha"><div class="aba"><span>Na brasa</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>Picanha vira em 04:12</h3><p>4 itens na grelha · servir às 13:00</p></div></div></div><div class="phone"><video class="media" src="c-picanha-vertical-leve.mp4" autoplay muted loop playsinline></video><div class="folha"><div class="aba"><span>Receitas</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>O que vai junto da carne</h3><p>35 receitas · 17 usam a brasa</p></div></div></div></div>
+<p class="s" style="margin-top:16px">Vídeos do Muse: Planejar (vídeo da etapa), Na brasa (vídeo de abertura) e Receitas (o "c" de picanha, só para ver o efeito; os vídeos de brasa e receitas ainda não chegaram).</p>
 </main>
 <script>
 var $=function(i){return document.getElementById(i)},cor='#FFFFFF',ic={};
