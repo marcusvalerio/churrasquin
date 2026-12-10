@@ -36,14 +36,23 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 .phones{display:flex;gap:32px;flex-wrap:wrap}
 .phone{width:340px;max-width:100%;height:520px;border-radius:40px;overflow:hidden;position:relative;border:10px solid #1a1a1a;background:#F8F7F3}
 .phone .media{position:absolute;inset:0 0 auto 0;width:100%;height:300px;object-fit:cover;background:#222}
-.folha{position:absolute;left:0;right:0;top:240px;bottom:0}
-.aba{display:flex;align-items:stretch;height:40px}
-.aba span{background:#F8F7F3;border-top-left-radius:20px;padding:0 12px 0 24px;display:flex;align-items:flex-end;font-size:13px;line-height:16px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap;color:#1b1b1b}
-.aba svg{width:64px;height:40px;flex:none;fill:#F8F7F3;display:block;margin-left:-1px}
-
-.corpo{background:#F8F7F3;border-top-right-radius:20px;padding:18px 24px 24px;margin-top:-1px;height:100%}
-.corpo h3{margin:0 0 8px;font-size:30px;line-height:1.1;letter-spacing:-.02em;font-weight:600}
-.corpo p{margin:0;color:var(--mut);font-size:15px}
+.folha{position:absolute;left:0;right:0;top:216px;bottom:0;will-change:transform}
+.aba{display:flex;align-items:stretch;height:34px}
+.aba span{background:#F8F7F3;border-top-left-radius:16px;padding:2px 4px 0 22px;display:flex;align-items:center;font-size:15px;line-height:18px;font-weight:500;letter-spacing:.01em;text-transform:uppercase;white-space:nowrap;color:#111}
+.aba svg{width:44px;height:34px;flex:none;fill:#F8F7F3;display:block;margin-left:-1px;transform-origin:0 100%}
+.corpo{background:#F8F7F3;border-top-right-radius:16px;padding:10px 22px 24px;margin-top:-1px;height:100%}
+.corpo h3{margin:0 0 6px;font-size:32px;line-height:1.08;letter-spacing:-.025em;font-weight:600;color:#111}
+.corpo p{margin:0;color:var(--mut);font-size:16px;line-height:1.35}
+.folha.abre{animation:sobe .8s cubic-bezier(.22,1.25,.36,1) both}
+.folha.abre .aba svg{animation:desdobra .45s cubic-bezier(.2,.8,.2,1) .25s both}
+.folha.abre .aba span b,.folha.abre h3,.folha.abre .corpo p{animation:entra .45s cubic-bezier(.2,.8,.2,1) both}
+.folha.abre .aba span b{animation-delay:.3s}.folha.abre h3{animation-delay:.4s}.folha.abre .corpo p{animation-delay:.5s}
+.aba span b{font-weight:inherit;display:inline-block}
+@keyframes sobe{from{transform:translateY(110px)}to{transform:none}}
+@keyframes desdobra{from{transform:scaleX(0)}to{transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#repetir{margin-top:16px;font:500 13px Inter,sans-serif;color:var(--mut);background:none;border:1px solid #ddd9cf;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.folha.abre,.folha.abre *{animation:none!important}}
 </style></head><body><main>
 <h1>Selo do churrasco, personalizado</h1>
 <p class="s">O selo é montado pelo app com os dados do seu churrasco, com fundo transparente para colar por cima da foto nos stories. Mude os campos e veja os dois formatos.</p>
@@ -64,8 +73,9 @@ input[type=text],input[type=date],input[type=number]{font:inherit;color:var(--in
 </div></div>
 
 <h2>Folha com aba, como na sua referência</h2>
-<p class="s">A aba é a parte alta da própria folha, com o nome da seção em letras pequenas, e desce numa curva suave até o resto da borda. O título grande fica logo abaixo e diz o que está acontecendo, sem repetir a aba.</p>
-<div class="phones"><div class="phone"><video class="media" src="planejar-leve.mp4" autoplay muted loop playsinline></video><div class="folha"><div class="aba"><span>Planejar</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>Quantos vêm no sábado?</h3><p>Turma, fome e duração · 1 de 4</p></div></div></div><div class="phone"><video class="media" src="abertura-leve.mp4" autoplay muted loop playsinline></video><div class="folha"><div class="aba"><span>Na brasa</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>Picanha vira em 04:12</h3><p>4 itens na grelha · servir às 13:00</p></div></div></div><div class="phone"><video class="media" src="c-picanha-vertical-leve.mp4" autoplay muted loop playsinline></video><div class="folha"><div class="aba"><span>Receitas</span><svg viewBox="0 0 64 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C28 0 36 40 64 40 L0 40 Z"/></svg></div><div class="corpo"><h3>O que vai junto da carne</h3><p>35 receitas · 17 usam a brasa</p></div></div></div></div>
+<p class="s">A aba é a parte alta da própria folha, com o nome da seção, e desce numa curva suave até o resto da borda. O título grande fica logo abaixo e diz o que está acontecendo, sem repetir a aba.</p>
+<div class="phones"><div class="phone"><video class="media" src="planejar-leve.mp4" autoplay muted loop playsinline></video><div class="folha abre"><div class="aba"><span><b>Planejar</b></span><svg viewBox="0 0 44 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C20 0 24 34 44 34 L0 34 Z"/></svg></div><div class="corpo"><h3>Quantos vêm no sábado?</h3><p>Turma, fome e duração · 1 de 4</p></div></div></div><div class="phone"><video class="media" src="abertura-leve.mp4" autoplay muted loop playsinline></video><div class="folha abre"><div class="aba"><span><b>Na brasa</b></span><svg viewBox="0 0 44 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C20 0 24 34 44 34 L0 34 Z"/></svg></div><div class="corpo"><h3>Picanha vira em 04:12</h3><p>4 itens na grelha · servir às 13:00</p></div></div></div><div class="phone"><video class="media" src="c-picanha-vertical-leve.mp4" autoplay muted loop playsinline></video><div class="folha abre"><div class="aba"><span><b>Receitas</b></span><svg viewBox="0 0 44 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 C20 0 24 34 44 34 L0 34 Z"/></svg></div><div class="corpo"><h3>O que vai junto da carne</h3><p>35 receitas · 17 usam a brasa</p></div></div></div></div>
+<button id="repetir" type="button">Repetir abertura</button>
 <p class="s" style="margin-top:16px">Vídeos do Muse: Planejar (vídeo da etapa), Na brasa (vídeo de abertura) e Receitas (o "c" de picanha, só para ver o efeito; os vídeos de brasa e receitas ainda não chegaram).</p>
 </main>
 <script>
@@ -93,4 +103,5 @@ document.querySelectorAll('#cor button').forEach(function(b){b.onclick=function(
 function dl(id,n){var a=document.createElement('a');a.download=n;a.href=$(id).toDataURL('image/png');a.click()}
 $('bq').onclick=function(){dl('cq','selo-churrasquin.png')};$('bs').onclick=function(){dl('cs','selo-churrasquin-stories.png')};
 document.fonts.ready.then(all);all();
+$('repetir').onclick=function(){document.querySelectorAll('.folha').forEach(function(f){f.classList.remove('abre');void f.offsetWidth;f.classList.add('abre')})};
 </script></body></html>
