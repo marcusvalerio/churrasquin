@@ -1,0 +1,158 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>churrasquin · cronômetro · 3 opções</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-10:40px;
+--pad-card:var(--space-4);--h-ctl:44px;--h-btn:52px;
+--aco:#E9ECEA;--aco2:#D5DAD7;--aco3:#B9C0BC;--painel:#FFFFFF;--recesso:#F4F6F5;--tinta:#0F1412;--tinta2:#46504C;--linha:#C4CBC7;--fio:#DCE1DE;
+--folha:#2D6A34;--folha-soft:#DCEBD9;--sinal:#B93D0C;--sinal-soft:#FBE4D8;--ambar:#FFB000;
+--f:'Inter',system-ui,sans-serif;--r1:6px;--r2:10px;--e-out:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--f);font-feature-settings:"cv11","ss01";color:var(--tinta);background:var(--aco);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+img{display:block;max-width:100%}
+.tnum{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--folha);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:var(--space-8) var(--space-5)}
+.intro h1{font-size:32px;letter-spacing:-.035em;margin:0 0 var(--space-2);line-height:1.1}
+.intro p{color:var(--tinta2);margin:0;max-width:60ch}
+.ctx{margin:var(--space-6) 0 var(--space-8);max-width:390px;background:#fff;border-radius:var(--r2);padding:var(--space-4) var(--space-5);border:1px solid var(--linha)}
+.ctx .tag{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--sinal)}
+.ctx h2{font-size:32px;letter-spacing:-.035em;margin:var(--space-1) 0 0;line-height:1.1}
+.ctx small{display:block;font-size:12px;color:var(--tinta2);margin-bottom:var(--space-2)}
+.grid{display:grid;grid-template-columns:repeat(3,390px);gap:var(--space-6);justify-content:center}
+.opt>header{margin-bottom:var(--space-3)}
+.opt>header b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:var(--r1);background:var(--tinta);color:#fff;font-size:16px;margin-right:var(--space-2)}
+.opt>header strong{font-size:20px;letter-spacing:-.025em}
+.opt>header p{font-size:14px;color:var(--tinta2);margin:var(--space-1) 0 0}
+.phone{background:var(--aco);border:1px solid var(--linha);border-radius:24px;padding:var(--space-5);display:grid;gap:var(--space-3);overflow:hidden}
+.pic{border-radius:var(--r1);object-fit:cover}
+.meta{font-size:14px;color:var(--tinta2)}
+.nm{font-size:20px;font-weight:700;letter-spacing:-.025em;line-height:1.2}
+@media (max-width:1300px){.grid{grid-template-columns:minmax(0,390px);}}
+
+/* ===== A Limpa ===== */
+.A .sum{display:flex;gap:var(--space-1);align-items:center}
+.A .sum span{font-size:14px;font-weight:600;white-space:nowrap;padding:var(--space-1) var(--space-2);border-radius:999px;background:#fff;border:1px solid var(--fio);min-height:32px;display:inline-flex;align-items:center;gap:var(--space-2)}
+.A .sum i{width:8px;height:8px;border-radius:50%;background:var(--aco3)}
+.A .sum .b{border-color:var(--sinal);color:var(--sinal)} .A .sum .b i{background:var(--sinal)}
+.A .sum .p i{background:var(--folha)}
+.A .sum .sol{margin-left:auto;background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.A .card{background:#fff;border:1px solid var(--fio);border-radius:12px;padding:var(--pad-card)}
+.A .top{display:flex;gap:var(--space-4);align-items:center}
+.A .av{position:relative;width:72px;height:72px;flex:none}
+.A .av img{width:56px;height:56px;margin:8px;border-radius:50%;object-fit:cover}
+.A .av svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.A .av circle{fill:none;stroke-width:3}
+.A .av .bg{stroke:var(--fio)} .A .av .fg{stroke:var(--sinal);stroke-linecap:round}
+.A .chip{display:inline-block;font-size:12px;font-weight:600;padding:2px var(--space-2);border-radius:4px;background:var(--sinal-soft);color:var(--sinal)}
+.A .chip.cru{background:var(--recesso);color:var(--tinta2)}
+.A .clock{font-size:48px;font-weight:600;letter-spacing:-.05em;line-height:1;margin-top:var(--space-4)}
+.A .hint{font-size:16px;font-weight:500;color:var(--tinta2);margin-top:var(--space-1)}
+.A .acts{display:flex;gap:var(--space-2);margin-top:var(--space-4)}
+.A .acts button{min-height:var(--h-ctl);border-radius:var(--r1);border:1px solid var(--linha);background:#fff;font-weight:600;font-size:16px;padding:0 var(--space-4)}
+.A .acts .pr{flex:1;background:var(--tinta);color:#fff;border-color:var(--tinta)}
+
+/* ===== B Fundo ===== */
+.B .sum{display:grid;grid-template-columns:repeat(3,1fr) auto;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--fio)}
+.B .sum span{padding:var(--space-2) var(--space-3);font-size:12px;font-weight:600;color:var(--tinta2);line-height:1.2}
+.B .sum span b{display:block;font-size:20px;color:var(--tinta)}
+.B .sum span+span{border-left:1px solid var(--fio)}
+.B .sum .b{background:var(--sinal-soft)} .B .sum .b b{color:var(--sinal)}
+.B .sum .sol{display:grid;place-items:center;color:var(--tinta)}
+.B .card{position:relative;background:#fff;border:1px solid var(--fio);border-radius:12px;padding:var(--pad-card);overflow:hidden;isolation:isolate}
+.B .fill{position:absolute;inset:0;background:var(--sinal-soft);transform-origin:left;transform:scaleX(var(--p,0));z-index:-1;transition:transform 1s linear}
+.B .fill::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:var(--sinal)}
+.B .card.cru .fill{display:none}
+.B .row{display:flex;gap:var(--space-3);align-items:center}
+.B .row img{width:48px;height:48px}
+.B .row>div{flex:1;min-width:0}
+.B .st{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sinal)}
+.B .cru .st{color:var(--tinta2)}
+.B .big{display:flex;align-items:baseline;justify-content:space-between;margin-top:var(--space-3)}
+.B .clock{font-size:56px;font-weight:600;letter-spacing:-.055em;line-height:1}
+.B .pct{font-size:16px;font-weight:600;color:var(--sinal)}
+.B .hint{font-size:16px;font-weight:500;margin-top:var(--space-1)}
+.B .acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-2);margin-top:var(--space-4)}
+.B .acts button{min-height:var(--h-ctl);border-radius:var(--r1);border:1px solid var(--linha);background:rgba(255,255,255,.85);font-weight:600;font-size:16px}
+.B .acts .pr{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.B .cru .acts{grid-template-columns:1fr}
+
+/* ===== C Escuro ===== */
+.C .sum{display:flex;gap:var(--space-4);align-items:center;font-size:14px;font-weight:600;padding:0 var(--space-1);flex-wrap:wrap}
+.C .sum span{display:inline-flex;align-items:center;gap:var(--space-1)}
+.C .sum i{width:10px;height:10px;border-radius:2px;background:var(--aco3)}
+.C .sum .b i{background:var(--sinal)} .C .sum .p i{background:var(--folha)}
+.C .sum .sol{margin-left:auto;background:#111;color:var(--ambar);padding:var(--space-1) var(--space-2);border-radius:4px}
+.C .run{background:#111;color:#fff;border-radius:16px;padding:var(--space-5)}
+.C .run .hd{display:flex;gap:var(--space-3);align-items:center}
+.C .run .hd img{width:40px;height:40px}
+.C .run .meta{color:#B9C0BC}
+.C .run .tag{margin-left:auto;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--ambar)}
+.C .body{display:flex;align-items:center;justify-content:space-between;margin-top:var(--space-4);gap:var(--space-3)}
+.C .clock{font-size:68px;font-weight:600;letter-spacing:-.055em;line-height:1}
+.C .hint{font-size:16px;color:#D5DAD7;margin-top:var(--space-1)}
+.C .ring{width:80px;height:80px;transform:rotate(-90deg);flex:none}
+.C .ring circle{fill:none;stroke-width:6}
+.C .ring .bg{stroke:#2a2f2d} .C .ring .fg{stroke:#E8541C;stroke-linecap:round}
+.C .acts{display:grid;grid-template-columns:2fr 1fr 1fr;gap:var(--space-2);margin-top:var(--space-5)}
+.C .acts button{min-height:var(--h-btn);border-radius:var(--r1);border:1px solid #3a403d;background:#1c211f;color:#fff;font-weight:600;font-size:16px}
+.C .acts .pr{background:var(--ambar);color:#111;border-color:var(--ambar)}
+.C .line{display:flex;align-items:center;gap:var(--space-3);background:#fff;border:1px solid var(--fio);border-radius:12px;padding:var(--space-2) var(--space-2) var(--space-2) var(--space-3)}
+.C .line img{width:40px;height:40px}
+.C .line>div{flex:1;min-width:0}
+.C .line .nm{font-size:16px}
+.C .line .meta{font-size:14px}
+.C .line button{min-height:var(--h-ctl);border-radius:var(--r1);border:0;background:var(--tinta);color:#fff;font-weight:600;padding:0 var(--space-4)}
+@media (prefers-reduced-motion:reduce){.B .fill{transition:none}}
+.phone>*{min-width:0}.A .acts button,.C .acts button{white-space:nowrap;padding:0 var(--space-3)}.A .sum .sol{margin-left:auto}.C .sum{gap:var(--space-3);flex-wrap:nowrap}.C .sum span{white-space:nowrap}@media (max-width:430px){.phone{padding:var(--space-3);border-radius:16px}.A .sum span{font-size:12px}.C .sum{font-size:12px}.C .clock{font-size:56px}}
+</style></head><body><div class="wrap">
+<section class="intro"><h1>Cronômetro · 3 caminhos</h1><p>Sem faixa lateral. Mesmo conteúdo, três posturas. Os cronômetros estão rodando de verdade.</p></section>
+<div class="ctx" aria-label="Contexto atual"><small>Cabeçalho atual (contexto)</small><span class="tag">NA BRASA</span><h2>Fraldinha vira em <span class="tnum" data-vira>17:29</span></h2></div>
+<div class="grid">
+<!-- A -->
+<section class="opt A"><header><b>A</b><strong>Limpa</strong><p>Cartão branco calmo; o anel fino em volta da foto conta o tempo.</p></header>
+<div class="phone">
+<div class="sum"><span><i></i>4 cru</span><span class="b"><i></i>1 na brasa</span><span class="p"><i></i>0 pronto</span><span class="sol">Modo sol</span></div>
+<article class="card"><div class="top"><div class="av"><svg viewBox="0 0 72 72"><circle class="bg" cx="36" cy="36" r="34"/><circle class="fg" data-ring="213.6" cx="36" cy="36" r="34" stroke-dasharray="213.6"/></svg><img src="fraldinha-400.webp" alt=""></div>
+<div><span class="chip">Na brasa</span><div class="nm">Fraldinha</div><div class="meta tnum">1,2 kg · lado 1</div></div></div>
+<div class="clock tnum" data-clock>34:59</div><div class="hint">Ao ponto</div>
+<div class="acts"><button class="pr">Pausar</button><button>+1 min</button><button aria-label="Reiniciar">↺</button></div></article>
+<article class="card"><div class="top"><div class="av"><svg viewBox="0 0 72 72"><circle class="bg" cx="36" cy="36" r="34"/></svg><img src="linguica-toscana-400.webp" alt=""></div>
+<div><span class="chip cru">Cru</span><div class="nm">Linguiça toscana</div><div class="meta tnum">800 g · ~20 min</div></div></div>
+<div class="acts"><button class="pr">Começar</button></div></article>
+</div></section>
+<!-- B -->
+<section class="opt B"><header><b>B</b><strong>Progresso no fundo</strong><p>O cartão se enche de brasa clara da esquerda para a direita; o tempo é o próprio cartão.</p></header>
+<div class="phone">
+<div class="sum"><span><b>4</b>cru</span><span class="b"><b>1</b>na brasa</span><span><b>0</b>pronto</span><span class="sol">Sol ☀</span></div>
+<article class="card"><div class="fill" data-fill></div><div class="row"><img class="pic" src="fraldinha-400.webp" alt=""><div><div class="st">Na brasa</div><div class="nm">Fraldinha</div></div><span class="meta tnum">1,2 kg</span></div>
+<div class="big"><span class="clock tnum" data-clock>34:59</span><span class="pct tnum" data-pct>0%</span></div><div class="hint">Ao ponto</div>
+<div class="acts"><button class="pr">Pausar</button><button>+1 min</button><button aria-label="Reiniciar">↺</button></div></article>
+<article class="card cru"><div class="row"><img class="pic" src="linguica-toscana-400.webp" alt=""><div><div class="st">Cru</div><div class="nm">Linguiça toscana</div></div><span class="meta tnum">~20 min</span></div>
+<div class="acts"><button class="pr">Começar</button></div></article>
+</div></section>
+<!-- C -->
+<section class="opt C"><header><b>C</b><strong>Escuro na brasa</strong><p>Só o que está no fogo vira carvão; o resto encolhe para uma linha.</p></header>
+<div class="phone">
+<div class="sum"><span><i></i>4 cru</span><span class="b"><i></i>1 na brasa</span><span class="p"><i></i>0 pronto</span><span class="sol">Modo sol</span></div>
+<article class="run"><div class="hd"><img class="pic" src="fraldinha-400.webp" alt=""><div><div class="nm">Fraldinha</div><div class="meta tnum">1,2 kg · lado 1</div></div><span class="tag">● NA BRASA</span></div>
+<div class="body"><div><div class="clock tnum" data-clock>34:59</div><div class="hint">Ao ponto</div></div>
+<svg class="ring" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" data-ring="213.6" cx="40" cy="40" r="34" stroke-dasharray="213.6"/></svg></div>
+<div class="acts"><button class="pr">Pausar</button><button>+1 min</button><button aria-label="Reiniciar">↺</button></div></article>
+<article class="line"><img class="pic" src="linguica-toscana-400.webp" alt=""><div><div class="nm">Linguiça toscana</div><div class="meta tnum">800 g · ~20 min</div></div><button>Começar</button></article>
+</div></section>
+</div></div>
+<script>
+const TOTAL=35*60, start=Date.now()-1000*0, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const f=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function tick(){const el=Math.floor((Date.now()-start)/1000)+60*8; // começa com 8 min passados para mostrar progresso
+ const left=Math.max(0,TOTAL-el), p=(TOTAL-left)/TOTAL;
+ document.querySelectorAll('[data-clock]').forEach(n=>n.textContent=f(left));
+ document.querySelectorAll('[data-ring]').forEach(c=>c.style.strokeDashoffset=(+c.dataset.ring*(1-p)).toFixed(1));
+ document.querySelectorAll('[data-fill]').forEach(n=>n.style.setProperty('--p',p.toFixed(4)));
+ document.querySelectorAll('[data-pct]').forEach(n=>n.textContent=Math.round(p*100)+'%');
+ const v=Math.max(0,left-17*60-30);document.querySelector('[data-vira]').textContent=f(v);}
+tick();setInterval(tick,1000);
+</script></body></html>
