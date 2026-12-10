@@ -58,7 +58,7 @@
 
   /* ---------- estado ---------- */
   var KEY = 'churrasquin.v2';
-  var DEF = { adultos: 10, criancas: 2, ap: 'confortavel', dur: 4, incluir: null, sel: {}, alem: {}, recs: {}, hora: 13 * 60, check: {}, extra: [], timers: {}, aba: 'carnes', filtro: 'todos', selo: 0, q: '', rcat: 'todas', last: 'picanha', cc: { nome: '', local: '', cortes: true }, brasa0: 0 };
+  var DEF = { adultos: 10, criancas: 2, ap: 'confortavel', dur: 4, incluir: null, sel: {}, alem: {}, recs: {}, hora: 13 * 60, check: {}, extra: [], timers: {}, aba: 'carnes', filtro: 'todos', selo: 0, q: '', rcat: 'todas', last: 'picanha', cc: { nome: '', local: '', cortes: true }, brasa0: 0, sol: true };
   var S = (function () { try { var s = JSON.parse(localStorage.getItem(KEY)); return Object.assign({}, DEF, s || {}); } catch (e) { return Object.assign({}, DEF); } })();
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
 
@@ -181,11 +181,16 @@
   function rest(tm) { return tm.run ? Math.max(0, tm.left - (Date.now() - tm.t0) / 1000) : tm.left; }
   function estado(id) { var tm = S.timers[id]; if (!tm) return 'cru'; var r = rest(tm); if (r <= 0) return 'pronto'; if (tm.run || r < tm.tot) return 'brasa'; return 'cru'; }
   var EST = { cru: 'Cru', brasa: 'Na brasa', pronto: 'Pronto' };
-  function thumb(k, id) {
-    var e = estado(id), tm = S.timers[id], f = tm ? 1 - rest(tm) / tm.tot : 0, C2 = 2 * Math.PI * 21;
-    var o = k === 'c' ? (e === 'pronto' ? phAssado(byId[id]) : null) : (e === 'pronto' ? phAlemPronto(aById[id]) : null);
+  /* foto do item conforme o estado: pronto usa a foto assada quando existe */
+  function fotoEst(k, id, e) {
+    var o = e === 'pronto' ? (k === 'c' ? phAssado(byId[id]) : phAlemPronto(aById[id])) : null;
     var asd = !!(o && o.src);
     if (!asd) o = k === 'c' ? phCorte(byId[id]) : phAlem(aById[id]);
+    return { o: o, asd: asd };
+  }
+  function thumb(k, id) {
+    var e = estado(id), tm = S.timers[id], f = tm ? 1 - rest(tm) / tm.tot : 0, C2 = 2 * Math.PI * 21;
+    var fe = fotoEst(k, id, e), o = fe.o, asd = fe.asd;
     return '<span class="st st-' + e + (asd ? ' assada' : '') + '" data-st="' + k + ':' + id + '">' + ph({ src: o.src, ws: o.ws, alt: o.nome + ' — ' + EST[e].toLowerCase(), nome: o.nome }, 400, false, '44px') +
       (e === 'cru' ? '' : '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rf" stroke-dasharray="' + C2.toFixed(1) + '" stroke-dashoffset="' + (C2 * (1 - f)).toFixed(1) + '"/></svg>') +
       '<em>' + EST[e] + '</em></span>';
@@ -208,7 +213,7 @@
     else if (n === 'lista') html = vLista();
     else if (n === 'fim') html = vFim();
     else { n = 'inicio'; html = vInicio(); }
-    var sol = n === 'brasa';
+    var sol = n === 'brasa' && S.sol !== false;
     main.className = sol ? 'sol' : '';
     document.body.classList.toggle('sol', sol); document.documentElement.classList.toggle('sol', sol);
     main.innerHTML = html;
@@ -493,12 +498,14 @@
   function vBrasa() {
     var p = plano(), it = itensBrasa(p);
     var cnt = { cru: 0, brasa: 0, pronto: 0 };
-    var ch = it.map(function (l, i) { var tm = tmOf(l.id, l.min); cnt[estado(l.id)]++; return chCard(l, tm, i); }).join('');
+    var vis = 0, ch = it.map(function (l, i) { var tm = tmOf(l.id, l.min), e = estado(l.id); cnt[e]++; var hid = bFil && bFil !== e; if (!hid) vis++; return chCard(l, tm, e, hid); }).join('');
+    if (it.length && !vis) ch += '<p class="bvazio">' + { cru: 'Nada cru: tudo já foi pra grelha.', brasa: 'Nada na brasa agora.', pronto: 'Nada pronto ainda.' }[bFil] + '</p>';
     if (!it.length) ch = vazioCena('Grelha vazia. <a href="#/planejar/1">Planeje o churrasco</a> e os timers aparecem aqui.');
     var fim = it.length && cnt.pronto === it.length, cf = phCena('cena-fatiando', '');
     if (fim) ch = '<section class="fim" aria-labelledby="fimt">' + (cf.src ? ph(cf, 800, false, '(min-width:1000px) 840px, calc(100vw - 40px)') : '') + '<div><h2 id="fimt">Fim de brasa</h2><p>Descansa 5 min e fatia contra a fibra.</p><a class="btn amb full" href="#/fim" style="margin-top:var(--space-3)">Encerrar e compartilhar</a></div></section>' + ch;
     return capaTopo('brasa', 'Na brasa') + folha('Na brasa', esc(brasaTit()), it.length ? it.length + ' itens na grelha · servir às ' + hm(S.hora) : 'Planeje e os timers aparecem aqui',
-      '<div class="stbar num" aria-label="Estados"><span><i></i>' + cnt.cru + ' cru</span><span><i class="d-brasa"></i>' + cnt.brasa + ' na brasa</span><span><i class="d-pronto"></i>' + cnt.pronto + ' pronto</span><span class="solbadge">Modo sol</span></div>' +
+      '<div class="bsum"><div class="bseg" role="group" aria-label="Filtrar por estado">' + ['cru', 'brasa', 'pronto'].map(function (k) { return '<button type="button" data-bf="' + k + '" aria-pressed="' + (bFil === k) + '">' + EST[k] + ' <b class="num">' + cnt[k] + '</b></button>'; }).join('') + '</div>' +
+      '<button type="button" class="bsol" data-bsol aria-pressed="' + (S.sol !== false) + '" aria-label="Modo sol (alto contraste)">' + ico('sun') + '</button></div>' +
       '<div class="chs">' + ch + '</div>' +
       (it.length ? '<div class="sub" style="margin-top:var(--gap-secao)"><b>Linha do tempo</b><span>servir ' + hm(S.hora) + ' · <a class="link" href="#/planejar/4">mudar</a></span></div><ol class="tl">' + tlItems(true) + '</ol>' +
         (fim ? '' : '<a class="btn full" href="#/fim" style="margin-top:var(--space-4)">Encerrar e compartilhar</a>') : ''));
@@ -634,13 +641,23 @@
   });
   document.addEventListener('click', function (e) { var b = e.target.closest('[data-cc]'); if (b) ccExportar(b.dataset.cc); });
   window.addEventListener('resize', function () { if (route()[0] === 'fim') ccVivo(); });
-  function chCard(l, tm, i) {
-    var r = rest(tm), C2 = 2 * Math.PI * 30, done = r <= 0;
+  var bFil = null; /* filtro da faixa: null = todos; tocar seleciona, tocar de novo limpa */
+  var RC = 2 * Math.PI * 34;
+  function chCard(l, tm, e, hid) {
+    var r = rest(tm), done = r <= 0, cru = e === 'cru' && !tm.run;
     var vira = !done && tm.run && r <= tm.tot / 2 && r > tm.tot / 2 - 45;
-    return '<section class="ch' + (done ? ' done' : tm.run ? ' run' : '') + '" id="ch-' + l.id + '" aria-label="Timer ' + esc(l.nome) + '"><div class="ch-h"><div class="row">' + thumb(l.k, l.id) + '<b>' + esc(l.nome) + '</b></div><span class="ch-n">' + esc(l.info || '') + '</span></div>' +
-      '<div class="ch-body"><div><span class="clock" data-clock="' + l.id + '" role="timer" aria-live="off">' + fmt(r) + '</span><p class="hint' + (done || vira ? ' go' : '') + '" data-hint="' + l.id + '">' + (done ? 'Tirar e descansar 5 min' : vira ? 'Virar agora' : esc(l.dica || '')) + '</p></div>' +
-      '<svg class="ring" viewBox="0 0 72 72" aria-hidden="true"><circle class="bg" cx="36" cy="36" r="30"/><circle class="fg" data-ring="' + l.id + '" cx="36" cy="36" r="30" stroke-dasharray="' + C2.toFixed(1) + '" stroke-dashoffset="' + (C2 * (1 - r / tm.tot)).toFixed(1) + '"/></svg></div>' +
-      '<div class="ch-ctl"><button type="button" class="go" data-tgo="' + l.id + '">' + (tm.run ? ico('pause') + 'Pausar' : ico('play') + (done ? 'De novo' : r < tm.tot ? 'Seguir' : 'Na grelha')) + '</button><button type="button" data-tadd="' + l.id + '" aria-label="Mais 1 minuto em ' + esc(l.nome) + '">+1 min</button><button type="button" data-treset="' + l.id + '" aria-label="Zerar ' + esc(l.nome) + '">' + ico('reset') + '</button></div></section>';
+    var fe = fotoEst(l.k, l.id, e), o = fe.o;
+    var av = '<span class="bav' + (fe.asd ? ' assada' : '') + '"><svg viewBox="0 0 72 72" aria-hidden="true"><circle class="bg" cx="36" cy="36" r="34"/>' +
+      (cru ? '' : '<circle class="fg" data-ring="' + l.id + '" cx="36" cy="36" r="34" stroke-dasharray="' + RC.toFixed(1) + '" stroke-dashoffset="' + (RC * Math.max(0, r) / tm.tot).toFixed(1) + '"/>') + '</svg>' +
+      ph({ src: o.src, ws: o.ws, alt: o.nome + ' — ' + EST[e].toLowerCase(), nome: o.nome }, 400, false, '56px') + '</span>';
+    var meta = esc(l.info || '') + (cru ? (l.info ? ' · ' : '') + '~' + l.min + ' min' : '');
+    var top = '<div class="bc-top">' + av + '<div class="bc-id"><span class="bchip">' + EST[e] + '</span><b class="bc-nm">' + esc(l.nome) + '</b><span class="bc-meta num">' + meta + '</span></div></div>';
+    var acts = cru
+      ? '<div class="bc-acts"><button type="button" class="pr" data-tgo="' + l.id + '">' + ico('play') + 'Começar</button></div>'
+      : '<div class="bc-acts"><button type="button" class="pr" data-tgo="' + l.id + '">' + (tm.run ? ico('pause') + 'Pausar' : ico('play') + (done ? 'De novo' : 'Seguir')) + '</button><button type="button" data-tadd="' + l.id + '" aria-label="Mais 1 minuto em ' + esc(l.nome) + '">+1 min</button><button type="button" class="ic" data-treset="' + l.id + '" aria-label="Zerar ' + esc(l.nome) + '">' + ico('reset') + '</button></div>';
+    var body = cru ? (l.dica ? '<p class="bc-hint">' + esc(l.dica) + '</p>' : '') :
+      '<span class="bc-clock num" data-clock="' + l.id + '" role="timer" aria-live="off">' + fmt(r) + '</span><p class="bc-hint' + (done || vira ? ' go' : '') + '" data-hint="' + l.id + '">' + (done ? 'Tirar e descansar 5 min' : vira ? 'Virar agora' : esc(l.dica || '')) + '</p>';
+    return '<section class="bc bc-' + e + '" id="ch-' + l.id + '" aria-label="Timer ' + esc(l.nome) + '"' + (hid ? ' hidden' : '') + '>' + top + body + acts + '</section>';
   }
   var lastSt = {};
   function tick() {
@@ -651,7 +668,7 @@
       lastSt[id] = e;
       if (tm.run && r <= 0) { tm.run = false; tm.left = 0; save(); }
       var ck = $('[data-clock="' + id + '"]'); if (ck) ck.textContent = fmt(r);
-      var rg = $('[data-ring="' + id + '"]'); if (rg) rg.setAttribute('stroke-dashoffset', (2 * Math.PI * 30 * (1 - r / tm.tot)).toFixed(1));
+      var rg = $('[data-ring="' + id + '"]'); if (rg) rg.setAttribute('stroke-dashoffset', (RC * Math.max(0, r) / tm.tot).toFixed(1));
       if (tm.run) { var h = $('[data-hint="' + id + '"]'); if (h && r <= tm.tot / 2 && r > tm.tot / 2 - 45 && h.textContent !== 'Virar agora') { h.textContent = 'Virar agora'; h.classList.add('go'); } }
     });
     if (need && route()[0] === 'brasa') rerender();
@@ -800,6 +817,8 @@
     else if (d.selo != null) { S.selo = +d.selo; save(); $$('[data-selo]').forEach(function (x) { x.setAttribute('aria-pressed', String(x.dataset.selo === d.selo)); }); $('#flist').innerHTML = rowsCortes(); }
     else if (d.rc) { S.rcat = d.rc; upd(); }
     else if (d.rec) { var rr = rById[d.rec]; if (S.recs[d.rec]) { delete S.recs[d.rec]; upd(); toast(rr.nome + ' saiu do plano.'); } else { S.recs[d.rec] = 1; upd(); toast(rr.nome + ' no plano' + (rr.brasa.length ? ', com ' + rr.brasa.map(function (i) { return aById[i].nome.toLowerCase(); }).join(', ') + ' na brasa.' : '.')); } }
+    else if (d.bf) { bFil = bFil === d.bf ? null : d.bf; rerender(); var fb = $('[data-bf="' + d.bf + '"]'); if (fb) fb.focus({ preventScroll: true }); }
+    else if (b.hasAttribute('data-bsol')) { S.sol = S.sol === false; upd(); var sb = $('[data-bsol]'); if (sb) sb.focus({ preventScroll: true }); }
     else if (d.tgo) { var tm = S.timers[d.tgo], r = rest(tm); if (!S.brasa0 || Date.now() - S.brasa0 > 864e5) S.brasa0 = Date.now(); if (r <= 0) { tm.left = tm.tot; tm.run = true; tm.t0 = Date.now(); } else if (tm.run) { tm.left = r; tm.run = false; } else { tm.run = true; tm.t0 = Date.now(); } lastSt[d.tgo] = estado(d.tgo); upd(); }
     else if (d.tadd) { var t2 = S.timers[d.tadd], r2 = rest(t2) + 60; if (t2.run) { t2.left = r2; t2.t0 = Date.now(); } else t2.left = r2; t2.tot = Math.max(t2.tot, r2); if (r2 > 0 && !t2.run && t2.left === 60) { t2.run = false; } lastSt[d.tadd] = estado(d.tadd); upd(); }
     else if (d.treset) { var t3 = S.timers[d.treset], prev = { left: rest(t3), run: t3.run, t0: Date.now() }; t3.left = t3.tot; t3.run = false; lastSt[d.treset] = 'cru'; upd(); toast('Timer zerado.', function () { t3.left = prev.left; t3.run = prev.run; t3.t0 = Date.now(); lastSt[d.treset] = estado(d.treset); upd(); }); }
