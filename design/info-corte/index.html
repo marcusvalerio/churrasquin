@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>churrasquin — i de informação no corte</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sheet:#F8F7F3;--ink:#111;--mut:#6B6862;--line:#E4E1DA;--brasa:#E8541C}
+*{box-sizing:border-box}body{margin:0;background:#ECEAE5;font:15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);font-feature-settings:"tnum"}
+main{max-width:980px;margin:0 auto;padding:32px 20px 64px}h1{font-size:26px;letter-spacing:-.02em;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 24px;max-width:640px}
+.phone{width:390px;max-width:100%;height:780px;margin:0 auto;border:10px solid #1a1a1a;border-radius:44px;overflow:hidden;position:relative;background:var(--sheet)}
+.top{height:56px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--line);font-weight:700;font-size:22px;letter-spacing:-.03em}
+.scroll{position:absolute;top:56px;bottom:0;left:0;right:0;overflow:auto;padding:16px 20px 40px}
+h2{font-size:28px;line-height:1.08;letter-spacing:-.025em;margin:0 0 4px}.sub{color:var(--mut);margin:0 0 16px}
+.prog{display:flex;gap:6px;margin-bottom:20px}.prog i{flex:1;height:3px;background:#D5D2CB;border-radius:2px}.prog i.on{background:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
+.card{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.foto{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#e6e4df;outline:2px solid transparent;outline-offset:-2px;transition:outline-color .15s}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.card.sel .foto{outline-color:#24521F}
+.ok{position:absolute;left:8px;top:8px;width:24px;height:24px;border-radius:50%;background:#24521F;color:#fff;display:none;place-items:center;font-size:14px}.card.sel .ok{display:grid}
+.info{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;cursor:pointer}
+.info span{width:28px;height:28px;border-radius:50%;background:rgba(17,17,17,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;font:italic 600 15px/1 Georgia,serif}
+.nm{font-weight:600;font-size:17px;margin:8px 0 0}.mt{color:var(--mut);font-size:14px}
+/* ficha */
+.ov{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+.ov.on{opacity:1;pointer-events:auto}
+.ficha{position:absolute;left:0;right:0;bottom:0;max-height:88%;background:var(--sheet);border-radius:20px 20px 0 0;transform:translateY(100%);transition:transform .45s cubic-bezier(.22,1.1,.36,1);overflow:auto;padding:12px 20px 28px}
+.ov.on .ficha{transform:none}
+.grab{width:36px;height:4px;border-radius:2px;background:#cfccc5;margin:0 auto 12px}
+.fx{position:absolute;right:12px;top:8px;width:44px;height:44px;border:0;background:none;font-size:22px;cursor:pointer}
+.ficha .eb{font-size:13px;text-transform:uppercase;letter-spacing:.02em;color:var(--mut);margin:4px 0 2px}
+.ficha h3{font-size:28px;letter-spacing:-.025em;margin:0 0 12px}
+.mapa{border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;margin-bottom:16px}.mapa img{width:100%;display:block}
+.notas{display:grid;gap:10px;margin-bottom:16px}.nota{display:grid;grid-template-columns:72px 1fr 20px;align-items:center;gap:10px;font-size:14px}
+.bar{height:6px;background:#E4E1DA;border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.txt{color:#3b3a37;margin:0 0 16px}
+.lev{width:100%;height:48px;border:0;border-radius:12px;background:var(--ink);color:#fff;font:600 16px Inter;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.ficha,.ov{transition:none}}
+</style></head><body><main>
+<h1>O boi sai da lista e vai para dentro da carne</h1>
+<p class="s">Na escolha dos cortes, a lista vem direto, sem o mapa no topo. Cada foto ganha um "i" no canto superior direito. Tocar na foto escolhe o corte; tocar no "i" abre a ficha, com o boi e a região do corte. Experimente no celular abaixo. As notas e textos aqui são de exemplo; no app vêm dos dados de cada corte.</p>
+<div class="phone"><div class="top">churrasquin</div><div class="scroll">
+<h2>O que vai pra grelha?</h2><p class="sub" id="sub">0 cortes · 0,00 kg · 2 de 4</p>
+<div class="prog"><i class="on"></i><i class="on"></i><i></i><i></i></div>
+<div class="grid" id="g"></div></div>
+<div class="ov" id="ov"><div class="ficha" role="dialog" aria-modal="true" aria-labelledby="ft"><div class="grab"></div><button class="fx" id="fx" aria-label="Fechar">×</button><div id="fc"></div></div></div>
+</div></main>
+<script>
+var C=[{id:'picanha',n:'Picanha',p:'$$$',r:68,m:'boi-picanha',reg:'Alcatra · Boi',ma:5,go:4,sa:5,t:'Fica no fim do lombo, sobre a alcatra. A capa de gordura protege e dá sabor na brasa.'},
+{id:'fraldinha',n:'Fraldinha',p:'$$',r:72,m:'boi-fralda',reg:'Fralda · Boi',ma:4,go:3,sa:4,t:'Fibras longas da parte de baixo do boi. Corte sempre contra a fibra.'},
+{id:'contrafile',n:'Contrafilé',p:'$$',r:75,m:'boi-contra-file',reg:'Lombo · Boi',ma:4,go:3,sa:4,t:'Do lombo, com capa de gordura na lateral. Bom em bife alto.'},
+{id:'maminha',n:'Maminha',p:'$$',r:72,m:'boi-maminha',reg:'Alcatra · Boi',ma:4,go:2,sa:3,t:'Ponta da alcatra, macia e magra. Vai bem inteira ou em tiras.'}],sel={};
+var g=document.getElementById('g');
+g.innerHTML=C.map(function(c){return '<div class="card" data-id="'+c.id+'"><div class="foto"><img src="'+c.id+'-400.webp" alt=""><span class="ok">✓</span><button class="info" data-i="'+c.id+'" aria-label="Saber mais sobre '+c.n+'"><span>i</span></button></div><div class="nm">'+c.n+'</div><div class="mt">'+c.p+' · rende '+c.r+'%</div></div>'}).join('');
+g.onclick=function(e){var b=e.target.closest('.info');if(b){e.stopPropagation();abre(b.dataset.i);return}var k=e.target.closest('.card');if(!k)return;sel[k.dataset.id]=!sel[k.dataset.id];k.classList.toggle('sel',sel[k.dataset.id]);var n=Object.keys(sel).filter(function(x){return sel[x]}).length;document.getElementById('sub').textContent=n+' cortes · '+(n*0.6).toFixed(2).replace('.',',')+' kg · 2 de 4'};
+function bar(l,v){return '<div class="nota"><span>'+l+'</span><div class="bar"><i style="width:'+v*20+'%"></i></div><b>'+v+'</b></div>'}
+function abre(id){var c=C.filter(function(x){return x.id==id})[0];document.getElementById('fc').innerHTML='<div class="eb">'+c.reg+'</div><h3 id="ft">'+c.n+'</h3><div class="mapa"><img src="'+c.m+'.webp" alt="Boi com a região da '+c.n+' destacada"></div><div class="notas">'+bar('Maciez',c.ma)+bar('Gordura',c.go)+bar('Sabor',c.sa)+'</div><p class="txt">'+c.t+'</p><button class="lev" id="lv">'+(sel[id]?'Tirar da lista':'Levar pro churrasco')+'</button>';document.getElementById('ov').classList.add('on');document.getElementById('lv').onclick=function(){g.querySelector('[data-id="'+id+'"]').click();fecha()}}
+function fecha(){document.getElementById('ov').classList.remove('on')}
+document.getElementById('fx').onclick=fecha;document.getElementById('ov').onclick=function(e){if(e.target.id=='ov')fecha()};
+</script></body></html>
