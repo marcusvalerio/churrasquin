@@ -13,8 +13,10 @@ def web(pasta):
     nomes = {os.path.basename(f)[:-len('-400.webp')] for f in glob.glob(os.path.join(d, '*-400.webp'))}
     return sorted(n for n in nomes if os.path.exists(os.path.join(d, n + '-800.webp')))
 
-F = {p: web(p) for p in ('cortes', 'cortes-assados', 'brasa', 'receitas', 'acompanhamentos', 'cenas', 'animais')}
+F = {p: web(p) for p in ('cortes', 'cortes-assados', 'brasa', 'receitas', 'acompanhamentos', 'cenas', 'animais', 'temperos', 'mesa', 'selo')}
 F['diagramas'] = sorted(a + '/' + n for a in ('boi', 'porco', 'frango') for n in web('diagramas/' + a))
+# vídeos de topo por etapa: assets/video/etapas/<nome>-leve.{webm,mp4} (planejar, acougue, feira, brasa, receitas, mesa)
+F['etapas'] = sorted(os.path.basename(f) for f in glob.glob(os.path.join(A, 'video', 'etapas', '*.webm')) + glob.glob(os.path.join(A, 'video', 'etapas', '*.mp4')) + glob.glob(os.path.join(A, 'video', 'etapas', 'web', '*.webp')))
 F['video'] = sorted(os.path.basename(f) for f in glob.glob(os.path.join(A, 'video', '*.*')) + glob.glob(os.path.join(A, 'video', 'web', '*.webp')))
 
 out = ('/* churrasquin — data/fotos.js (GERADO por scripts/gerar-manifesto.py; não edite à mão)\n'

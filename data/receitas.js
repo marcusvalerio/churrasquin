@@ -249,5 +249,7 @@
       [i(0.5, U, 'abacaxi em fatias grossas'), i(3, U, 'limões'), i(6, CS, 'açúcar'), i(1, U, 'maço de hortelã'), i(null, AG, 'gelo'), i(null, AG, 'cachaça (opcional)')],
       ['Toste as fatias de abacaxi na brasa forte.', 'Corte em cubos e amasse com limão, açúcar e hortelã.', 'Complete com gelo e, se quiser, cachaça.'], 'Versão sem cachaça agrada as crianças.')
   );
-  (window.RECEITAS || []).forEach(function (r) { if (!r.brasa) r.brasa = BRASA[r.id] || []; if (!r.foto && FOTO[r.id]) r.foto = FOTO[r.id]; });
+  /* sem foto em assets/receitas: usa a foto pronta de assets/mesa ou assets/temperos (fotoPasta) */
+  var FOTO2 = { 'farofa-ovo': ['mesa', 'farofa'], 'sal-parrilla-ervas': ['temperos', 'sal-parrilla'], 'molho-alho': ['temperos', 'alho-azeite'] };
+  (window.RECEITAS || []).forEach(function (r) { if (!r.brasa) r.brasa = BRASA[r.id] || []; if (!r.foto && FOTO[r.id]) r.foto = FOTO[r.id]; if (!r.foto && FOTO2[r.id]) { r.fotoPasta = FOTO2[r.id][0]; r.foto = FOTO2[r.id][1]; } });
 })();

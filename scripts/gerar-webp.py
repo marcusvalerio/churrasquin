@@ -10,6 +10,7 @@ RAIZ = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'assets')
 PASTAS = {
     'cortes': (400, 800), 'cortes-assados': (400, 800), 'brasa': (400, 800),
     'receitas': (400, 800), 'acompanhamentos': (400, 800),
+    'temperos': (400, 800), 'mesa': (400, 800), 'selo': (400, 800),
     'cenas': (400, 800, 1200), 'animais': (400, 800, 1200),
     'diagramas/boi': (400, 800, 1200), 'diagramas/porco': (400, 800, 1200), 'diagramas/frango': (400, 800, 1200),
 }
