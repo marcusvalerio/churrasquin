@@ -376,9 +376,7 @@
     } else if (n === 2) {
       var pop = ['picanha', 'fraldinha', 'contrafile', 'maminha', 'ancho', 'alcatra', 'costela', 'cupim', 'costelinha-suina', 'linguica-toscana', 'coracao-frango', 'coxa-sobrecoxa', 'panceta', 'carre-cordeiro'];
       Object.keys(S.sel).forEach(function (i) { if (pop.indexOf(i) < 0 && byId[i]) pop.unshift(i); });
-      var lc = byId[S.last] || byId.picanha, ll = p.linhas.filter(function (l) { return l.c.id === lc.id; })[0];
-      body = '<div class="pmap"><div class="sub" style="margin-top:0"><b>' + esc(lc.nome) + '</b><span class="num">' + (ll ? kg(ll.g) + ' no plano' : 'fora do plano') + ' · ' + ANIMAL[lc.animal] + '</span></div>' + mapa(lc) + '</div>' +
-        '<div class="pick">' + pop.map(function (id) { var c = byId[id], l = p.linhas.filter(function (x) { return x.c.id === id; })[0]; return '<button type="button" data-sel="' + id + '" aria-pressed="' + (!!S.sel[id]) + '">' + ph(Object.assign(phCorte(c), { alt: '' })) + '<span class="t">' + esc(curto(c)) + '</span><small>' + (l ? kg(l.g) : SELO[seloDe(c)][0] + ' · rende ' + Math.round(c.rendimento * 100) + '%') + '</small></button>'; }).join('') + '</div>' +
+      body = '<div class="pick">' + pop.map(function (id) { var c = byId[id], l = p.linhas.filter(function (x) { return x.c.id === id; })[0]; return '<div class="pk"><button type="button" data-sel="' + id + '" aria-pressed="' + (!!S.sel[id]) + '">' + ph(Object.assign(phCorte(c), { alt: '' })) + '<span class="t">' + esc(curto(c)) + '</span><small>' + (l ? kg(l.g) : SELO[seloDe(c)][0] + ' · rende ' + Math.round(c.rendimento * 100) + '%') + '</small></button><button type="button" class="info" data-info="' + id + '" aria-label="Saber mais sobre ' + esc(c.nome) + '" aria-haspopup="dialog"><span aria-hidden="true">i</span></button></div>'; }).join('') + '</div>' +
         '<a class="btn full" style="margin-top:var(--space-4)" href="#/cortes">' + ico('search') + 'Buscar entre os ' + C.length + ' cortes</a>' +
         '<div style="margin-top:var(--gap-secao)">' + askAlem() + '</div>';
       next = '<div class="row" style="justify-content:space-between;margin-bottom:var(--space-2)"><span class="kick num">' + p.linhas.length + ' cortes</span><span class="num" style="font-weight:600">' + kg(p.tg) + '</span></div><a class="btn pri full" href="#/planejar/3"' + (p.linhas.length ? '' : ' aria-disabled="true"') + '>' + (S.incluir ? 'Além da carne e receitas' : 'Receitas') + '</a>';
@@ -803,6 +801,41 @@
     toastEl.classList.add('on'); clearTimeout(tmo); tmo = setTimeout(function () { toastEl.classList.remove('on'); }, 4000);
     if (undo) $('#undo').onclick = function () { undo(); toastEl.classList.remove('on'); };
   }
+
+  /* ---------- ficha rápida do corte (bottom sheet; fora de #app, não re-renderiza a grade) ---------- */
+  var fq = null, fqVolta = null;
+  function fichaRapida(id, volta) {
+    var c = byId[id]; if (!c) return;
+    if (!fq) { fq = document.createElement('div'); fq.className = 'fq-ov'; fq.hidden = true; document.body.appendChild(fq);
+      fq.addEventListener('click', function (e) { if (e.target === fq || e.target.closest('[data-fqx]')) fecharFicha(); else if (e.target.closest('a')) fecharFicha(true); });
+      fq.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') { e.preventDefault(); fecharFicha(); }
+        else if (e.key === 'Tab') { var f = fq.querySelectorAll('button,a[href]'), a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      }); }
+    fqVolta = volta || null;
+    var on = !!S.sel[id], reg = MAPA.REG[c.regiao] || c.nome, txt = c.porque || c.preparo || '';
+    fq.innerHTML = '<div class="fq" role="dialog" aria-modal="true" aria-labelledby="fqt"><div class="fq-grab" aria-hidden="true"></div><button type="button" class="fq-x" data-fqx aria-label="Fechar">' + ico('x') + '</button>' +
+      '<p class="fq-eb">' + esc(reg) + ' · ' + ANIMAL[c.animal] + '</p><h2 id="fqt">' + esc(c.nome) + '</h2>' + mapa(c, true) +
+      '<div class="fq-notas">' + [['Maciez', c.maciez], ['Gordura', c.gordura], ['Sabor', c.sabor]].map(function (x) { return '<div><span>' + x[0] + '</span><span class="fq-bar" role="img" aria-label="' + x[0] + ' ' + x[1] + ' de 5"><i style="width:' + x[1] * 20 + '%"></i></span><b class="num">' + x[1] + '</b></div>'; }).join('') + '</div>' +
+      (txt ? '<p class="fq-txt">' + esc(txt) + '</p>' : '') +
+      '<button type="button" class="btn ' + (on ? '' : 'pri ') + 'full" data-fqsel="' + id + '">' + (on ? 'Tirar da lista' : 'Levar pro churrasco') + '</button>' +
+      '<a class="link fq-lk" href="#/cortes/' + id + '">Ver ficha completa</a></div>';
+    fq.hidden = false; void fq.offsetWidth; fq.classList.add('on');
+    document.documentElement.classList.add('fq-lock');
+    fq.querySelector('[data-fqx]').focus({ preventScroll: true });
+  }
+  function fecharFicha(nav) {
+    if (!fq || fq.hidden) return; var o = fq;
+    o.classList.remove('on'); document.documentElement.classList.remove('fq-lock');
+    var rm = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
+    setTimeout(function () { if (!o.classList.contains('on')) { o.hidden = true; o.innerHTML = ''; } }, rm);
+    if (!nav && fqVolta && document.contains(fqVolta)) fqVolta.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', function () { if (fq && !fq.hidden) fecharFicha(true); });
+  document.addEventListener('click', function (e) {
+    var i = e.target.closest('[data-info]'); if (i) { e.stopPropagation(); fichaRapida(i.dataset.info, i); return; }
+    var b = e.target.closest('[data-fqsel]'); if (b) { e.stopPropagation(); var id = b.dataset.fqsel; fecharFicha(true); S.last = id; if (S.sel[id]) delete S.sel[id]; else S.sel[id] = 1; upd(); var v = document.querySelector('[data-info="' + id + '"]'); if (v) v.focus({ preventScroll: true }); }
+  }, true);
 
   /* ---------- eventos ---------- */
   function upd() { save(); rerender(); }
